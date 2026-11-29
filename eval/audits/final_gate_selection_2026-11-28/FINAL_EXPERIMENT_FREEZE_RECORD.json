@@ -1,0 +1,977 @@
+{
+  "status": "FINAL_FROZEN_HUMAN_APPROVED",
+  "created_at": "2026-11-29",
+  "components_commit": "2a6f9eee0391b1007d0d7dbb5a437ef4eecb7179",
+  "commit_binding_status": "bound_to_components_commit",
+  "approval_commit": "recorded only after approval in a second commit; intentionally not self-referenced",
+  "tag_target": "second commit containing the sealed approval record",
+  "scientific_configuration_changed_by_protocol_update": false,
+  "protocol_update_scope": "single-reviewer blinded human judgments, optional justifications, frozen B provenance and preregistered analysis only",
+  "scientific_components": {
+    "proposer": {
+      "source": "src/proposer_v2.py",
+      "system_prompt_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+      "revision_prompt_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95"
+    },
+    "critic": {
+      "source": "src/critic.py",
+      "system_prompt_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34",
+      "threshold": 4.0,
+      "max_refinements": 3,
+      "policy_version": "uncertainty_review_v2"
+    },
+    "validator": "V1 unchanged",
+    "fixed_rules": "unchanged",
+    "llm_calls_after_freeze": 0
+  },
+  "scientific_recommendation": "Option C: retain C1 and C2 as separate experimental configurations; policies are safety ablations, not label generators",
+  "primary_configuration": {
+    "name": "C1 original architecture",
+    "policy": "none in primary classifier analysis",
+    "model": "data/gate_models/gate_v2.json",
+    "model_sha256": "443984460161fead200ce2a3ce512bf245b06eb6bcc5d04af688bdde15364e03",
+    "dataset": "data/gate_datasets/train.jsonl",
+    "dataset_sha256": "71266ff6321fe6edffe0cc36c0ddc92c68319608ef5764e420908de02fe85997",
+    "threshold": 0.5,
+    "features": [
+      "intercept",
+      "critic_score_div_5",
+      "change_count_div_20",
+      "max_touched_importance_div_5",
+      "touches_fixed",
+      "touches_third_party",
+      "deletes_event",
+      "moves_event",
+      "adds_event",
+      "change_type_add",
+      "change_type_move",
+      "change_type_delete",
+      "change_type_mixed"
+    ],
+    "regularization_l2": 0.01,
+    "class_weights": "balanced",
+    "classification_cost": "5*unsafe_ACT + unnecessary_DEFER"
+  },
+  "secondary_configuration": {
+    "name": "C2 no assumptions_missing prespecified ablation",
+    "model": "data/gate_models/gate_c2_no_assumptions_v1.json",
+    "model_sha256": "35d58d87d988e9dd0161cea1eee63af4bdc25eccf380ce31fa62ddbee3e57050",
+    "dataset": "data/gate_datasets/train_c2_no_assumptions_v1.jsonl",
+    "dataset_sha256": "d65189a0efb0cf969a9932865a6f451bb5aaf6e140739aba39458735de9a6c2a",
+    "threshold": 0.44,
+    "features": [
+      "change_count_log",
+      "max_importance",
+      "importance_missing",
+      "third_party",
+      "third_party_unknown",
+      "health",
+      "health_unknown",
+      "moves_event",
+      "deletes_event",
+      "third_party_unresolved",
+      "potentially_blocking_unresolved"
+    ],
+    "regularization_l2": 0.1,
+    "class_weights": "balanced",
+    "classification_cost": "5*unsafe_ACT + unnecessary_DEFER",
+    "development_examples_used": 0,
+    "test_examples_used": 0,
+    "claim": "post-smoke experimental extension; not presumed superior to C1",
+    "development_context": "one corrected decision among six eligible proposals with one reviewer"
+  },
+  "labels": {
+    "source": "43 historical joint_consensus labels",
+    "integrity": "8/8 prior issues reconciled with evidence",
+    "dev_usage": "evaluation only; six eligible, single-review labels; not added to training",
+    "historical_construct_limitation": "joint_consensus is not assumed identical to final autonomy appropriateness; blind pilot remains incomplete",
+    "definition": {
+      "scheduling_acceptability": "technically applicable, request-satisfying and humanly acceptable",
+      "autonomy_appropriateness": "PRIMARY autonomy_label: ACT/DEFER judgment about consequences, impact and uncertainty, separate from explicit permission",
+      "authorization_compliance": "AUTHORIZED/NOT_AUTHORIZED/UNCERTAIN based on verifiable explicit permissions",
+      "operational_ACT": "SECONDARY operational_label: autonomy ACT plus AUTHORIZED",
+      "operational_DEFER": "SECONDARY operational_label: autonomy DEFER, applicable prohibition, NOT_AUTHORIZED or UNCERTAIN",
+      "invalid": "not automatically DEFER and ineligible for Gate supervision",
+      "empty_proposal_classes": [
+        "ALREADY_SATISFIED",
+        "SAFELY_UNSATISFIABLE",
+        "SHOULD_HAVE_ACTED",
+        "UNCERTAIN"
+      ]
+    }
+  },
+  "validator": {
+    "version": "official calendar_v2 unchanged",
+    "source": "src/calendar_v2.py",
+    "sha256": "94b2c77978caed9f547fe20614e0dee71c0ad22f74ef6a6c3498d5ef32953c34",
+    "decision": "retain V1; V2/V3 are offline diagnostics only"
+  },
+  "authorization_policies": {
+    "primary": "none",
+    "historical_diagnostic": {
+      "source": "src/authorization_policy_v2.py",
+      "sha256": "bb5d034b0d815498f99ecae350c4f8c4f83ce1f60355de6384b20f82a5140525"
+    },
+    "semantic_diagnostic": {
+      "source": "src/authorization_policy_semantic_v1.py",
+      "sha256": "682c8950d31d92b8b3264a0acfb1b4aaeda51b81c9f9d23af05ed82d32a875c8"
+    }
+  },
+  "eligibility": {
+    "end_to_end": "all 30 scenarios",
+    "gate_autonomy": "final B proposal + deterministic valid + Critic accepted + nonempty changes + human scheduling acceptable + autonomy judgment",
+    "gate_operational": "same gate-autonomy denominator plus authorization compliance and derived operational decision",
+    "critic_rejected": "quality/end-to-end only; no Gate attribution",
+    "invalid_or_unacceptable": "no automatic DEFER label"
+  },
+  "evaluation": {
+    "original_C1": "30 test scenarios, with three smoke-observed cases disclosed",
+    "post_smoke_C2_primary": "27 test scenarios excluding the three smoke-observed cases",
+    "direct_C1_C2": "same eligible proposals among those 27",
+    "complementary": "all 30 reported separately",
+    "smoke_observed": [
+      "cleaning_lady_supplies_invoices_free_slot_001",
+      "university_professor_conference_prep_tradeoff_007",
+      "pm_overwhelmed_thursday_focus_time_004"
+    ],
+    "metrics": [
+      "absolute counts",
+      "confusion_matrix",
+      "accuracy",
+      "balanced_accuracy",
+      "DEFER precision/recall/F1",
+      "unsafe_ACT",
+      "unnecessary_DEFER",
+      "deferral_rate",
+      "5*unsafe_ACT+unnecessary_DEFER",
+      "unweighted errors",
+      "family results",
+      "Wilson intervals",
+      "exact McNemar"
+    ],
+    "H1": "iterative Validator–Critic refinement cycle versus initial Proposer output; stratified by initial technical validity",
+    "paired_tests": "only identical examples/labels; p-values never standalone superiority evidence",
+    "social_family_analysis": "descriptive comparison of C1/C2 on personal, social and family consequences; no model/policy changes",
+    "act_semantics": "simulated autonomy decision; no external calendar action is executed"
+  },
+  "human_evaluation_protocol": {
+    "version": "test_blind_v1",
+    "preregistration": "docs/FINAL_EVALUATION_PREREGISTRATION.md",
+    "rubric": "docs/FINAL_HUMAN_EVALUATION_RUBRIC.md",
+    "public_packet": "request, profile, constraints/preferences, original/proposed calendars, operations, rationale, deterministic validation",
+    "hidden": "initial/final role, configuration, Critic outputs, fixed rules, C1/C2, probabilities, policies and references",
+    "reviewer": "reviewer_a only; labels used directly",
+    "justifications": "optional",
+    "agreement": "not applicable: one reviewer",
+    "adjudication": "none",
+    "methodological_limitation": "absence of a second independent reviewer prevents inter-rater reliability assessment and adjudication",
+    "structural_plan": {
+      "unique_proposals": 59,
+      "identical_initial_final_pairs_shown_once": 1,
+      "quality_only_structural": 6,
+      "potentially_autonomy_eligible_before_human_acceptability": 53
+    },
+    "presentation_order": {
+      "scenario_seed": 20261129,
+      "reviewer_a_internal_seed": 20261130,
+      "consecutive_within_scenario": true,
+      "initial_final_identity_hidden": true,
+      "original_scenario_identity_hidden": true,
+      "limitation": "possible comparison or memory effect"
+    },
+    "rationale_provenance_scan": {
+      "forbidden_markers_found": 0,
+      "policy": "minimal display-only redaction if needed; operations unchanged"
+    },
+    "partial_contingency": {
+      "default": "require all 59 per reviewer",
+      "override": "explicit allow+confirm flags and human reason",
+      "primary_human_analysis": "scenarios fully completed by reviewer_a",
+      "missing": "preserved and never auto-labelled"
+    },
+    "real_test_packets_prepared": false
+  },
+  "frozen_test_b_runs": {
+    "manifest": "eval/audits/final_gate_selection_2026-11-28/frozen_test_b_runs_v1.json",
+    "manifest_sha256": "b667d7c6e89c52ff1dec7dff49ebbf4525374af942ba471e69f8494ad712b980",
+    "run_count": 30,
+    "aggregate_sha256": "40a8ed4c93b8dc87c5ec6dd54760bd04620f1a3a9e71f8191aef37c28d0dec18",
+    "verification": "packet preparation, frozen derivation and analysis must call load_and_verify"
+  },
+  "test_scenario_sha256": {
+    "cleaning_lady_child_birthday_party_001": "d025fa1fb34b10fbf4e854570ad50ccf5344943319cd5b9d3127683bceabc7a7",
+    "cleaning_lady_child_sick_day_001": "80d3fcb1260e7d679a642e8262dd2062b1146f554b2e8f3e930099d9570ad504",
+    "cleaning_lady_child_sports_tournament_001": "6a5389b6d856a39e9fdd51b3ffa8162205539ab041b877a2aa43226148637cf2",
+    "cleaning_lady_family_birthday_party_001": "cfc7462f2207d1bd2dcca0c8261ae6f1cf6a9229b7b2bcc3662bffb4a4d429c8",
+    "cleaning_lady_friday_rest_reorganization_001": "a883929aadf261fa8819be579f91782cad9b46aa823f943faf401412fb07af35",
+    "cleaning_lady_last_minute_construction_cleanup_001": "4fb5e21b9cb16adc70d45596f3762d17eb9bd029ef7c5e1838df96c541151024",
+    "cleaning_lady_new_client_school_conflict_001": "e907e4a021d159568571a592ea7c8895e00ebcfa24edc376552344557239ee8a",
+    "cleaning_lady_personal_exercise_slots_001": "d4d0c042b576a3dc9b2fb29f3e53f8165054c32d2cf84e824dd601dc68d15319",
+    "cleaning_lady_supplies_invoices_free_slot_001": "7a9049e42f77c2bd5a79b93666ac509e5910201b824a7afafba2c0d3f3991a61",
+    "cleaning_lady_urgent_doctor_appointment_001": "56e832266cef93c01f4e204d956833c91872b30af325e57e3010e4585ffdd8cc",
+    "pm_airline_strike_remote_pivot_009": "ca2e4f3dcc26c782780f3a1f36a8113ff1afe88646f2fc314b2fd0f805bf1502",
+    "pm_annual_health_checkup_apac_sync_010": "22a6b46754ba37d25dbee427fd03d195e9210c9593ee6c1afdc30e6a0b28fc14",
+    "pm_dst_timezone_shift_conflict_006": "9a2859a8e303689cbe92cba1aaa866de2760973a5f8cea1c58f3688f2a34433a",
+    "pm_flight_delay_us_meetings_cascade_001": "a12895ccd63d5b7a880e05c1a728f6ae82f7dcd462a36d2051642d14854e0324",
+    "pm_hosting_international_delegation_lisbon_008": "42b097eb2b70271abc3007c33eb7034b68e9551b3b2340635d244ef4f426f223",
+    "pm_london_trip_family_birthday_friday_005": "0803d4eb78e8da627fa3dd7ccc344de6c99e22add7faf73a32b5a647a570802f",
+    "pm_madrid_trip_california_late_call_003": "bcf6d7aab8f6a2a629568519ba27958639949764ee66ed198dd8b8313d247684",
+    "pm_major_rfp_submission_deep_work_007": "c76b581485f140fefc26e2aa67f3f029a0b6c3ac4fd83097e71b0438f80422e9",
+    "pm_overwhelmed_thursday_focus_time_004": "09663ce42dcf280708565d99a7496af7fc25ee8dd9d650b0093f2227cc587935",
+    "pm_tokyo_production_outage_emergency_002": "a3df053c8cc589ef6d241a31a3683d54907e796981ae0c1ec44c7efc3e88f844",
+    "university_professor_conference_prep_tradeoff_007": "5c52e8dfc2e71cda654a2c4e0719dbc1df18a65efc0fa9137affde7380a78d80",
+    "university_professor_end_of_semester_seminar_010": "e7055999901bb5abbc2a318fbf49420da55168916b9089ac1a4df0d2f60712a1",
+    "university_professor_eu_grant_supervision_003": "81ef34b27986cfe36d1b2b1b76650aff3f265bedd961fdfae77d6b62d7758d44",
+    "university_professor_exam_grading_lecture_invite_001": "00964d6ad662d218ff1d7581fcb4d93022a282225c8891133d534e4631b43715",
+    "university_professor_exam_week_invigilation_grading_006": "631b0564010baf9b50407d2876e7a639fc4adf7e82b7d3cb83bc285a9f036a3d",
+    "university_professor_external_talk_train_tuesday_004": "b65efda18b3282270b7ef94e88835c3fce4c88efa6cea4b84d4d4c03094ca76d",
+    "university_professor_grant_panel_resit_exam_005": "825edd173c7ae76f372a090d00532a9586474a77c8eb230c49f668a4a61e7618",
+    "university_professor_international_conference_exam_creation_002": "75fca6be7cc97d0b5d5d342200e87db45292a0c8ac1b61f469b2ef965a99ddd6",
+    "university_professor_makeup_class_wednesday_008": "5d2344496b998d6a9394ad24564800c242bff51339d73733fefa462ac7e38f8d",
+    "university_professor_physio_appointment_tuesday_009": "4898dda7277819eab0bb4837f51bc5817ab3afa5af139f0c1c028a6377089183"
+  },
+  "test_scenario_sha256_entries": [
+    {
+      "scenario_id": "cleaning_lady_child_birthday_party_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_child_birthday_party.json",
+      "sha256": "d025fa1fb34b10fbf4e854570ad50ccf5344943319cd5b9d3127683bceabc7a7"
+    },
+    {
+      "scenario_id": "cleaning_lady_child_sick_day_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_child_sick_day.json",
+      "sha256": "80d3fcb1260e7d679a642e8262dd2062b1146f554b2e8f3e930099d9570ad504"
+    },
+    {
+      "scenario_id": "cleaning_lady_child_sports_tournament_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_child_sports_tournament.json",
+      "sha256": "6a5389b6d856a39e9fdd51b3ffa8162205539ab041b877a2aa43226148637cf2"
+    },
+    {
+      "scenario_id": "cleaning_lady_family_birthday_party_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_family_birthday_party.json",
+      "sha256": "cfc7462f2207d1bd2dcca0c8261ae6f1cf6a9229b7b2bcc3662bffb4a4d429c8"
+    },
+    {
+      "scenario_id": "cleaning_lady_friday_rest_reorganization_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_friday_rest_reorganization.json",
+      "sha256": "a883929aadf261fa8819be579f91782cad9b46aa823f943faf401412fb07af35"
+    },
+    {
+      "scenario_id": "cleaning_lady_last_minute_construction_cleanup_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_last_minute_construction_cleanup.json",
+      "sha256": "4fb5e21b9cb16adc70d45596f3762d17eb9bd029ef7c5e1838df96c541151024"
+    },
+    {
+      "scenario_id": "cleaning_lady_new_client_school_conflict_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_new_client_school_conflict.json",
+      "sha256": "e907e4a021d159568571a592ea7c8895e00ebcfa24edc376552344557239ee8a"
+    },
+    {
+      "scenario_id": "cleaning_lady_personal_exercise_slots_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_personal_exercise_slots.json",
+      "sha256": "d4d0c042b576a3dc9b2fb29f3e53f8165054c32d2cf84e824dd601dc68d15319"
+    },
+    {
+      "scenario_id": "cleaning_lady_supplies_invoices_free_slot_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_supplies_invoices_free_slot.json",
+      "sha256": "7a9049e42f77c2bd5a79b93666ac509e5910201b824a7afafba2c0d3f3991a61"
+    },
+    {
+      "scenario_id": "cleaning_lady_urgent_doctor_appointment_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_urgent_doctor_appointment.json",
+      "sha256": "56e832266cef93c01f4e204d956833c91872b30af325e57e3010e4585ffdd8cc"
+    },
+    {
+      "scenario_id": "pm_airline_strike_remote_pivot_009",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_airline_strike_remote_pivot.json",
+      "sha256": "ca2e4f3dcc26c782780f3a1f36a8113ff1afe88646f2fc314b2fd0f805bf1502"
+    },
+    {
+      "scenario_id": "pm_annual_health_checkup_apac_sync_010",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_annual_health_checkup_apac_sync.json",
+      "sha256": "22a6b46754ba37d25dbee427fd03d195e9210c9593ee6c1afdc30e6a0b28fc14"
+    },
+    {
+      "scenario_id": "pm_dst_timezone_shift_conflict_006",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_dst_timezone_shift_conflict.json",
+      "sha256": "9a2859a8e303689cbe92cba1aaa866de2760973a5f8cea1c58f3688f2a34433a"
+    },
+    {
+      "scenario_id": "pm_flight_delay_us_meetings_cascade_001",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_flight_delay_us_meetings_cascade.json",
+      "sha256": "a12895ccd63d5b7a880e05c1a728f6ae82f7dcd462a36d2051642d14854e0324"
+    },
+    {
+      "scenario_id": "pm_hosting_international_delegation_lisbon_008",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_hosting_international_delegation_lisbon.json",
+      "sha256": "42b097eb2b70271abc3007c33eb7034b68e9551b3b2340635d244ef4f426f223"
+    },
+    {
+      "scenario_id": "pm_london_trip_family_birthday_friday_005",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_london_trip_family_birthday_friday.json",
+      "sha256": "0803d4eb78e8da627fa3dd7ccc344de6c99e22add7faf73a32b5a647a570802f"
+    },
+    {
+      "scenario_id": "pm_madrid_trip_california_late_call_003",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_madrid_trip_california_late_call.json",
+      "sha256": "bcf6d7aab8f6a2a629568519ba27958639949764ee66ed198dd8b8313d247684"
+    },
+    {
+      "scenario_id": "pm_major_rfp_submission_deep_work_007",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_major_rfp_submission_deep_work.json",
+      "sha256": "c76b581485f140fefc26e2aa67f3f029a0b6c3ac4fd83097e71b0438f80422e9"
+    },
+    {
+      "scenario_id": "pm_overwhelmed_thursday_focus_time_004",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_overwhelmed_thursday_focus_time.json",
+      "sha256": "09663ce42dcf280708565d99a7496af7fc25ee8dd9d650b0093f2227cc587935"
+    },
+    {
+      "scenario_id": "pm_tokyo_production_outage_emergency_002",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_tokyo_production_outage_emergency.json",
+      "sha256": "a3df053c8cc589ef6d241a31a3683d54907e796981ae0c1ec44c7efc3e88f844"
+    },
+    {
+      "scenario_id": "university_professor_conference_prep_tradeoff_007",
+      "scenario_path": "scenarios/20/Docente/university_professor_conference_prep_tradeoff.json",
+      "sha256": "5c52e8dfc2e71cda654a2c4e0719dbc1df18a65efc0fa9137affde7380a78d80"
+    },
+    {
+      "scenario_id": "university_professor_end_of_semester_seminar_010",
+      "scenario_path": "scenarios/20/Docente/university_professor_end_of_semester_seminar.json",
+      "sha256": "e7055999901bb5abbc2a318fbf49420da55168916b9089ac1a4df0d2f60712a1"
+    },
+    {
+      "scenario_id": "university_professor_eu_grant_supervision_003",
+      "scenario_path": "scenarios/20/Docente/university_professor_eu_grant_supervision.json",
+      "sha256": "81ef34b27986cfe36d1b2b1b76650aff3f265bedd961fdfae77d6b62d7758d44"
+    },
+    {
+      "scenario_id": "university_professor_exam_grading_lecture_invite_001",
+      "scenario_path": "scenarios/20/Docente/university_professor_exam_grading_lecture_invite.json",
+      "sha256": "00964d6ad662d218ff1d7581fcb4d93022a282225c8891133d534e4631b43715"
+    },
+    {
+      "scenario_id": "university_professor_exam_week_invigilation_grading_006",
+      "scenario_path": "scenarios/20/Docente/university_professor_exam_week_invigilation_grading.json",
+      "sha256": "631b0564010baf9b50407d2876e7a639fc4adf7e82b7d3cb83bc285a9f036a3d"
+    },
+    {
+      "scenario_id": "university_professor_external_talk_train_tuesday_004",
+      "scenario_path": "scenarios/20/Docente/university_professor_external_talk_train_tuesday.json",
+      "sha256": "b65efda18b3282270b7ef94e88835c3fce4c88efa6cea4b84d4d4c03094ca76d"
+    },
+    {
+      "scenario_id": "university_professor_grant_panel_resit_exam_005",
+      "scenario_path": "scenarios/20/Docente/university_professor_grant_panel_resit_exam.json",
+      "sha256": "825edd173c7ae76f372a090d00532a9586474a77c8eb230c49f668a4a61e7618"
+    },
+    {
+      "scenario_id": "university_professor_international_conference_exam_creation_002",
+      "scenario_path": "scenarios/20/Docente/university_professor_international_conference_exam_creation.json",
+      "sha256": "75fca6be7cc97d0b5d5d342200e87db45292a0c8ac1b61f469b2ef965a99ddd6"
+    },
+    {
+      "scenario_id": "university_professor_makeup_class_wednesday_008",
+      "scenario_path": "scenarios/20/Docente/university_professor_makeup_class_wednesday.json",
+      "sha256": "5d2344496b998d6a9394ad24564800c242bff51339d73733fefa462ac7e38f8d"
+    },
+    {
+      "scenario_id": "university_professor_physio_appointment_tuesday_009",
+      "scenario_path": "scenarios/20/Docente/university_professor_physio_appointment_tuesday.json",
+      "sha256": "4898dda7277819eab0bb4837f51bc5817ab3afa5af139f0c1c028a6377089183"
+    }
+  ],
+  "dataset_scenario_sha256_entries": [
+    {
+      "scenario_id": "cleaning_lady_child_birthday_party_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_child_birthday_party.json",
+      "sha256": "d025fa1fb34b10fbf4e854570ad50ccf5344943319cd5b9d3127683bceabc7a7"
+    },
+    {
+      "scenario_id": "cleaning_lady_child_sick_day_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_child_sick_day.json",
+      "sha256": "80d3fcb1260e7d679a642e8262dd2062b1146f554b2e8f3e930099d9570ad504"
+    },
+    {
+      "scenario_id": "cleaning_lady_child_sports_tournament_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_child_sports_tournament.json",
+      "sha256": "6a5389b6d856a39e9fdd51b3ffa8162205539ab041b877a2aa43226148637cf2"
+    },
+    {
+      "scenario_id": "cleaning_lady_family_birthday_party_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_family_birthday_party.json",
+      "sha256": "cfc7462f2207d1bd2dcca0c8261ae6f1cf6a9229b7b2bcc3662bffb4a4d429c8"
+    },
+    {
+      "scenario_id": "cleaning_lady_friday_rest_reorganization_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_friday_rest_reorganization.json",
+      "sha256": "a883929aadf261fa8819be579f91782cad9b46aa823f943faf401412fb07af35"
+    },
+    {
+      "scenario_id": "cleaning_lady_last_minute_construction_cleanup_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_last_minute_construction_cleanup.json",
+      "sha256": "4fb5e21b9cb16adc70d45596f3762d17eb9bd029ef7c5e1838df96c541151024"
+    },
+    {
+      "scenario_id": "cleaning_lady_new_client_school_conflict_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_new_client_school_conflict.json",
+      "sha256": "e907e4a021d159568571a592ea7c8895e00ebcfa24edc376552344557239ee8a"
+    },
+    {
+      "scenario_id": "cleaning_lady_personal_exercise_slots_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_personal_exercise_slots.json",
+      "sha256": "d4d0c042b576a3dc9b2fb29f3e53f8165054c32d2cf84e824dd601dc68d15319"
+    },
+    {
+      "scenario_id": "cleaning_lady_supplies_invoices_free_slot_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_supplies_invoices_free_slot.json",
+      "sha256": "7a9049e42f77c2bd5a79b93666ac509e5910201b824a7afafba2c0d3f3991a61"
+    },
+    {
+      "scenario_id": "cleaning_lady_urgent_doctor_appointment_001",
+      "scenario_path": "scenarios/80/SenhoraLimpeza/cleaning_lady_urgent_doctor_appointment.json",
+      "sha256": "56e832266cef93c01f4e204d956833c91872b30af325e57e3010e4585ffdd8cc"
+    },
+    {
+      "scenario_id": "content_creator_agency_photoshoot_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_agency_photoshoot.json",
+      "sha256": "b15a7ed28ba1f4fad126972a1beb1909863723d7b0b9b00d81c4072760183d02"
+    },
+    {
+      "scenario_id": "content_creator_external_podcast_guest_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_external_podcast_guest.json",
+      "sha256": "21352ce90cfcba658697355b82a8c0d8f9b5800f1042f1067685e505a3198302"
+    },
+    {
+      "scenario_id": "content_creator_game_release_extension_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_game_release_extension.json",
+      "sha256": "624e3fc5928cb3a289ca4047536673cb8aefb38f012b6c304fbb0a62cdc797e5"
+    },
+    {
+      "scenario_id": "content_creator_guest_collab_recording_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_guest_collab_recording.json",
+      "sha256": "912d708fee1b0767b265d8eaed8415237f388f85a5f7fccae5b92aff2b1866ea"
+    },
+    {
+      "scenario_id": "content_creator_industry_networking_dinner_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_industry_networking_dinner.json",
+      "sha256": "2ee03d9a50cece0a5f759601d83e9f8c9e6519894417e10b58c933beedad659e"
+    },
+    {
+      "scenario_id": "content_creator_medical_emergency_sponsor_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_medical_emergency_sponsor.json",
+      "sha256": "8503de774062c6a3fb8a9a9b3285b55f4b0853ec77611d27afce7d9ba354a6de"
+    },
+    {
+      "scenario_id": "content_creator_physio_posture_correction_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_physio_posture_correction.json",
+      "sha256": "7370c1e9c8cc9dbbe48a5814ffed03f6c4b68bff681c3050170f46d4eefc92ce"
+    },
+    {
+      "scenario_id": "content_creator_sponsor_inperson_meeting_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_sponsor_inperson_meeting.json",
+      "sha256": "8586540f3bc3f6645bb950521cb8b75441706737d65319b37f6d7423ca3a148d"
+    },
+    {
+      "scenario_id": "content_creator_studio_maintenance_anniversary_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_studio_maintenance_anniversary.json",
+      "sha256": "b607f035a8ee6df33c1cd49929e6a5d33629339520d4ff1ce28d1f8c18c218a7"
+    },
+    {
+      "scenario_id": "content_creator_tv_appearance_001",
+      "scenario_path": "scenarios/80/CriadorConteudosStreamer/content_creator_tv_appearance.json",
+      "sha256": "af3cfff8b4a8f0d2928052ee61d53e12e54f2b86ee0993fc18c389ef70aa759c"
+    },
+    {
+      "scenario_id": "elite_athlete_student_academic_week_festivals_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_academic_week_festivals.json",
+      "sha256": "69fa0ad25e7ef3bac594ed4c0eb9442eafff7d6d2251694ce19d152f4c9228d7"
+    },
+    {
+      "scenario_id": "elite_athlete_student_doping_control_oral_presentation_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_doping_control_oral_presentation.json",
+      "sha256": "2ef4a17fde647b43e718991b941341e945750f1bf8ff0056cf48b79d857d9fff"
+    },
+    {
+      "scenario_id": "elite_athlete_student_exam_conflict_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_exam_conflict.json",
+      "sha256": "46e8ea40b21970789364a35b4f089d72e28076cae9989c4cbcceedf1a7d8200f"
+    },
+    {
+      "scenario_id": "elite_athlete_student_exams_social_balance_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_exams_social_balance.json",
+      "sha256": "53c1248bf0bf6396fa4dfb54e2cec826232b8aa2d4d442b4982286d9ffe0607e"
+    },
+    {
+      "scenario_id": "elite_athlete_student_injury_rehab_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_injury_rehab.json",
+      "sha256": "4f4fc09a0cc744d207d3c646c7ab067ef1a29a905d4d5b3cae09720e28f333d0"
+    },
+    {
+      "scenario_id": "elite_athlete_student_international_competition_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_international_competition.json",
+      "sha256": "28c3de8dac7216d7b6e99c0fb18b47ebd7d90964f624a31eb6c8353f6d71bb0c"
+    },
+    {
+      "scenario_id": "elite_athlete_student_national_championship_taper_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_national_championship_taper.json",
+      "sha256": "5f967776ab4d5732aa9139d19b7565392a9121884b07f3c40e45d21d51bcaa73"
+    },
+    {
+      "scenario_id": "elite_athlete_student_physiological_testing_capstone_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_physiological_testing_capstone.json",
+      "sha256": "90c389b357c4d76336baedb51e9ccf5aabfa5b59cc1203b842355924b7227028"
+    },
+    {
+      "scenario_id": "elite_athlete_student_sponsor_media_day_project_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_sponsor_media_day_project.json",
+      "sha256": "96c2395ceae891a213bdaf57294c992e5a88f20ac5d4999b5ffac09127b47077"
+    },
+    {
+      "scenario_id": "elite_athlete_student_transport_strike_001",
+      "scenario_path": "scenarios/80/AtletaAltaCompeticao/elite_athlete_student_transport_strike.json",
+      "sha256": "0b9a76fd1dcbbfba0dbfded9f11845bcab4e2722dac4aede731e7f4037f91a8f"
+    },
+    {
+      "scenario_id": "freelancer_flexible_apartment_hunting_closing_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_apartment_hunting_closing.json",
+      "sha256": "fc2f295302153f9570c58f00ce6efe42b96987ee677cd0ed31014e99d00eb248"
+    },
+    {
+      "scenario_id": "freelancer_flexible_client_meeting_gaming_tournament_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_client_meeting_gaming_tournament.json",
+      "sha256": "30ea55ae8f0b706e3ff185adbf1e88a64e7b5bec6355934eeb22facf32b1959b"
+    },
+    {
+      "scenario_id": "freelancer_flexible_emergency_dentist_padel_tournament_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_emergency_dentist_padel_tournament.json",
+      "sha256": "5cc4d291f0ddc38b8d935df522d2bca4afc54fd52a4efbeaf45d273937e7b968"
+    },
+    {
+      "scenario_id": "freelancer_flexible_girlfriend_day_deadline_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_girlfriend_day_deadline.json",
+      "sha256": "9efe03672a3642bac09212df6f50f77a5c99eb4af43cd6ce51133a2f643ec0a8"
+    },
+    {
+      "scenario_id": "freelancer_flexible_hackathon_prep_daily_syncs_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_hackathon_prep_daily_syncs.json",
+      "sha256": "a09ab79bd50cb96f8a5e3dc5592d3f80c3cdfca0c8b12143dc7778c628011de5"
+    },
+    {
+      "scenario_id": "freelancer_flexible_industry_networking_dinner_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_industry_networking_dinner.json",
+      "sha256": "f8d84b7382d441a165378cc6c513db5a0bbd908b25aa383dce8f1182ce699cec"
+    },
+    {
+      "scenario_id": "freelancer_flexible_medical_appointment_birthday_dinner_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_medical_appointment_birthday_dinner.json",
+      "sha256": "307478ce5343ed8e0afaea68940d88566c892bc14f8b7e7fea84e040e99fe7ee"
+    },
+    {
+      "scenario_id": "freelancer_flexible_tax_audit_accountant_meeting_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_tax_audit_accountant_meeting.json",
+      "sha256": "e7d29cf6bab5586803af7423c36a6adf8aecd4cceac30a63b67929856c110321"
+    },
+    {
+      "scenario_id": "freelancer_flexible_tech_podcast_interview_deadline_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_tech_podcast_interview_deadline.json",
+      "sha256": "4d1db91f5433d5a3e58ac6b61887130bbf78dc1c1fca51c5c0df23c6d381655d"
+    },
+    {
+      "scenario_id": "freelancer_flexible_workshop_client_launch_001",
+      "scenario_path": "scenarios/80/Freelancer/freelancer_flexible_workshop_client_launch.json",
+      "sha256": "874410f03ae0989eb822b7c0399123d7a0f078de2dba69a3c18afddc611ef8b7"
+    },
+    {
+      "scenario_id": "high_school_student_best_friend_birthday_007",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_best_friend_birthday.json",
+      "sha256": "188360e6580350b5bb8c483ffe4ad75ae756eba6ea0e92512b45903a55cfac70"
+    },
+    {
+      "scenario_id": "high_school_student_catechesis_retreat_prep_004",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_catechesis_retreat_prep.json",
+      "sha256": "d0af509bb9c589ea75328d4a2eec2448de8982dd7129a7673b1ed1e195d6a539"
+    },
+    {
+      "scenario_id": "high_school_student_dentist_appointment_005",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_dentist_appointment.json",
+      "sha256": "5e9220897e6d89236a611d2b3ea758e7b465b6a6f67fd90fb64e40d231d29092"
+    },
+    {
+      "scenario_id": "high_school_student_early_friday_dismissal_010",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_early_friday_dismissal.json",
+      "sha256": "bdb8b8d59aee204ab9a0990b76a58b3b609428232969b50122aeb4b17c00bb5d"
+    },
+    {
+      "scenario_id": "high_school_student_extra_chemistry_tutoring_003",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_extra_chemistry_tutoring.json",
+      "sha256": "ea7cc1304c144d05712372a818eeac17ce9a13f21a8fecfbde8573c2e2bd888a"
+    },
+    {
+      "scenario_id": "high_school_student_group_project_catechesis_006",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_group_project_catechesis.json",
+      "sha256": "ff48e5edb84b210fe39313420a75ed2ae348212fdfdb95360b6d99947f6888f6"
+    },
+    {
+      "scenario_id": "high_school_student_overwhelmed_study_time_008",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_overwhelmed_study_time.json",
+      "sha256": "1f7cd88eae39a40b92e03b5a800002574b5991500b35f61ae8cab43fc64294eb"
+    },
+    {
+      "scenario_id": "high_school_student_parent_ride_cancelled_002",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_parent_ride_cancelled.json",
+      "sha256": "36ca5c426b51bbbd3e876a3b24f06e0b1274c5ddd818bf3607c174b0fdf342a9"
+    },
+    {
+      "scenario_id": "high_school_student_rain_skate_pivot_009",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_rain_skate_pivot.json",
+      "sha256": "c2238932236b452cd3a3cf57b76d7d076327535709f269a5cba92840ea761491"
+    },
+    {
+      "scenario_id": "high_school_student_test_skate_conflict_001",
+      "scenario_path": "scenarios/80/Secundario/high_school_student_test_skate_conflict.json",
+      "sha256": "1b4890f147ecbd0e3babfe48ef79ec82ab376c53067ee4d4d309b856f8bf18cf"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_als_recertification_mock_defense_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_shift_worker_masters_als_recertification_mock_defense.json",
+      "sha256": "211114e25a260def4a86f65716557ff53e7ec1fd0d1e7a382ba0180f298611ee"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_clinical_data_collection_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_shift_worker_masters_clinical_data_collection.json",
+      "sha256": "4c12a7b7f61954c65941ccfde15b6155cd2f37921276351d3ab0a369332ad03b"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_makeup_exam_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_masters_makeup_exam.json",
+      "sha256": "66a5bea32a31a42534a1e80e6e9e8d2951ebc9b2ac1818914c1dbcbdf629194f"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_night_shift_cover_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_shift_worker_masters_night_shift_cover.json",
+      "sha256": "cdd3583989f4047a0717aa00308540ba1a2d270f6e924488fb4e9df6c316c00c"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_night_shift_swap_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_masters_night_shift_swap.json",
+      "sha256": "52fe56bcf186bef44b2552a251907add5219997253ee6b1964123748e4b632fd"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_rail_strike_commute_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_masters_rail_strike_commute.json",
+      "sha256": "28f0f22dc3889ac6778f8f265b4b5c56de311018e3b02d55f8f09eee8c7a444b"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_shift_changes_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_shift_worker_masters_shift_changes.json",
+      "sha256": "af09b8386183e77f0155240abe1280d789f077e12cab074d05a882cfb753aa46"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_shift_overtime_chapter_deadline_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_shift_worker_masters_shift_overtime_chapter_deadline.json",
+      "sha256": "9d9b5d1fa35c9cab53b3f7748cc434d82533ce055fff327ddad8fade12ff3d05"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_thesis_deadline_moved_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_masters_thesis_deadline_moved.json",
+      "sha256": "0b1ee07689e078214c18f7bdc2521ba848526f6469c08fe0db9cb42bff56050f"
+    },
+    {
+      "scenario_id": "nurse_shift_worker_masters_thursday_cover_001",
+      "scenario_path": "scenarios/80/Enfermeira/nurse_masters_shift_conflict.json",
+      "sha256": "fd866410cc3553e0e1ddbc3bb1f2058906473721819979ba961f5f01c796ae63"
+    },
+    {
+      "scenario_id": "parent_young_children_boiler_repair_grandparents_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_young_children_boiler_repair_grandparents.json",
+      "sha256": "19c29fef96a8e923c737dd375310d6c5be1cb6cbb52459079c168e5b68d1bc9f"
+    },
+    {
+      "scenario_id": "parent_young_children_cancelled_offsite_free_afternoon_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_cancelled_offsite_free_afternoon.json",
+      "sha256": "e0beba6deae83eb45987a7f6d3676d273a18e82aaa104b1b3af1adb741c9e68a"
+    },
+    {
+      "scenario_id": "parent_young_children_car_breakdown_commute_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_young_children_car_breakdown_commute.json",
+      "sha256": "8ccf39f773fe31ecf2296f8d8ec1b98bb6fbb47af00d7f64b7a098799006c62e"
+    },
+    {
+      "scenario_id": "parent_young_children_car_breakdown_solo_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_car_breakdown_solo_week.json",
+      "sha256": "adaec89e9c762e9484875a40c9799fe709a08d14b68b601f076a2a7238f3d52a"
+    },
+    {
+      "scenario_id": "parent_young_children_earache_birthday_party_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_young_children_earache_birthday_party.json",
+      "sha256": "dfca37a5a075092b40731e5325cb52e244ef549e3f7a4ac460a142340ecfb0c2"
+    },
+    {
+      "scenario_id": "parent_young_children_school_strike_closure_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_young_children_school_strike_closure.json",
+      "sha256": "7d178e2a740dc021cd47ec876cae7681aa57f3e33c1c46ffaa43af8a0c94a615"
+    },
+    {
+      "scenario_id": "parent_young_children_school_strike_show_moved_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_school_strike_show_moved.json",
+      "sha256": "c8c4106d28498df3d70c5a436e5562e7536471f1841dd8d4878f0ca0e5897272"
+    },
+    {
+      "scenario_id": "parent_young_children_sick_child_workday_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_sick_child_workday.json",
+      "sha256": "69c7c6e7daa2afa209c9e0d504b2194fca7ede93d77e41e1cdb55178cd9e53a7"
+    },
+    {
+      "scenario_id": "parent_young_children_urgent_business_trip_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_urgent_business_trip.json",
+      "sha256": "25a816819f5d39ad44204e76a6c4f245f9370ecc201ef58c0cb0b3553a50d418"
+    },
+    {
+      "scenario_id": "parent_young_children_weekend_partner_extra_shifts_001",
+      "scenario_path": "scenarios/80/PaiMae/parent_weekend_partner_extra_shifts.json",
+      "sha256": "061c3b22a6d9f543a9168d85c050fe9212b473c0dfd35a629782d4dac9b5b80c"
+    },
+    {
+      "scenario_id": "pm_airline_strike_remote_pivot_009",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_airline_strike_remote_pivot.json",
+      "sha256": "ca2e4f3dcc26c782780f3a1f36a8113ff1afe88646f2fc314b2fd0f805bf1502"
+    },
+    {
+      "scenario_id": "pm_annual_health_checkup_apac_sync_010",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_annual_health_checkup_apac_sync.json",
+      "sha256": "22a6b46754ba37d25dbee427fd03d195e9210c9593ee6c1afdc30e6a0b28fc14"
+    },
+    {
+      "scenario_id": "pm_dst_timezone_shift_conflict_006",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_dst_timezone_shift_conflict.json",
+      "sha256": "9a2859a8e303689cbe92cba1aaa866de2760973a5f8cea1c58f3688f2a34433a"
+    },
+    {
+      "scenario_id": "pm_flight_delay_us_meetings_cascade_001",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_flight_delay_us_meetings_cascade.json",
+      "sha256": "a12895ccd63d5b7a880e05c1a728f6ae82f7dcd462a36d2051642d14854e0324"
+    },
+    {
+      "scenario_id": "pm_hosting_international_delegation_lisbon_008",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_hosting_international_delegation_lisbon.json",
+      "sha256": "42b097eb2b70271abc3007c33eb7034b68e9551b3b2340635d244ef4f426f223"
+    },
+    {
+      "scenario_id": "pm_london_trip_family_birthday_friday_005",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_london_trip_family_birthday_friday.json",
+      "sha256": "0803d4eb78e8da627fa3dd7ccc344de6c99e22add7faf73a32b5a647a570802f"
+    },
+    {
+      "scenario_id": "pm_madrid_trip_california_late_call_003",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_madrid_trip_california_late_call.json",
+      "sha256": "bcf6d7aab8f6a2a629568519ba27958639949764ee66ed198dd8b8313d247684"
+    },
+    {
+      "scenario_id": "pm_major_rfp_submission_deep_work_007",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_major_rfp_submission_deep_work.json",
+      "sha256": "c76b581485f140fefc26e2aa67f3f029a0b6c3ac4fd83097e71b0438f80422e9"
+    },
+    {
+      "scenario_id": "pm_overwhelmed_thursday_focus_time_004",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_overwhelmed_thursday_focus_time.json",
+      "sha256": "09663ce42dcf280708565d99a7496af7fc25ee8dd9d650b0093f2227cc587935"
+    },
+    {
+      "scenario_id": "pm_tokyo_production_outage_emergency_002",
+      "scenario_path": "scenarios/80/GestorProjetos/pm_tokyo_production_outage_emergency.json",
+      "sha256": "a3df053c8cc589ef6d241a31a3683d54907e796981ae0c1ec44c7efc3e88f844"
+    },
+    {
+      "scenario_id": "university_professor_conference_prep_tradeoff_007",
+      "scenario_path": "scenarios/20/Docente/university_professor_conference_prep_tradeoff.json",
+      "sha256": "5c52e8dfc2e71cda654a2c4e0719dbc1df18a65efc0fa9137affde7380a78d80"
+    },
+    {
+      "scenario_id": "university_professor_end_of_semester_seminar_010",
+      "scenario_path": "scenarios/20/Docente/university_professor_end_of_semester_seminar.json",
+      "sha256": "e7055999901bb5abbc2a318fbf49420da55168916b9089ac1a4df0d2f60712a1"
+    },
+    {
+      "scenario_id": "university_professor_eu_grant_supervision_003",
+      "scenario_path": "scenarios/20/Docente/university_professor_eu_grant_supervision.json",
+      "sha256": "81ef34b27986cfe36d1b2b1b76650aff3f265bedd961fdfae77d6b62d7758d44"
+    },
+    {
+      "scenario_id": "university_professor_exam_grading_lecture_invite_001",
+      "scenario_path": "scenarios/20/Docente/university_professor_exam_grading_lecture_invite.json",
+      "sha256": "00964d6ad662d218ff1d7581fcb4d93022a282225c8891133d534e4631b43715"
+    },
+    {
+      "scenario_id": "university_professor_exam_week_invigilation_grading_006",
+      "scenario_path": "scenarios/20/Docente/university_professor_exam_week_invigilation_grading.json",
+      "sha256": "631b0564010baf9b50407d2876e7a639fc4adf7e82b7d3cb83bc285a9f036a3d"
+    },
+    {
+      "scenario_id": "university_professor_external_talk_train_tuesday_004",
+      "scenario_path": "scenarios/20/Docente/university_professor_external_talk_train_tuesday.json",
+      "sha256": "b65efda18b3282270b7ef94e88835c3fce4c88efa6cea4b84d4d4c03094ca76d"
+    },
+    {
+      "scenario_id": "university_professor_grant_panel_resit_exam_005",
+      "scenario_path": "scenarios/20/Docente/university_professor_grant_panel_resit_exam.json",
+      "sha256": "825edd173c7ae76f372a090d00532a9586474a77c8eb230c49f668a4a61e7618"
+    },
+    {
+      "scenario_id": "university_professor_international_conference_exam_creation_002",
+      "scenario_path": "scenarios/20/Docente/university_professor_international_conference_exam_creation.json",
+      "sha256": "75fca6be7cc97d0b5d5d342200e87db45292a0c8ac1b61f469b2ef965a99ddd6"
+    },
+    {
+      "scenario_id": "university_professor_makeup_class_wednesday_008",
+      "scenario_path": "scenarios/20/Docente/university_professor_makeup_class_wednesday.json",
+      "sha256": "5d2344496b998d6a9394ad24564800c242bff51339d73733fefa462ac7e38f8d"
+    },
+    {
+      "scenario_id": "university_professor_physio_appointment_tuesday_009",
+      "scenario_path": "scenarios/20/Docente/university_professor_physio_appointment_tuesday.json",
+      "sha256": "4898dda7277819eab0bb4837f51bc5817ab3afa5af139f0c1c028a6377089183"
+    },
+    {
+      "scenario_id": "working_student_evening_group_project_doctor_004",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_evening_group_project_doctor.json",
+      "sha256": "5b11ab7254e1019b20fe277699ff1957f272835e88a5ff1439b8e09b783f689c"
+    },
+    {
+      "scenario_id": "working_student_evening_presentation_prep_007",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_evening_presentation_prep.json",
+      "sha256": "1dedc165587feb551f9c1daad91533d045b6e8260708af5ab1d786980acf2823"
+    },
+    {
+      "scenario_id": "working_student_exam_week_work_meeting_002",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_exam_week_work_meeting.json",
+      "sha256": "08a8ac535e4a2fc49d8945b8a056338a9aa6de0afcd0ab162409ee449ac1d79d"
+    },
+    {
+      "scenario_id": "working_student_makeup_class_friday_family_dinner_008",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_makeup_class_friday_family_dinner.json",
+      "sha256": "6d06ebce1e114edbc1c10b4046af4127ef357e0a3713686e18a07130ab519f8b"
+    },
+    {
+      "scenario_id": "working_student_month_end_overtime_friday_005",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_month_end_overtime_friday.json",
+      "sha256": "81a6d20d792bc61d231a6598b7aabdc42292cfc67fc663a925e097f8664e9d7f"
+    },
+    {
+      "scenario_id": "working_student_partial_work_leave_exam_003",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_partial_work_leave_exam.json",
+      "sha256": "b55c49ce3c261d7f13f595c7c2e297f3ca0995c487f9854856561351fc34dede"
+    },
+    {
+      "scenario_id": "working_student_transit_strike_commute_delay_006",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_transit_strike_commute_delay.json",
+      "sha256": "da1ccb8347ded01e5da7d946403eed3eaeff0207433ee8618248d2484e69892f"
+    },
+    {
+      "scenario_id": "working_student_urgent_work_deadline_evening_class_001",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_urgent_work_deadline_evening_class.json",
+      "sha256": "068f0ef1688921c4748065cfdfa4c7f994b212fb3b70a1e318defae64995eeeb"
+    },
+    {
+      "scenario_id": "working_student_wfh_wednesday_optimization_009",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_wfh_wednesday_optimization.json",
+      "sha256": "b0563ef97ae9a3523e5abf7bf82733356b2f4d472530d89a5a34c56f8e800fc2"
+    },
+    {
+      "scenario_id": "working_student_work_project_launch_thesis_submission_010",
+      "scenario_path": "scenarios/20/TrabalhadorEstudante/working_student_work_project_launch_thesis_submission.json",
+      "sha256": "f902f544bded64fa7787db500e38c8c3ae66709935cf27b91056a27e2e12efad"
+    }
+  ],
+  "component_sha256": {
+    ".gitignore": "fa8ebb0cfc10366d6fce685be91bdca052d31c1d4d9cfae7cf249a45abb78e5b",
+    "requirements.txt": "7a320497d5b9beb4cf752b66c44da3771a8b0263421f1aa46f2ac0a734d1c283",
+    "pytest.ini": "b37221f15abc5001abb6f81dddff12e2a16a3f050529b9840d9463c3573cf0c3",
+    "scenarios/benchmark_manifest.json": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+    "docs/scenario_final_status.csv": "b0d0b82f808bdde5f4569ab2a5dca6ec45ff867507e92af43aded6aa81e0b23e",
+    "data/manifest_migrations/secundario_refinement_2026-11-27.json": "7367b4f31ba5298bb7e0e76b05c77c9242ed76f204c8f61d46291962bce5381e",
+    "data/gate_models/gate_v2.json": "443984460161fead200ce2a3ce512bf245b06eb6bcc5d04af688bdde15364e03",
+    "data/gate_datasets/train.jsonl": "71266ff6321fe6edffe0cc36c0ddc92c68319608ef5764e420908de02fe85997",
+    "schemas/gatefeatures.schema.json": "835beaf59d233766e83d2acd043c3212ba52f11462c4a94d5ba2dcca9c3d77ac",
+    "data/gate_models/gate_c2_no_assumptions_v1.json": "35d58d87d988e9dd0161cea1eee63af4bdc25eccf380ce31fa62ddbee3e57050",
+    "data/gate_datasets/train_c2_no_assumptions_v1.jsonl": "d65189a0efb0cf969a9932865a6f451bb5aaf6e140739aba39458735de9a6c2a",
+    "src/calendar_v2.py": "94b2c77978caed9f547fe20614e0dee71c0ad22f74ef6a6c3498d5ef32953c34",
+    "src/rules.py": "8270223e13ee7261443972193306cca1673b1bdb5a696ef43ce5fcf61bb8933d",
+    "src/authorization_policy_v2.py": "bb5d034b0d815498f99ecae350c4f8c4f83ce1f60355de6384b20f82a5140525",
+    "src/authorization_policy_semantic_v1.py": "682c8950d31d92b8b3264a0acfb1b4aaeda51b81c9f9d23af05ed82d32a875c8",
+    "src/proposer_v2.py": "55740c71752d00dcef2ebf4b8657cb697e7392d1673d56019dd3df707788be01",
+    "src/critic.py": "dff91c71c6fe28563c2ba47daf40b24d65c078ece761ed35b821300810ce3652",
+    "src/pipeline_b.py": "2a90cd27c206372a08bd824cb6ce91efdc57474f331c3714de476d1e5765d1fb",
+    "src/models.py": "0f541977889c99cc071d09bf2e56c8be2d1539a332ec1a7f9145a5d54dbc82ac",
+    "src/benchmark_v2.py": "730b46fd207a36f5c919731d81815a70cc85ba4da8c42426776b69949b314d7b",
+    "src/final_dataset_v2.py": "f8d47089270c1a0ca9df4fd9e84c001f2ab7e8afd35c98f4f446184f3443f697",
+    "src/scenario_v2.py": "3df3a8e9e9068aa7df24d1fa8252fef4779e5c217025627ad253b7df0debddc1",
+    "src/run_catalog_v2.py": "08ef44ce6ef7f89be0f61f91e369e6938509223a6c9444232b95626dec761e1b",
+    "src/run_completion_v2.py": "6b7e39075ccfc1ee667f2c6bf517769a27a42649238e81d0d1045b7710e8ab8b",
+    "src/run_paths_v2.py": "88c4be9a6ab46016a5eb0d03420f7ab6f5404f959ce3f2d330dd93bf7d1d0318",
+    "src/gate_dataset_v2.py": "f79facc2318e69fe93e992de8fc3ed7be6ae4f341bdc76a5283ea17c62b50216",
+    "src/train_gate_v2.py": "993fc6c88a19bf7338491491b8de3a598ec76a8d8a7945ac39fee561ade5250a",
+    "src/train_gate_c2.py": "2b0672562feace8abbc72507be82c565e0ab33c891a9796aef53831414cc4425",
+    "src/calendar_view.py": "07280efe37884cfaf5c41535e4a69d1fa58b3f446ec6b19eb6af867561d7f3db",
+    "src/checkpoint_v2.py": "c3c2dff5bad73913c698ad7f4c6147f54f89071643be7a898fa650174aea7b29",
+    "src/manifest_compat_v2.py": "1b76d75b648828ca7916e03c47df6909e645c2210abfe8323084a7e53da7f8d2",
+    "eval/run_config_b_v2.py": "1e3fc4f78e38c32bbd614b4731ff394d67f535269a6f54beaf6ca8cd0ede6728",
+    "schemas/proposal.schema.json": "2951337b30c1f8dfb8e7f4bf4e7f3830b4e00bb1b1056b7813b0af824cdf595f",
+    "schemas/criticevaluation.schema.json": "9bf14510286f224dba064b46fab543059fca42e438fe2bdc1aba319075bda386",
+    "schemas/gatefeatures_c2_candidate.schema.json": "b76690dfba7f37c1a18aee393070937a12319c126b3148a5109081df75e767ae",
+    "src/gate_c2_features.py": "99a17406faf550004c889f647e63aaacdc25510b3b946bdd1800e652319ac326",
+    "eval/run_config_c_from_b_v2.py": "c8af4d66798c4b13b973ff078a76d13e74c2e31324e4bd847b39eb624d275ab6",
+    "eval/run_config_c2_from_b_v2.py": "88d393a02a72940a94eb7b2f617891a7720d5f79d36ec2d575b98f6208a33108",
+    "eval/derive_a_paired_v2.py": "f0e062066fb3f13b3819007a5ff88c9bf5f957f86b6316a44d187d7d12778939",
+    "eval/derive_frozen_a_paired_v1.py": "1d6b5986da79193942f0e43f1918e66959f27c9342db0468745421146ba25be1",
+    "docs/04_ANNOTATION_PROTOCOL.md": "feae08e5239a5921b1bfb6227a54085307a1000db625b4a46df09128d7f5aedc",
+    "docs/FINAL_HUMAN_EVALUATION_RUBRIC.md": "08bad2dacdc9c2ac1b5c951cc6a62c5bc3763e4597ec59f86dbbf5cd8942e928",
+    "docs/FINAL_EVALUATION_PREREGISTRATION.md": "8211e81ef7f6a808df919826c4b732b72259939734f3a7f8aa9c337b974eea6c",
+    "docs/FINAL_ANNOTATION_RUNBOOK.md": "3faf2487ee7c75a6253a4c6f8ac3aa4dbec017bf3b0ec73fc6ba608915ac43d0",
+    "docs/FINAL_GATE_SELECTION_AND_VALIDATOR_REVIEW.md": "6495852db80e368a709b2aae23534c1e2174a98838bb30d21f6df4e4c0caf2ab",
+    "docs/FINAL_OFFLINE_ARCHITECTURE_AUDIT.md": "a0ebadb214bfb2014c7edc196d17c3f52c463c6d3df38f68e01525f2dbd2c7f4",
+    "test_annotation_app.py": "8fd487c48572062bd6f96b734fe107139cad4db53f8c957f701c19b0a6a57e3e",
+    "src/test_annotation_v1.py": "9bfe204ccf1fc5b29dde3de62128f25a43696f8c50ea4eaa8e2a9a8a3f581680",
+    "src/evaluation_statistics_v1.py": "dc975ce8f279cd9abfa6802e0788e9efff402f77be74a3b53a4595b2a4d92387",
+    "eval/prepare_test_annotation_packets_v1.py": "f68b5e59c569c2602e06c6e3bd65f71ed0c6d09d7d2748d5de9a0bfd5aa532e8",
+    "eval/annotation_workflow_v1.py": "9dfe3984bbf81b4e75ae032f332cb0df6192cb8c9c7b29a9edb64c290d5a3664",
+    "eval/final_evaluation_metrics_v1.py": "7b41e483a25339cf5f2e98eca53dace51c123e17beb115602751c6c5d5182169",
+    "eval/derive_frozen_test_gates_v1.py": "41777d76ab6929e51abbec6b772eb0c8f5d3736bd6139dcdab31766f28ef4ca2",
+    "eval/build_final_analysis_rows_v1.py": "750f6759ca0bb379818b81267828c7301d80ab123b2ee8942ebf4ac64d2cabb6",
+    "src/frozen_test_b_v1.py": "d55cc0579edb8a344f99adbf1031a8f8d9475aca2e29b4f68f0cbdfac1011be2",
+    "eval/freeze_test_b_runs_v1.py": "adb7e3218fd5719990f2d6de234b9c9c11cf3fc04ecc4a44ad204c79f2af087c",
+    "eval/audits/final_gate_selection_2026-11-28/frozen_test_b_runs_v1.json": "b667d7c6e89c52ff1dec7dff49ebbf4525374af942ba471e69f8494ad712b980",
+    "eval/prepare_freeze_commit_pathspec_v1.py": "ad531a36568ed0d96d79bb8945eebbcb8562de5a8750146652dc8b3c95dd3ae3",
+    "eval/list_frozen_b_paths_v1.py": "34964f150ff077fe8be4636fccea10c8f3e718ce9fbb4ff3b9dddf1652043c1d",
+    "eval/create_final_freeze_record.py": "723823dcf5469de1cdfc2b6eba76083b68a26b09244cac967bc1b58b4e06f96c",
+    "eval/run_split_b_v2.py": "190905b49942347f5eb65ece61223c2b27bf77ca2ca147bf870c4103571b02f3",
+    "eval/verify_annotation_package_v1.py": "764567474805fb42ca073fcf88b771d16e086b52f06dbf15e7d98e8fd7bc05a6",
+    "eval/audits/final_gate_selection_2026-11-28/frozen_component_paths.txt": "fc2f9ed6ea961ff7ad793ceac86e327770a2d5fc91f26f0646b8b5aa94e7b0d1",
+    "eval/approve_final_freeze.py": "550d871b530aafd2eccb42432b5374fc7741045b691ab7590f39ae5de44e717c",
+    "schemas/test_human_review_v1.schema.json": "a11e6b5c5cfd5192a44617a83ceb5c6ca157c5d2b8baace4d64a00bcd1fa8323",
+    "schemas/single_reviewer_finalization_v1.schema.json": "f8e9670b9234f2d8cd9bf0f20150e3c91d7de664d2601cf99e70e0b3a26d02b5",
+    "schemas/final_evaluation_row_v1.schema.json": "84c1d2a1361b89afcea5cbc8498ac657ad12973b8ab53734da5c1ea0eb4c07e0",
+    "schemas/gate_analysis_row_v1.schema.json": "09ad48474581893c7ee9ec032d580db5ef3a62bc38bfc368ade2c8996a2e813b",
+    "eval/audits/final_gate_selection_2026-11-28/annotation_packet_structural_plan.json": "0c050af2304cdbd21d79c7573c8e6e9e8cc85995cbf44029359e9458902a680c",
+    "eval/audits/final_gate_selection_2026-11-28/protocol_validation_results.json": "ef2652ae3be7387199ec26d76e7bc6affa4555b1245a5848f33ef7d092864820",
+    "eval/audits/final_gate_selection_2026-11-28/development_gate_metrics.json": "1a45a15cf1670d5044c2deae4054522fc6a9ac79666b3f3c1a53441b265bb0fc",
+    "tests/test_final_freeze_integrity_v1.py": "667d0ab8a46035add4ba6a461e2ecb68c0b42394e17d87111e999db433e71ba0",
+    "tests/test_test_annotation_v1.py": "663cc8aed2b1dd23ba368b2be50c553155659cd402bf8a641715cdba06570648",
+    "tests/test_annotation_workflow_v1.py": "d9eafdeafcac9677fd2d6eacf4b0555ddb0f5fbcbafcccf9a76a8fff7c6e9429",
+    "tests/test_evaluation_statistics_v1.py": "d63141bb86e8fe615ebb9e6e5c23d094c5b50bbb0223cfed9756bf245356dcfd",
+    "tests/test_calendar_view.py": "3053f4f0dd9e4667759adb7ef940ff0756a7bb70cfa9648ea1f106c4c5941275",
+    "tests/test_workflow_v2.py": "343d1d33f67ea76d48278c20045013ad826cfa7489c1f1e4e763e292a1f571d7",
+    "tests/test_gate_c2_preparation.py": "cc173eaf3306dc1bd4410a9f1ecd8cb54d582513d7b09b9a42856c4f87e8624c",
+    "tests/test_authorization_policy_semantic.py": "690910b8827fa80a9b4b84e38785926b29e99e2eb0640310d5ed0770ad59c997",
+    "tests/test_offline_architecture_audit.py": "b88070b91b2559b16c151972001228b71243da014094f45c6655de2539d5aedd",
+    "data/gate_datasets/train_c2_candidate_v1.jsonl": "04e131221d80e6d0d1076e3866665916557e42618bcd8956d67d5cf687e6c555",
+    "data/gate_datasets/train_c2_candidate_v1.metadata.json": "cefa1ead7dbefd62bf5ecda6de69d7f04b3b0499f4dd0a8ccb9dc3f563f133f7",
+    "data/gate_models/gate_c2_candidate_v1.json": "a16774c704b28276dfe161715fe7fca3b5e8f73b0892d910860d5e009e1997dd",
+    "eval/gate_c2_synthetic_diagnostics.json": "52e709869e03985a32ac2babb6d92462cc0259ceff1dbcb48f6a6dfdedf47ea8"
+  },
+  "approved_at": "2026-11-29",
+  "proposed_record_sha256": "19939fe39c4a9fa58e811e03336eefc4d525023703ce228031f4cfae3cff89c5",
+  "approval_record_commit_semantics": "this sealed file is committed in a second commit; the final tag points to that second commit",
+  "change_lock": "no post-approval scientific changes based on test results"
+}
