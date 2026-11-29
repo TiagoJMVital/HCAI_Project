@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from calendar_v2 import SIMULATOR_VERSION, simulate  # noqa: E402
+from checkpoint_v2 import (checkpoint_path as default_checkpoint_path,
+                           load_checkpoint, write_checkpoint)  # noqa: E402
 from critic import (LEGACY_RESULT_CALENDAR_VERSION, RESULT_CALENDAR_VERSION,
                     SYSTEM as CRITIC_SYSTEM, final_calendar_view)  # noqa: E402
 from llm import get_provider  # noqa: E402
@@ -107,6 +109,7 @@ def run_one(root: Path, scenario_id: str, proposer_provider, critic_provider,
             settings: CriticSettings | None = None, *, experiment_id: str | None = None,
             repeat_index: int = 0,
             initial_proposal_from: Path | None = None,
+            resume_checkpoint: Path | None = None,
             manifest_row: dict | None = None, scenario_path: Path | None = None,
             dataset_manifest_sha256: str | None = None) -> Path:
     row = manifest_row or next((r for r in load_manifest(root) if r["scenario_id"] == scenario_id), None)
@@ -121,12 +124,75 @@ def run_one(root: Path, scenario_id: str, proposer_provider, critic_provider,
     aggregate_fingerprint = (hashlib.sha256(json.dumps(
         [rule.model_dump(mode="json") for rule in source.aggregate_requirements],
         sort_keys=True).encode()).hexdigest() if source.aggregate_requirements else None)
+    prompt_versions = {"proposer_sha256": hashlib.sha256(SYSTEM_V2.encode()).hexdigest(),
+                       "proposer_wire_schema_version": PROPOSER_WIRE_SCHEMA_VERSION,
+                       "proposer_wire_schema_sha256": PROPOSER_WIRE_SCHEMA_SHA256,
+                       "proposer_revision_sha256": hashlib.sha256(REVISION_GUIDANCE.encode()).hexdigest(),
+                       "critic_sha256": hashlib.sha256(CRITIC_SYSTEM.encode()).hexdigest()}
+    scientific_context = {
+        "scenario_id": scenario_id,
+        "scenario_sha256": hashlib.sha256(scenario_path.read_bytes()).hexdigest(),
+        "dataset_manifest_sha256": dataset_manifest_sha256 or hashlib.sha256(
+            (root / "data" / "benchmark_manifest.json").read_bytes()).hexdigest(),
+        "prompt_versions": prompt_versions,
+        "proposer_provider": proposer_provider.name,
+        "proposer_model": proposer_provider.model,
+        "proposer_generation_config": proposer_provider.generation_config(),
+        "critic_provider": critic_provider.name,
+        "critic_model": critic_provider.model,
+        "critic_generation_config": critic_provider.generation_config(),
+        "critic_settings": {
+            "threshold": (settings or CriticSettings()).threshold,
+            "max_refinements": (settings or CriticSettings()).max_refinements,
+            "min_dimension_score": (settings or CriticSettings()).min_dimension_score,
+        },
+        "simulator_version": SIMULATOR_VERSION,
+        "result_calendar_version": RESULT_CALENDAR_VERSION,
+    }
+    resume_record = None
+    prior_elapsed = 0.0
+    if resume_checkpoint is not None:
+        resume_record = load_checkpoint(resume_checkpoint, expected_context=scientific_context)
+        if resume_record.get("scenario_id") != scenario_id:
+            raise ValueError("checkpoint scenario does not match requested scenario")
+        run_id = resume_record["run_id"]
+        generated_at = resume_record["generated_at"]
+        prior_elapsed = float(resume_record["checkpoint"].get("elapsed_seconds", 0.0))
+        target_checkpoint = resume_checkpoint
+    else:
+        run_id = uuid.uuid4().hex
+        generated_at = datetime.now(timezone.utc).isoformat()
+        target_checkpoint = default_checkpoint_path(root, scenario_id, run_id)
+    record_context = {
+        "schema_version": "2.0", "profile_id": source.profile.profile_id,
+        "scenario_sha256": scientific_context["scenario_sha256"],
+        "aggregate_requirements_sha256": aggregate_fingerprint,
+        "confirmed_changes_sha256": confirmed_changes_fingerprint(source),
+        "simulator_version": SIMULATOR_VERSION,
+        "dataset_manifest_sha256": scientific_context["dataset_manifest_sha256"],
+        "split": row["split"], "run_id": run_id,
+        "experiment_id": experiment_id, "repeat_index": repeat_index,
+        "generated_at": generated_at, "prompt_versions": prompt_versions,
+    }
+    if resume_record is not None:
+        for key in ("experiment_id", "repeat_index"):
+            if resume_record.get(key) != record_context[key]:
+                raise ValueError(f"checkpoint {key} is incompatible")
     started = time.monotonic()
+
+    def persist_checkpoint(snapshot: dict, stage: str, iteration: int) -> None:
+        write_checkpoint(target_checkpoint, snapshot, stage=stage, iteration=iteration,
+                         scientific_context=scientific_context,
+                         elapsed_seconds=prior_elapsed + time.monotonic() - started)
+
     record = run_config_b(source.profile, runtime, proposer_provider=proposer_provider,
                           critic_provider=critic_provider, settings=settings,
                           proposer_fn=propose_v2,
                           simulate_fn=lambda proposal: simulate(source, proposal),
-                          initial_proposal=replay_proposal)
+                          initial_proposal=replay_proposal,
+                          checkpoint_fn=persist_checkpoint,
+                          resume_record=resume_record,
+                          record_context=record_context)
     if replay_source is not None:
         record["replay_source"] = replay_source
         original_payload = json.loads(initial_proposal_from.read_text(encoding="utf-8"))["initial_proposal"]
@@ -134,26 +200,12 @@ def run_one(root: Path, scenario_id: str, proposer_provider, critic_provider,
         record["iterations"][0]["proposal"] = original_payload
         if record["refinements"] == 0:
             record["final_proposal"] = original_payload
-    record.update(schema_version="2.0", profile_id=source.profile.profile_id,
-                  scenario_sha256=hashlib.sha256(scenario_path.read_bytes()).hexdigest(),
-                  aggregate_requirements_sha256=aggregate_fingerprint,
-                  confirmed_changes_sha256=confirmed_changes_fingerprint(source),
-                  simulator_version=SIMULATOR_VERSION,
-                  dataset_manifest_sha256=dataset_manifest_sha256 or hashlib.sha256(
-                      (root / "data" / "benchmark_manifest.json").read_bytes()).hexdigest(),
-                  split=row["split"], run_id=uuid.uuid4().hex,
-                  experiment_id=experiment_id, repeat_index=repeat_index,
-                  generated_at=datetime.now(timezone.utc).isoformat(),
-                  prompt_versions={"proposer_sha256": hashlib.sha256(SYSTEM_V2.encode()).hexdigest(),
-                                   "proposer_wire_schema_version": PROPOSER_WIRE_SCHEMA_VERSION,
-                                   "proposer_wire_schema_sha256": PROPOSER_WIRE_SCHEMA_SHA256,
-                                   "proposer_revision_sha256": hashlib.sha256(REVISION_GUIDANCE.encode()).hexdigest(),
-                                   "critic_sha256": hashlib.sha256(CRITIC_SYSTEM.encode()).hexdigest()},
-                  seconds=round(time.monotonic() - started, 3))
+    record["seconds"] = round(prior_elapsed + time.monotonic() - started, 3)
     if record["final_proposal"] is not None:
         _, report = simulate(source, Proposal.model_validate(record["final_proposal"]))
         record["technical_validation"] = report
     validate_completed_record(record, "B")
+    persist_checkpoint(record, "published_terminal", record["refinements"])
     out = run_result_path(root, scenario_id, record["run_id"], "B", manifest_row=row)
     publish_completed_record(out, record, runs_root=root / "eval/runs")
     return out
@@ -172,6 +224,8 @@ def main() -> None:
     parser.add_argument("--repeat-index", type=int, default=0)
     parser.add_argument("--initial-proposal-from", type=Path,
                         help="reuse the first proposal from a prior schema-2 B run; skip initial Proposer call")
+    parser.add_argument("--resume-checkpoint", type=Path,
+                        help="resume an unfinished, compatible atomic B checkpoint")
     args = parser.parse_args()
     if args.repeat_index < 0:
         parser.error("--repeat-index must be >= 0")
@@ -188,6 +242,7 @@ def main() -> None:
                                       max_refinements=args.max_refinements),
                        experiment_id=args.experiment_id, repeat_index=args.repeat_index,
                        initial_proposal_from=args.initial_proposal_from,
+                       resume_checkpoint=args.resume_checkpoint,
                        manifest_row=row, scenario_path=Path(row.get("scenario_path") or
                            resolve_scenario_path(ROOT, args.only)),
                        dataset_manifest_sha256=final_manifest_hash)

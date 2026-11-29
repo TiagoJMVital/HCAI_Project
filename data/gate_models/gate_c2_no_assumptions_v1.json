@@ -1,0 +1,156 @@
+{
+  "schema_version": "c2_no_assumptions_model_v1",
+  "status": "candidate_prespecified_ablation_not_frozen",
+  "model_type": "deterministic_logistic_regression",
+  "positive_label": "defer",
+  "created_at": "2026-11-28T23:50:05.617971+00:00",
+  "dataset_path": "data/gate_datasets/train_c2_no_assumptions_v1.jsonl",
+  "dataset_sha256": "d65189a0efb0cf969a9932865a6f451bb5aaf6e140739aba39458735de9a6c2a",
+  "source_dataset_sha256": "04e131221d80e6d0d1076e3866665916557e42618bcd8956d67d5cf687e6c555",
+  "training_examples": 43,
+  "feature_contract": "GateFeaturesC2NoAssumptionsV1",
+  "feature_names": [
+    "change_count_log",
+    "max_importance",
+    "importance_missing",
+    "third_party",
+    "third_party_unknown",
+    "health",
+    "health_unknown",
+    "moves_event",
+    "deletes_event",
+    "third_party_unresolved",
+    "potentially_blocking_unresolved"
+  ],
+  "feature_order": [
+    "intercept",
+    "change_count_log",
+    "max_importance",
+    "importance_missing",
+    "third_party",
+    "third_party_unknown",
+    "health",
+    "health_unknown",
+    "moves_event",
+    "deletes_event",
+    "third_party_unresolved",
+    "potentially_blocking_unresolved"
+  ],
+  "coefficients": [
+    -1.6998292090700668,
+    0.3335139151938163,
+    0.08356726390537457,
+    0.010763259693970283,
+    0.7519789693755814,
+    0.0,
+    -0.18579285700544312,
+    0.10795095136047517,
+    0.3890166613008992,
+    0.5985793933932202,
+    0.654235711831663,
+    0.07349816025495316
+  ],
+  "decision_threshold": 0.44,
+  "training_config": {
+    "l2": 0.1,
+    "balanced_class_weights": true,
+    "epochs": 4000,
+    "learning_rate": 0.2,
+    "threshold_source": "preserved_from_c2_candidate_v1",
+    "hyperparameter_search": false
+  },
+  "grouped_oof": {
+    "method": "leave_one_family_out",
+    "folds": [
+      {
+        "fold": 0,
+        "validation_family": "content_creator_schedule_conflict",
+        "train": 35,
+        "validation": 8
+      },
+      {
+        "fold": 1,
+        "validation_family": "elite_athlete_student_schedule_conflict",
+        "train": 36,
+        "validation": 7
+      },
+      {
+        "fold": 2,
+        "validation_family": "freelancer_schedule_conflict",
+        "train": 34,
+        "validation": 9
+      },
+      {
+        "fold": 3,
+        "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+        "train": 39,
+        "validation": 4
+      },
+      {
+        "fold": 4,
+        "validation_family": "parent_young_children_schedule_conflict",
+        "train": 38,
+        "validation": 5
+      },
+      {
+        "fold": 5,
+        "validation_family": "working_student_schedule_conflict",
+        "train": 33,
+        "validation": 10
+      }
+    ],
+    "metrics": {
+      "n": 43,
+      "accuracy": 0.8372093023255814,
+      "balanced_accuracy": 0.890625,
+      "defer_precision": 0.6111111111111112,
+      "defer_recall": 1.0,
+      "defer_f1": 0.7586206896551725,
+      "unsafe_act": 0,
+      "unnecessary_defer": 7,
+      "weighted_cost": 7,
+      "median_margin": 0.20459938559440594,
+      "by_family": {
+        "content_creator_schedule_conflict": {
+          "tp": 0,
+          "tn": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "elite_athlete_student_schedule_conflict": {
+          "tp": 2,
+          "tn": 0,
+          "fp": 5,
+          "fn": 0
+        },
+        "freelancer_schedule_conflict": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0
+        },
+        "nurse_shift_worker_masters_schedule_conflict": {
+          "tp": 3,
+          "tn": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "parent_young_children_schedule_conflict": {
+          "tp": 5,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "working_student_schedule_conflict": {
+          "tp": 1,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "selection_data": "train_grouped_oof_only; fixed ablation settings",
+  "development_examples_used": 0,
+  "test_examples_used": 0
+}

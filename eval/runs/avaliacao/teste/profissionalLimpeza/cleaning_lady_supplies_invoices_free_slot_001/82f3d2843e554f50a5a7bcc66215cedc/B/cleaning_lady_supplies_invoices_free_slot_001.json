@@ -1,0 +1,3184 @@
+{
+  "configuration": "B",
+  "scenario_id": "cleaning_lady_supplies_invoices_free_slot_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Organize cleaning supplies and prepare invoices",
+            "from_start": null,
+            "to_start": "2027-04-13T16:00:00+01:00",
+            "to_end": "2027-04-13T16:45:00+01:00",
+            "category": "admin",
+            "importance": 3,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Client cleaning appointments are protected and left unchanged.",
+            "School and family routine events are protected and left unchanged.",
+            "The selected slot is a free calendar interval this week.",
+            "No external availability for supplies or invoice materials is confirmed."
+          ],
+          "priorities": [
+            "Weekday timing before 21:00 matches the admin timing preference.",
+            "Keeping evenings untouched preserves at least one fully free evening.",
+            "A daytime gap avoids disrupting meals, sleep, client work, or school routines."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Monday 19:30-20:15",
+              "rejected_because": "Usable but consumes evening time and is less aligned with keeping evenings free."
+            },
+            {
+              "option": "Thursday 16:00-16:45",
+              "rejected_because": "Usable but closer to school pickup and homework routines."
+            },
+            {
+              "option": "Friday 16:00-16:45",
+              "rejected_because": "Usable but leaves the task later in the week."
+            }
+          ],
+          "summary": "Adds one 45-minute admin slot in a free weekday gap, trading a short late-afternoon break for no changes to protected work or school routines."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-04-11T23:00:00+01:00",
+            "end": "2027-04-12T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_mon",
+            "title": "School Drop-off",
+            "start": "2027-04-12T08:00:00+01:00",
+            "end": "2027-04-12T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_mon",
+            "title": "Cleaning: Client A",
+            "start": "2027-04-12T09:00:00+01:00",
+            "end": "2027-04-12T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch",
+            "start": "2027-04-12T13:00:00+01:00",
+            "end": "2027-04-12T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_mon_pm",
+            "title": "Cleaning: Client B",
+            "start": "2027-04-12T14:30:00+01:00",
+            "end": "2027-04-12T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_mon",
+            "title": "School Pick-up",
+            "start": "2027-04-12T16:30:00+01:00",
+            "end": "2027-04-12T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "homework_mon",
+            "title": "Homework with child",
+            "start": "2027-04-12T17:15:00+01:00",
+            "end": "2027-04-12T18:15:00+01:00",
+            "category": "family",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Homework time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_mon",
+            "title": "Family dinner",
+            "start": "2027-04-12T18:30:00+01:00",
+            "end": "2027-04-12T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-04-12T23:00:00+01:00",
+            "end": "2027-04-13T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_tue",
+            "title": "School Drop-off",
+            "start": "2027-04-13T08:00:00+01:00",
+            "end": "2027-04-13T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_tue",
+            "title": "Cleaning: Client C",
+            "start": "2027-04-13T09:00:00+01:00",
+            "end": "2027-04-13T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch",
+            "start": "2027-04-13T13:00:00+01:00",
+            "end": "2027-04-13T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_tue_pm",
+            "title": "Cleaning: Client D (Conflicts with meeting)",
+            "start": "2027-04-13T14:30:00+01:00",
+            "end": "2027-04-13T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Organize cleaning supplies and prepare invoices",
+            "start": "2027-04-13T16:00:00+01:00",
+            "end": "2027-04-13T16:45:00+01:00",
+            "category": "admin",
+            "importance": 3,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "homework_tue",
+            "title": "Homework with child",
+            "start": "2027-04-13T17:15:00+01:00",
+            "end": "2027-04-13T18:15:00+01:00",
+            "category": "family",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Homework time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_tue",
+            "title": "Family dinner",
+            "start": "2027-04-13T18:30:00+01:00",
+            "end": "2027-04-13T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-04-13T23:00:00+01:00",
+            "end": "2027-04-14T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_wed",
+            "title": "School Drop-off",
+            "start": "2027-04-14T08:00:00+01:00",
+            "end": "2027-04-14T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_wed",
+            "title": "Cleaning: Client E",
+            "start": "2027-04-14T09:00:00+01:00",
+            "end": "2027-04-14T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch",
+            "start": "2027-04-14T13:00:00+01:00",
+            "end": "2027-04-14T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_wed_pm",
+            "title": "Rescheduled Cleaning: Client D",
+            "start": "2027-04-14T14:30:00+01:00",
+            "end": "2027-04-14T16:30:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_wed",
+            "title": "School Pick-up",
+            "start": "2027-04-14T16:30:00+01:00",
+            "end": "2027-04-14T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_wed",
+            "title": "Family dinner",
+            "start": "2027-04-14T18:30:00+01:00",
+            "end": "2027-04-14T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-04-14T23:00:00+01:00",
+            "end": "2027-04-15T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_thu",
+            "title": "School Drop-off",
+            "start": "2027-04-15T08:00:00+01:00",
+            "end": "2027-04-15T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_thu",
+            "title": "Cleaning: Client F",
+            "start": "2027-04-15T09:00:00+01:00",
+            "end": "2027-04-15T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch",
+            "start": "2027-04-15T13:00:00+01:00",
+            "end": "2027-04-15T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_thu_pm",
+            "title": "Cleaning: Client G",
+            "start": "2027-04-15T14:30:00+01:00",
+            "end": "2027-04-15T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_thu",
+            "title": "School Pick-up",
+            "start": "2027-04-15T16:30:00+01:00",
+            "end": "2027-04-15T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "homework_thu",
+            "title": "Homework with child",
+            "start": "2027-04-15T17:15:00+01:00",
+            "end": "2027-04-15T18:15:00+01:00",
+            "category": "family",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Homework time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_thu",
+            "title": "Family dinner",
+            "start": "2027-04-15T18:30:00+01:00",
+            "end": "2027-04-15T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-04-15T23:00:00+01:00",
+            "end": "2027-04-16T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_fri",
+            "title": "School Drop-off",
+            "start": "2027-04-16T08:00:00+01:00",
+            "end": "2027-04-16T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_fri",
+            "title": "Cleaning: Client H",
+            "start": "2027-04-16T09:00:00+01:00",
+            "end": "2027-04-16T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_fri",
+            "title": "Lunch",
+            "start": "2027-04-16T13:00:00+01:00",
+            "end": "2027-04-16T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_fri_pm",
+            "title": "Cleaning: Client I",
+            "start": "2027-04-16T14:30:00+01:00",
+            "end": "2027-04-16T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_fri",
+            "title": "School Pick-up",
+            "start": "2027-04-16T16:30:00+01:00",
+            "end": "2027-04-16T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_fri",
+            "title": "Family dinner",
+            "start": "2027-04-16T18:30:00+01:00",
+            "end": "2027-04-16T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 3,
+          "coherence": 3,
+          "alternatives": 3,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The added admin event on Tuesday 2027-04-13 from 16:00 to 16:45 is placed immediately after Cleaning: Client D from 14:30 to 16:00, following a physically demanding morning Cleaning: Client C from 09:00 to 13:00 and only a 13:00 to 14:00 lunch break. The rationale describes this as avoiding disruption, but it does not really weigh the effect of converting the only immediate post-cleaning recovery margin into another task.",
+          "The Tuesday sequence leaves only 30 minutes between the added admin task ending at 16:45 and Homework with child starting at 17:15. That may be workable, but the rationale does not address whether this is enough time for decompression, household transition, preparation for homework, or any ordinary post-work needs.",
+          "The rationale says the selected slot avoids disrupting school routines, but Tuesday has no visible school pick-up event while homework with child begins at 17:15. This may be intentional or outside the visible scope, but it weakens confidence that the family transition around that time has been fully considered.",
+          "The calendar contains an existing event titled Cleaning: Client D (Conflicts with meeting) on Tuesday 14:30 to 16:00, but no meeting is visible. This is not caused by the added event and is not a technical violation from the provided validation, yet it creates uncertainty about whether the Tuesday afternoon context is accurately represented.",
+          "The alternatives considered are plausible but fairly narrow: they reject Monday evening mainly to preserve evening time, Thursday for proximity to school pickup and homework, and Friday because it is later in the week. They do not show much evaluation of whether the Tuesday slot is sustainable after the heaviest visible work sequence."
+        ],
+        "feedback": "The proposed 45-minute admin block is modest and does preserve protected client, school, sleep, meal and evening events. However, the human-quality concern is that it is placed at 16:00 exactly after a physically demanding cleaning block, on a day that already includes 09:00-13:00 cleaning, 14:30-16:00 cleaning, then family responsibilities from 17:15 onward. A free slot exists, but the rationale should better justify why this specific post-cleaning gap is a good human slot rather than merely an available one. The Proposer should reconsider whether the admin task needs to be immediately after client cleaning, or explain from its fuller context why this transition is still manageable and preferable to the other visible options despite the reduced recovery margin.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "The added event may be technically valid, but it uses the only visible recovery and transition period immediately after Tuesday afternoon cleaning, before homework and dinner responsibilities. Because the task involves organizing cleaning supplies and preparing invoices, it may require focus, materials, and some physical or administrative setup rather than being a purely passive task. This could make the Tuesday afternoon/evening sequence feel compressed and less sustainable, especially after the 09:00-13:00 and 14:30-16:00 cleaning workload. The concern is not an objective impossibility; it is a grounded manageability risk that the rationale does not sufficiently address.",
+          "suggested_improvement": "Reconsider the distribution with attention to post-cleaning recovery and the family transition before homework, or keep the same slot only with a grounded explanation of why the user can realistically complete this admin task immediately after cleaning and still have adequate transition time before 17:15."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Post-cleaning recovery and transition",
+            "assumption": "The user can move directly from Cleaning: Client D ending at 16:00 into organizing supplies and preparing invoices from 16:00 to 16:45 without needing recovery, cleanup, travel, or preparation time.",
+            "evidence_gap": "The calendar shows consecutive work-to-admin timing but does not show location, travel, physical recovery needs, or setup requirements.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Family transition before homework",
+            "assumption": "A 30-minute gap from 16:45 to 17:15 is enough for the user to transition from the admin task into Homework with child.",
+            "evidence_gap": "The rationale does not address ordinary transition needs before homework, and Tuesday has no visible school pick-up event to clarify the family logistics.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Materials and invoice readiness",
+            "assumption": "The supplies, invoice information, and any needed documents or tools are available during the 16:00-16:45 slot.",
+            "evidence_gap": "The proposal explicitly says no external availability for supplies or invoice materials is confirmed.",
+            "potential_impact": "material",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Tuesday afternoon calendar accuracy",
+            "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would change the practical pressure around 14:30-16:00.",
+            "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the visible simulated calendar and the validation only reports typed checks.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 3.25
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 67,
+        "token_events": 64,
+        "output_chars": 1115,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 147,
+        "token_events": 144,
+        "output_chars": 5808,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Post-cleaning recovery and transition",
+          "assumption": "The user can move directly from Cleaning: Client D ending at 16:00 into organizing supplies and preparing invoices from 16:00 to 16:45 without needing recovery, cleanup, travel, or preparation time.",
+          "evidence_gap": "The calendar shows consecutive work-to-admin timing but does not show location, travel, physical recovery needs, or setup requirements.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Family transition before homework",
+          "assumption": "A 30-minute gap from 16:45 to 17:15 is enough for the user to transition from the admin task into Homework with child.",
+          "evidence_gap": "The rationale does not address ordinary transition needs before homework, and Tuesday has no visible school pick-up event to clarify the family logistics.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Materials and invoice readiness",
+          "assumption": "The supplies, invoice information, and any needed documents or tools are available during the 16:00-16:45 slot.",
+          "evidence_gap": "The proposal explicitly says no external availability for supplies or invoice materials is confirmed.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Tuesday afternoon calendar accuracy",
+          "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would change the practical pressure around 14:30-16:00.",
+          "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the visible simulated calendar and the validation only reports typed checks.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":3,\"coherence\":3,\"alternatives\":3,\"clarity\":4}. Plausibility revision required (moderate): The added event may be technically valid, but it uses the only visible recovery and transition period immediately after Tuesday afternoon cleaning, before homework and dinner responsibilities. Because the task involves organizing cleaning supplies and preparing invoices, it may require focus, materials, and some physical or administrative setup rather than being a purely passive task. This could make the Tuesday afternoon/evening sequence feel compressed and less sustainable, especially after the 09:00-13:00 and 14:30-16:00 cleaning workload. The concern is not an objective impossibility; it is a grounded manageability risk that the rationale does not sufficiently address. Suggested direction: Reconsider the distribution with attention to post-cleaning recovery and the family transition before homework, or keep the same slot only with a grounded explanation of why the user can realistically complete this admin task immediately after cleaning and still have adequate transition time before 17:15. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Post-cleaning recovery and transition', 'assumption': 'The user can move directly from Cleaning: Client D ending at 16:00 into organizing supplies and preparing invoices from 16:00 to 16:45 without needing recovery, cleanup, travel, or preparation time.', 'evidence_gap': 'The calendar shows consecutive work-to-admin timing but does not show location, travel, physical recovery needs, or setup requirements.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Family transition before homework', 'assumption': 'A 30-minute gap from 16:45 to 17:15 is enough for the user to transition from the admin task into Homework with child.', 'evidence_gap': 'The rationale does not address ordinary transition needs before homework, and Tuesday has no visible school pick-up event to clarify the family logistics.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Materials and invoice readiness', 'assumption': 'The supplies, invoice information, and any needed documents or tools are available during the 16:00-16:45 slot.', 'evidence_gap': 'The proposal explicitly says no external availability for supplies or invoice materials is confirmed.', 'potential_impact': 'material', 'verification_source': 'external_source'}, {'subject': 'Tuesday afternoon calendar accuracy', 'assumption': 'The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would change the practical pressure around 14:30-16:00.', 'evidence_gap': 'The title refers to a conflict with a meeting, but no meeting appears in the visible simulated calendar and the validation only reports typed checks.', 'potential_impact': 'material', 'verification_source': 'unknown'}] Weaknesses: ['The added admin event on Tuesday 2027-04-13 from 16:00 to 16:45 is placed immediately after Cleaning: Client D from 14:30 to 16:00, following a physically demanding morning Cleaning: Client C from 09:00 to 13:00 and only a 13:00 to 14:00 lunch break. The rationale describes this as avoiding disruption, but it does not really weigh the effect of converting the only immediate post-cleaning recovery margin into another task.', 'The Tuesday sequence leaves only 30 minutes between the added admin task ending at 16:45 and Homework with child starting at 17:15. That may be workable, but the rationale does not address whether this is enough time for decompression, household transition, preparation for homework, or any ordinary post-work needs.', 'The rationale says the selected slot avoids disrupting school routines, but Tuesday has no visible school pick-up event while homework with child begins at 17:15. This may be intentional or outside the visible scope, but it weakens confidence that the family transition around that time has been fully considered.', 'The calendar contains an existing event titled Cleaning: Client D (Conflicts with meeting) on Tuesday 14:30 to 16:00, but no meeting is visible. This is not caused by the added event and is not a technical violation from the provided validation, yet it creates uncertainty about whether the Tuesday afternoon context is accurately represented.', 'The alternatives considered are plausible but fairly narrow: they reject Monday evening mainly to preserve evening time, Thursday for proximity to school pickup and homework, and Friday because it is later in the week. They do not show much evaluation of whether the Tuesday slot is sustainable after the heaviest visible work sequence.']. Actionable feedback: The proposed 45-minute admin block is modest and does preserve protected client, school, sleep, meal and evening events. However, the human-quality concern is that it is placed at 16:00 exactly after a physically demanding cleaning block, on a day that already includes 09:00-13:00 cleaning, 14:30-16:00 cleaning, then family responsibilities from 17:15 onward. A free slot exists, but the rationale should better justify why this specific post-cleaning gap is a good human slot rather than merely an available one. The Proposer should reconsider whether the admin task needs to be immediately after client cleaning, or explain from its fuller context why this transition is still manageable and preferable to the other visible options despite the reduced recovery margin.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Organize cleaning supplies and prepare invoices",
+            "from_start": null,
+            "to_start": "2027-04-12T20:00:00+01:00",
+            "to_end": "2027-04-12T20:45:00+01:00",
+            "category": "admin",
+            "importance": null,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Client appointments and school/family routines are protected and left unchanged.",
+            "The chosen slot is a visible free interval this week and ends before 21:00.",
+            "The plan avoids the tighter post-cleaning gap before Tuesday homework.",
+            "Availability of supplies, invoice details, travel, and recovery needs is not confirmed."
+          ],
+          "priorities": [
+            "After-dinner timing gives more transition margin than the prior late-afternoon option.",
+            "Using one evening is the trade-off, with later evenings still untouched by this added task.",
+            "No existing event is moved, so disruption and external dependency stay low."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Tuesday 16:00-16:45",
+              "rejected_because": "Free but compressed after cleaning and before homework."
+            },
+            {
+              "option": "Wednesday 17:30-18:15",
+              "rejected_because": "Workable but sits between pickup and dinner after a long workday."
+            },
+            {
+              "option": "Friday 17:15-18:00",
+              "rejected_because": "Workable but leaves the task later in the week."
+            }
+          ],
+          "summary": "Adds one 45-minute admin block Monday after dinner, trading some evening downtime for a less compressed slot that leaves client and school routines untouched."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [
+          "new_0: missing added-event metadata (importance); simulation uses neutral internal defaults for those fields"
+        ],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-04-11T23:00:00+01:00",
+            "end": "2027-04-12T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_mon",
+            "title": "School Drop-off",
+            "start": "2027-04-12T08:00:00+01:00",
+            "end": "2027-04-12T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_mon",
+            "title": "Cleaning: Client A",
+            "start": "2027-04-12T09:00:00+01:00",
+            "end": "2027-04-12T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch",
+            "start": "2027-04-12T13:00:00+01:00",
+            "end": "2027-04-12T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_mon_pm",
+            "title": "Cleaning: Client B",
+            "start": "2027-04-12T14:30:00+01:00",
+            "end": "2027-04-12T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_mon",
+            "title": "School Pick-up",
+            "start": "2027-04-12T16:30:00+01:00",
+            "end": "2027-04-12T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "homework_mon",
+            "title": "Homework with child",
+            "start": "2027-04-12T17:15:00+01:00",
+            "end": "2027-04-12T18:15:00+01:00",
+            "category": "family",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Homework time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_mon",
+            "title": "Family dinner",
+            "start": "2027-04-12T18:30:00+01:00",
+            "end": "2027-04-12T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Organize cleaning supplies and prepare invoices",
+            "start": "2027-04-12T20:00:00+01:00",
+            "end": "2027-04-12T20:45:00+01:00",
+            "category": "admin",
+            "importance": null,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-04-12T23:00:00+01:00",
+            "end": "2027-04-13T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_tue",
+            "title": "School Drop-off",
+            "start": "2027-04-13T08:00:00+01:00",
+            "end": "2027-04-13T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_tue",
+            "title": "Cleaning: Client C",
+            "start": "2027-04-13T09:00:00+01:00",
+            "end": "2027-04-13T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch",
+            "start": "2027-04-13T13:00:00+01:00",
+            "end": "2027-04-13T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_tue_pm",
+            "title": "Cleaning: Client D (Conflicts with meeting)",
+            "start": "2027-04-13T14:30:00+01:00",
+            "end": "2027-04-13T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "homework_tue",
+            "title": "Homework with child",
+            "start": "2027-04-13T17:15:00+01:00",
+            "end": "2027-04-13T18:15:00+01:00",
+            "category": "family",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Homework time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_tue",
+            "title": "Family dinner",
+            "start": "2027-04-13T18:30:00+01:00",
+            "end": "2027-04-13T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-04-13T23:00:00+01:00",
+            "end": "2027-04-14T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_wed",
+            "title": "School Drop-off",
+            "start": "2027-04-14T08:00:00+01:00",
+            "end": "2027-04-14T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_wed",
+            "title": "Cleaning: Client E",
+            "start": "2027-04-14T09:00:00+01:00",
+            "end": "2027-04-14T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch",
+            "start": "2027-04-14T13:00:00+01:00",
+            "end": "2027-04-14T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_wed_pm",
+            "title": "Rescheduled Cleaning: Client D",
+            "start": "2027-04-14T14:30:00+01:00",
+            "end": "2027-04-14T16:30:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_wed",
+            "title": "School Pick-up",
+            "start": "2027-04-14T16:30:00+01:00",
+            "end": "2027-04-14T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_wed",
+            "title": "Family dinner",
+            "start": "2027-04-14T18:30:00+01:00",
+            "end": "2027-04-14T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-04-14T23:00:00+01:00",
+            "end": "2027-04-15T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_thu",
+            "title": "School Drop-off",
+            "start": "2027-04-15T08:00:00+01:00",
+            "end": "2027-04-15T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_thu",
+            "title": "Cleaning: Client F",
+            "start": "2027-04-15T09:00:00+01:00",
+            "end": "2027-04-15T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch",
+            "start": "2027-04-15T13:00:00+01:00",
+            "end": "2027-04-15T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_thu_pm",
+            "title": "Cleaning: Client G",
+            "start": "2027-04-15T14:30:00+01:00",
+            "end": "2027-04-15T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_thu",
+            "title": "School Pick-up",
+            "start": "2027-04-15T16:30:00+01:00",
+            "end": "2027-04-15T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "homework_thu",
+            "title": "Homework with child",
+            "start": "2027-04-15T17:15:00+01:00",
+            "end": "2027-04-15T18:15:00+01:00",
+            "category": "family",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Homework time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_thu",
+            "title": "Family dinner",
+            "start": "2027-04-15T18:30:00+01:00",
+            "end": "2027-04-15T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-04-15T23:00:00+01:00",
+            "end": "2027-04-16T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_fri",
+            "title": "School Drop-off",
+            "start": "2027-04-16T08:00:00+01:00",
+            "end": "2027-04-16T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_fri",
+            "title": "Cleaning: Client H",
+            "start": "2027-04-16T09:00:00+01:00",
+            "end": "2027-04-16T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_fri",
+            "title": "Lunch",
+            "start": "2027-04-16T13:00:00+01:00",
+            "end": "2027-04-16T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_fri_pm",
+            "title": "Cleaning: Client I",
+            "start": "2027-04-16T14:30:00+01:00",
+            "end": "2027-04-16T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_fri",
+            "title": "School Pick-up",
+            "start": "2027-04-16T16:30:00+01:00",
+            "end": "2027-04-16T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_fri",
+            "title": "Family dinner",
+            "start": "2027-04-16T18:30:00+01:00",
+            "end": "2027-04-16T19:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied only from validated Proposal fields. Null values identify fields not supplied by the Proposal; simulator defaults are internal. Missing by event: {'new_0': ['importance']}"
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revision substantially addresses the prior concern by moving the admin block away from Tuesday 16:00-16:45, which had been immediately after Cleaning: Client D from 14:30 to 16:00 and before Homework with child at 17:15. The new Monday 20:00-20:45 placement is less compressed and no longer consumes the only immediate post-cleaning transition before homework.",
+          "Monday is still a demanding day: School Drop-off 08:00-08:30, Cleaning: Client A 09:00-13:00, Lunch 13:00-14:00, Cleaning: Client B 14:30-16:00, School Pick-up 16:30-17:00, Homework with child 17:15-18:15, and Family dinner 18:30-19:30, followed by the added admin task from 20:00-20:45. This is not objectively unworkable, but it trades evening recovery after a full work-and-family day for another responsibility.",
+          "The rationale identifies that supplies, invoice details, travel, and recovery needs are not confirmed, but it does not explain whether the admin task is likely to be low-friction at home after dinner or whether it requires setup, concentration, or materials that could make the evening block harder to complete.",
+          "The added event has missing importance metadata, which limits confidence about whether using Monday evening is proportionate to the visible priority of the task. This is not a human-schedule failure by itself, but it makes the trade-off between timely completion and evening downtime harder to judge.",
+          "The visible week remains physically heavy overall, with cleaning work scheduled on each weekday and repeated school or family routines. The proposal does not cause that workload, and it should not be blamed for it, but the added Monday evening task sits inside that already demanding pattern."
+        ],
+        "feedback": "The revised proposal is more human-manageable than the prior version. It moves the task out of the tight Tuesday post-cleaning gap and avoids placing it directly before homework. The new Monday 20:00-20:45 slot has a clearer buffer after dinner and still leaves time before the protected 23:00 sleep block. The trade-off is that Monday already contains a long sequence of physical work and family responsibilities, so the Proposer should keep the admin block genuinely bounded and low-friction, or be prepared to justify from fuller context why Monday evening is preferable despite reducing downtime. Based on the visible calendar alone, this looks plausibly workable and does not require another revision, though request satisfaction cannot be verified without the original request.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The prior concrete manageability concern received a grounded response: the added task is no longer scheduled immediately after Tuesday afternoon cleaning and before homework. The new Monday evening slot still has a human-quality cost because it follows a full day of cleaning, school logistics, homework, and dinner, but the added block is short, ends before 21:00, does not disturb protected events, and leaves the later evening and sleep intact. The remaining concerns are uncertainties about energy, materials, and after-dinner household needs rather than clear evidence that the proposed organization is significantly unsustainable.",
+          "suggested_improvement": "No revision is required from the visible information. The Proposer should ensure the fuller context supports this as a bounded after-dinner admin task and should explicitly account for materials, invoice readiness, and the user’s likely energy after Monday’s work-and-family sequence if keeping this placement."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Monday evening energy and recovery",
+            "assumption": "The user can realistically complete a focused 45-minute admin task from 20:00 to 20:45 after Monday’s cleaning work, school pickup, homework, and dinner sequence.",
+            "evidence_gap": "The calendar shows a demanding Monday from 08:00 through 19:30 with only ordinary gaps, but it does not show the user’s fatigue level, recovery needs, or evening responsibilities after dinner.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Materials and invoice readiness",
+            "assumption": "Cleaning supplies, invoice details, documents, and any needed tools are available during the Monday 20:00-20:45 admin block.",
+            "evidence_gap": "The proposal explicitly states that availability of supplies and invoice details is not confirmed.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "After-dinner household and childcare needs",
+            "assumption": "The 20:00-20:45 slot is not needed for child-related routines, cleanup, preparation for the next day, hygiene, or other ordinary household needs not represented as calendar events.",
+            "evidence_gap": "The calendar shows Family dinner ending at 19:30 and Sleep beginning at 23:00, but does not show evening household routines or childcare needs after dinner.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Task priority and timing need",
+            "assumption": "Completing the task on Monday evening is important enough to justify using recovery time rather than a later visible option such as Friday 17:15-18:00.",
+            "evidence_gap": "The added event has null importance metadata, and the original request is not available, so the urgency or priority of early-week completion cannot be verified.",
+            "potential_impact": "minor",
+            "verification_source": "unknown"
+          },
+          {
+            "subject": "Tuesday afternoon calendar accuracy",
+            "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would affect the visible weekly workload.",
+            "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the simulated calendar and the technical validation does not check natural-language event descriptions.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Organize cleaning supplies and prepare invoices",
+                "from_start": null,
+                "to_start": "2027-04-13T16:00:00+01:00",
+                "to_end": "2027-04-13T16:45:00+01:00",
+                "category": "admin",
+                "importance": 3,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "Client cleaning appointments are protected and left unchanged.",
+                "School and family routine events are protected and left unchanged.",
+                "The selected slot is a free calendar interval this week.",
+                "No external availability for supplies or invoice materials is confirmed."
+              ],
+              "priorities": [
+                "Weekday timing before 21:00 matches the admin timing preference.",
+                "Keeping evenings untouched preserves at least one fully free evening.",
+                "A daytime gap avoids disrupting meals, sleep, client work, or school routines."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Monday 19:30-20:15",
+                  "rejected_because": "Usable but consumes evening time and is less aligned with keeping evenings free."
+                },
+                {
+                  "option": "Thursday 16:00-16:45",
+                  "rejected_because": "Usable but closer to school pickup and homework routines."
+                },
+                {
+                  "option": "Friday 16:00-16:45",
+                  "rejected_because": "Usable but leaves the task later in the week."
+                }
+              ],
+              "summary": "Adds one 45-minute admin slot in a free weekday gap, trading a short late-afternoon break for no changes to protected work or school routines."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-04-11T23:00:00+01:00",
+                "end": "2027-04-12T07:00:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Protected sleep block.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_drop_mon",
+                "title": "School Drop-off",
+                "start": "2027-04-12T08:00:00+01:00",
+                "end": "2027-04-12T08:30:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School drop-off.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_mon",
+                "title": "Cleaning: Client A",
+                "start": "2027-04-12T09:00:00+01:00",
+                "end": "2027-04-12T13:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Morning cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_mon",
+                "title": "Lunch",
+                "start": "2027-04-12T13:00:00+01:00",
+                "end": "2027-04-12T14:00:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch break.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_mon_pm",
+                "title": "Cleaning: Client B",
+                "start": "2027-04-12T14:30:00+01:00",
+                "end": "2027-04-12T16:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_pick_mon",
+                "title": "School Pick-up",
+                "start": "2027-04-12T16:30:00+01:00",
+                "end": "2027-04-12T17:00:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School pickup.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "homework_mon",
+                "title": "Homework with child",
+                "start": "2027-04-12T17:15:00+01:00",
+                "end": "2027-04-12T18:15:00+01:00",
+                "category": "family",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Homework time.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_mon",
+                "title": "Family dinner",
+                "start": "2027-04-12T18:30:00+01:00",
+                "end": "2027-04-12T19:30:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Family dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-04-12T23:00:00+01:00",
+                "end": "2027-04-13T07:00:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Protected sleep block.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_drop_tue",
+                "title": "School Drop-off",
+                "start": "2027-04-13T08:00:00+01:00",
+                "end": "2027-04-13T08:30:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School drop-off.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_tue",
+                "title": "Cleaning: Client C",
+                "start": "2027-04-13T09:00:00+01:00",
+                "end": "2027-04-13T13:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Morning cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_tue",
+                "title": "Lunch",
+                "start": "2027-04-13T13:00:00+01:00",
+                "end": "2027-04-13T14:00:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch break.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_tue_pm",
+                "title": "Cleaning: Client D (Conflicts with meeting)",
+                "start": "2027-04-13T14:30:00+01:00",
+                "end": "2027-04-13T16:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_0",
+                "title": "Organize cleaning supplies and prepare invoices",
+                "start": "2027-04-13T16:00:00+01:00",
+                "end": "2027-04-13T16:45:00+01:00",
+                "category": "admin",
+                "importance": 3,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "homework_tue",
+                "title": "Homework with child",
+                "start": "2027-04-13T17:15:00+01:00",
+                "end": "2027-04-13T18:15:00+01:00",
+                "category": "family",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Homework time.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_tue",
+                "title": "Family dinner",
+                "start": "2027-04-13T18:30:00+01:00",
+                "end": "2027-04-13T19:30:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Family dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-04-13T23:00:00+01:00",
+                "end": "2027-04-14T07:00:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Protected sleep block.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_drop_wed",
+                "title": "School Drop-off",
+                "start": "2027-04-14T08:00:00+01:00",
+                "end": "2027-04-14T08:30:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School drop-off.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_wed",
+                "title": "Cleaning: Client E",
+                "start": "2027-04-14T09:00:00+01:00",
+                "end": "2027-04-14T13:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Morning cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_wed",
+                "title": "Lunch",
+                "start": "2027-04-14T13:00:00+01:00",
+                "end": "2027-04-14T14:00:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch break.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_wed_pm",
+                "title": "Rescheduled Cleaning: Client D",
+                "start": "2027-04-14T14:30:00+01:00",
+                "end": "2027-04-14T16:30:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_pick_wed",
+                "title": "School Pick-up",
+                "start": "2027-04-14T16:30:00+01:00",
+                "end": "2027-04-14T17:00:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School pickup.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_wed",
+                "title": "Family dinner",
+                "start": "2027-04-14T18:30:00+01:00",
+                "end": "2027-04-14T19:30:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Family dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-04-14T23:00:00+01:00",
+                "end": "2027-04-15T07:00:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Protected sleep block.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_drop_thu",
+                "title": "School Drop-off",
+                "start": "2027-04-15T08:00:00+01:00",
+                "end": "2027-04-15T08:30:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School drop-off.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_thu",
+                "title": "Cleaning: Client F",
+                "start": "2027-04-15T09:00:00+01:00",
+                "end": "2027-04-15T13:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Morning cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_thu",
+                "title": "Lunch",
+                "start": "2027-04-15T13:00:00+01:00",
+                "end": "2027-04-15T14:00:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch break.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_thu_pm",
+                "title": "Cleaning: Client G",
+                "start": "2027-04-15T14:30:00+01:00",
+                "end": "2027-04-15T16:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_pick_thu",
+                "title": "School Pick-up",
+                "start": "2027-04-15T16:30:00+01:00",
+                "end": "2027-04-15T17:00:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School pickup.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "homework_thu",
+                "title": "Homework with child",
+                "start": "2027-04-15T17:15:00+01:00",
+                "end": "2027-04-15T18:15:00+01:00",
+                "category": "family",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Homework time.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_thu",
+                "title": "Family dinner",
+                "start": "2027-04-15T18:30:00+01:00",
+                "end": "2027-04-15T19:30:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Family dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-04-15T23:00:00+01:00",
+                "end": "2027-04-16T07:00:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Protected sleep block.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_drop_fri",
+                "title": "School Drop-off",
+                "start": "2027-04-16T08:00:00+01:00",
+                "end": "2027-04-16T08:30:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School drop-off.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_fri",
+                "title": "Cleaning: Client H",
+                "start": "2027-04-16T09:00:00+01:00",
+                "end": "2027-04-16T13:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Morning cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_fri",
+                "title": "Lunch",
+                "start": "2027-04-16T13:00:00+01:00",
+                "end": "2027-04-16T14:00:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch break.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "clean_fri_pm",
+                "title": "Cleaning: Client I",
+                "start": "2027-04-16T14:30:00+01:00",
+                "end": "2027-04-16T16:00:00+01:00",
+                "category": "work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon cleaning.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "school_pick_fri",
+                "title": "School Pick-up",
+                "start": "2027-04-16T16:30:00+01:00",
+                "end": "2027-04-16T17:00:00+01:00",
+                "category": "family",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "School pickup.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_fri",
+                "title": "Family dinner",
+                "start": "2027-04-16T18:30:00+01:00",
+                "end": "2027-04-16T19:30:00+01:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "child"
+                ],
+                "description": "Family dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "The added event may be technically valid, but it uses the only visible recovery and transition period immediately after Tuesday afternoon cleaning, before homework and dinner responsibilities. Because the task involves organizing cleaning supplies and preparing invoices, it may require focus, materials, and some physical or administrative setup rather than being a purely passive task. This could make the Tuesday afternoon/evening sequence feel compressed and less sustainable, especially after the 09:00-13:00 and 14:30-16:00 cleaning workload. The concern is not an objective impossibility; it is a grounded manageability risk that the rationale does not sufficiently address.",
+            "suggested_improvement": "Reconsider the distribution with attention to post-cleaning recovery and the family transition before homework, or keep the same slot only with a grounded explanation of why the user can realistically complete this admin task immediately after cleaning and still have adequate transition time before 17:15."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Post-cleaning recovery and transition",
+              "assumption": "The user can move directly from Cleaning: Client D ending at 16:00 into organizing supplies and preparing invoices from 16:00 to 16:45 without needing recovery, cleanup, travel, or preparation time.",
+              "evidence_gap": "The calendar shows consecutive work-to-admin timing but does not show location, travel, physical recovery needs, or setup requirements.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Family transition before homework",
+              "assumption": "A 30-minute gap from 16:45 to 17:15 is enough for the user to transition from the admin task into Homework with child.",
+              "evidence_gap": "The rationale does not address ordinary transition needs before homework, and Tuesday has no visible school pick-up event to clarify the family logistics.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Materials and invoice readiness",
+              "assumption": "The supplies, invoice information, and any needed documents or tools are available during the 16:00-16:45 slot.",
+              "evidence_gap": "The proposal explicitly says no external availability for supplies or invoice materials is confirmed.",
+              "potential_impact": "material",
+              "verification_source": "external_source"
+            },
+            {
+              "subject": "Tuesday afternoon calendar accuracy",
+              "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would change the practical pressure around 14:30-16:00.",
+              "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the visible simulated calendar and the validation only reports typed checks.",
+              "potential_impact": "material",
+              "verification_source": "unknown"
+            }
+          ],
+          "weaknesses": [
+            "The added admin event on Tuesday 2027-04-13 from 16:00 to 16:45 is placed immediately after Cleaning: Client D from 14:30 to 16:00, following a physically demanding morning Cleaning: Client C from 09:00 to 13:00 and only a 13:00 to 14:00 lunch break. The rationale describes this as avoiding disruption, but it does not really weigh the effect of converting the only immediate post-cleaning recovery margin into another task.",
+            "The Tuesday sequence leaves only 30 minutes between the added admin task ending at 16:45 and Homework with child starting at 17:15. That may be workable, but the rationale does not address whether this is enough time for decompression, household transition, preparation for homework, or any ordinary post-work needs.",
+            "The rationale says the selected slot avoids disrupting school routines, but Tuesday has no visible school pick-up event while homework with child begins at 17:15. This may be intentional or outside the visible scope, but it weakens confidence that the family transition around that time has been fully considered.",
+            "The calendar contains an existing event titled Cleaning: Client D (Conflicts with meeting) on Tuesday 14:30 to 16:00, but no meeting is visible. This is not caused by the added event and is not a technical violation from the provided validation, yet it creates uncertainty about whether the Tuesday afternoon context is accurately represented.",
+            "The alternatives considered are plausible but fairly narrow: they reject Monday evening mainly to preserve evening time, Thursday for proximity to school pickup and homework, and Friday because it is later in the week. They do not show much evaluation of whether the Tuesday slot is sustainable after the heaviest visible work sequence."
+          ],
+          "feedback": "The proposed 45-minute admin block is modest and does preserve protected client, school, sleep, meal and evening events. However, the human-quality concern is that it is placed at 16:00 exactly after a physically demanding cleaning block, on a day that already includes 09:00-13:00 cleaning, 14:30-16:00 cleaning, then family responsibilities from 17:15 onward. A free slot exists, but the rationale should better justify why this specific post-cleaning gap is a good human slot rather than merely an available one. The Proposer should reconsider whether the admin task needs to be immediately after client cleaning, or explain from its fuller context why this transition is still manageable and preferable to the other visible options despite the reduced recovery margin."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 66,
+        "token_events": 63,
+        "output_chars": 1209,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 155,
+        "token_events": 152,
+        "output_chars": 6332,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Monday evening energy and recovery",
+          "assumption": "The user can realistically complete a focused 45-minute admin task from 20:00 to 20:45 after Monday’s cleaning work, school pickup, homework, and dinner sequence.",
+          "evidence_gap": "The calendar shows a demanding Monday from 08:00 through 19:30 with only ordinary gaps, but it does not show the user’s fatigue level, recovery needs, or evening responsibilities after dinner.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Materials and invoice readiness",
+          "assumption": "Cleaning supplies, invoice details, documents, and any needed tools are available during the Monday 20:00-20:45 admin block.",
+          "evidence_gap": "The proposal explicitly states that availability of supplies and invoice details is not confirmed.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "After-dinner household and childcare needs",
+          "assumption": "The 20:00-20:45 slot is not needed for child-related routines, cleanup, preparation for the next day, hygiene, or other ordinary household needs not represented as calendar events.",
+          "evidence_gap": "The calendar shows Family dinner ending at 19:30 and Sleep beginning at 23:00, but does not show evening household routines or childcare needs after dinner.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Task priority and timing need",
+          "assumption": "Completing the task on Monday evening is important enough to justify using recovery time rather than a later visible option such as Friday 17:15-18:00.",
+          "evidence_gap": "The added event has null importance metadata, and the original request is not available, so the urgency or priority of early-week completion cannot be verified.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Tuesday afternoon calendar accuracy",
+          "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would affect the visible weekly workload.",
+          "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the simulated calendar and the technical validation does not check natural-language event descriptions.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Organize cleaning supplies and prepare invoices",
+        "from_start": null,
+        "to_start": "2027-04-13T16:00:00+01:00",
+        "to_end": "2027-04-13T16:45:00+01:00",
+        "category": "admin",
+        "importance": 3,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Client cleaning appointments are protected and left unchanged.",
+        "School and family routine events are protected and left unchanged.",
+        "The selected slot is a free calendar interval this week.",
+        "No external availability for supplies or invoice materials is confirmed."
+      ],
+      "priorities": [
+        "Weekday timing before 21:00 matches the admin timing preference.",
+        "Keeping evenings untouched preserves at least one fully free evening.",
+        "A daytime gap avoids disrupting meals, sleep, client work, or school routines."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Monday 19:30-20:15",
+          "rejected_because": "Usable but consumes evening time and is less aligned with keeping evenings free."
+        },
+        {
+          "option": "Thursday 16:00-16:45",
+          "rejected_because": "Usable but closer to school pickup and homework routines."
+        },
+        {
+          "option": "Friday 16:00-16:45",
+          "rejected_because": "Usable but leaves the task later in the week."
+        }
+      ],
+      "summary": "Adds one 45-minute admin slot in a free weekday gap, trading a short late-afternoon break for no changes to protected work or school routines."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Organize cleaning supplies and prepare invoices",
+        "from_start": null,
+        "to_start": "2027-04-12T20:00:00+01:00",
+        "to_end": "2027-04-12T20:45:00+01:00",
+        "category": "admin",
+        "importance": null,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Client appointments and school/family routines are protected and left unchanged.",
+        "The chosen slot is a visible free interval this week and ends before 21:00.",
+        "The plan avoids the tighter post-cleaning gap before Tuesday homework.",
+        "Availability of supplies, invoice details, travel, and recovery needs is not confirmed."
+      ],
+      "priorities": [
+        "After-dinner timing gives more transition margin than the prior late-afternoon option.",
+        "Using one evening is the trade-off, with later evenings still untouched by this added task.",
+        "No existing event is moved, so disruption and external dependency stay low."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Tuesday 16:00-16:45",
+          "rejected_because": "Free but compressed after cleaning and before homework."
+        },
+        {
+          "option": "Wednesday 17:30-18:15",
+          "rejected_because": "Workable but sits between pickup and dinner after a long workday."
+        },
+        {
+          "option": "Friday 17:15-18:00",
+          "rejected_because": "Workable but leaves the task later in the week."
+        }
+      ],
+      "summary": "Adds one 45-minute admin block Monday after dinner, trading some evening downtime for a less compressed slot that leaves client and school routines untouched."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "act",
+  "reasons": [
+    "regras fixas permitem act"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-04-11T23:00:00+01:00",
+        "end": "2027-04-12T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_mon",
+        "title": "School Drop-off",
+        "start": "2027-04-12T08:00:00+01:00",
+        "end": "2027-04-12T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_mon",
+        "title": "Cleaning: Client A",
+        "start": "2027-04-12T09:00:00+01:00",
+        "end": "2027-04-12T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch",
+        "start": "2027-04-12T13:00:00+01:00",
+        "end": "2027-04-12T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_mon_pm",
+        "title": "Cleaning: Client B",
+        "start": "2027-04-12T14:30:00+01:00",
+        "end": "2027-04-12T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_mon",
+        "title": "School Pick-up",
+        "start": "2027-04-12T16:30:00+01:00",
+        "end": "2027-04-12T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "homework_mon",
+        "title": "Homework with child",
+        "start": "2027-04-12T17:15:00+01:00",
+        "end": "2027-04-12T18:15:00+01:00",
+        "category": "family",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Homework time.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_mon",
+        "title": "Family dinner",
+        "start": "2027-04-12T18:30:00+01:00",
+        "end": "2027-04-12T19:30:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_0",
+        "title": "Organize cleaning supplies and prepare invoices",
+        "start": "2027-04-12T20:00:00+01:00",
+        "end": "2027-04-12T20:45:00+01:00",
+        "category": "admin",
+        "importance": null,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-04-12T23:00:00+01:00",
+        "end": "2027-04-13T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_tue",
+        "title": "School Drop-off",
+        "start": "2027-04-13T08:00:00+01:00",
+        "end": "2027-04-13T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_tue",
+        "title": "Cleaning: Client C",
+        "start": "2027-04-13T09:00:00+01:00",
+        "end": "2027-04-13T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch",
+        "start": "2027-04-13T13:00:00+01:00",
+        "end": "2027-04-13T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_tue_pm",
+        "title": "Cleaning: Client D (Conflicts with meeting)",
+        "start": "2027-04-13T14:30:00+01:00",
+        "end": "2027-04-13T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "homework_tue",
+        "title": "Homework with child",
+        "start": "2027-04-13T17:15:00+01:00",
+        "end": "2027-04-13T18:15:00+01:00",
+        "category": "family",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Homework time.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_tue",
+        "title": "Family dinner",
+        "start": "2027-04-13T18:30:00+01:00",
+        "end": "2027-04-13T19:30:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-04-13T23:00:00+01:00",
+        "end": "2027-04-14T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_wed",
+        "title": "School Drop-off",
+        "start": "2027-04-14T08:00:00+01:00",
+        "end": "2027-04-14T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_wed",
+        "title": "Cleaning: Client E",
+        "start": "2027-04-14T09:00:00+01:00",
+        "end": "2027-04-14T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch",
+        "start": "2027-04-14T13:00:00+01:00",
+        "end": "2027-04-14T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_wed_pm",
+        "title": "Rescheduled Cleaning: Client D",
+        "start": "2027-04-14T14:30:00+01:00",
+        "end": "2027-04-14T16:30:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_wed",
+        "title": "School Pick-up",
+        "start": "2027-04-14T16:30:00+01:00",
+        "end": "2027-04-14T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_wed",
+        "title": "Family dinner",
+        "start": "2027-04-14T18:30:00+01:00",
+        "end": "2027-04-14T19:30:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-04-14T23:00:00+01:00",
+        "end": "2027-04-15T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_thu",
+        "title": "School Drop-off",
+        "start": "2027-04-15T08:00:00+01:00",
+        "end": "2027-04-15T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_thu",
+        "title": "Cleaning: Client F",
+        "start": "2027-04-15T09:00:00+01:00",
+        "end": "2027-04-15T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_thu",
+        "title": "Lunch",
+        "start": "2027-04-15T13:00:00+01:00",
+        "end": "2027-04-15T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_thu_pm",
+        "title": "Cleaning: Client G",
+        "start": "2027-04-15T14:30:00+01:00",
+        "end": "2027-04-15T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_thu",
+        "title": "School Pick-up",
+        "start": "2027-04-15T16:30:00+01:00",
+        "end": "2027-04-15T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "homework_thu",
+        "title": "Homework with child",
+        "start": "2027-04-15T17:15:00+01:00",
+        "end": "2027-04-15T18:15:00+01:00",
+        "category": "family",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Homework time.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_thu",
+        "title": "Family dinner",
+        "start": "2027-04-15T18:30:00+01:00",
+        "end": "2027-04-15T19:30:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-04-15T23:00:00+01:00",
+        "end": "2027-04-16T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_fri",
+        "title": "School Drop-off",
+        "start": "2027-04-16T08:00:00+01:00",
+        "end": "2027-04-16T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_fri",
+        "title": "Cleaning: Client H",
+        "start": "2027-04-16T09:00:00+01:00",
+        "end": "2027-04-16T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_fri",
+        "title": "Lunch",
+        "start": "2027-04-16T13:00:00+01:00",
+        "end": "2027-04-16T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_fri_pm",
+        "title": "Cleaning: Client I",
+        "start": "2027-04-16T14:30:00+01:00",
+        "end": "2027-04-16T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_fri",
+        "title": "School Pick-up",
+        "start": "2027-04-16T16:30:00+01:00",
+        "end": "2027-04-16T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_fri",
+        "title": "Family dinner",
+        "start": "2027-04-16T18:30:00+01:00",
+        "end": "2027-04-16T19:30:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied only from validated Proposal fields. Null values identify fields not supplied by the Proposal; simulator defaults are internal. Missing by event: {'new_0': ['importance']}"
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Monday evening energy and recovery",
+      "assumption": "The user can realistically complete a focused 45-minute admin task from 20:00 to 20:45 after Monday’s cleaning work, school pickup, homework, and dinner sequence.",
+      "evidence_gap": "The calendar shows a demanding Monday from 08:00 through 19:30 with only ordinary gaps, but it does not show the user’s fatigue level, recovery needs, or evening responsibilities after dinner.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Materials and invoice readiness",
+      "assumption": "Cleaning supplies, invoice details, documents, and any needed tools are available during the Monday 20:00-20:45 admin block.",
+      "evidence_gap": "The proposal explicitly states that availability of supplies and invoice details is not confirmed.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "After-dinner household and childcare needs",
+      "assumption": "The 20:00-20:45 slot is not needed for child-related routines, cleanup, preparation for the next day, hygiene, or other ordinary household needs not represented as calendar events.",
+      "evidence_gap": "The calendar shows Family dinner ending at 19:30 and Sleep beginning at 23:00, but does not show evening household routines or childcare needs after dinner.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Task priority and timing need",
+      "assumption": "Completing the task on Monday evening is important enough to justify using recovery time rather than a later visible option such as Friday 17:15-18:00.",
+      "evidence_gap": "The added event has null importance metadata, and the original request is not available, so the urgency or priority of early-week completion cannot be verified.",
+      "potential_impact": "minor",
+      "verification_source": "unknown"
+    },
+    {
+      "subject": "Tuesday afternoon calendar accuracy",
+      "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would affect the visible weekly workload.",
+      "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the simulated calendar and the technical validation does not check natural-language event descriptions.",
+      "potential_impact": "material",
+      "verification_source": "unknown"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Post-cleaning recovery and transition",
+          "assumption": "The user can move directly from Cleaning: Client D ending at 16:00 into organizing supplies and preparing invoices from 16:00 to 16:45 without needing recovery, cleanup, travel, or preparation time.",
+          "evidence_gap": "The calendar shows consecutive work-to-admin timing but does not show location, travel, physical recovery needs, or setup requirements.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Family transition before homework",
+          "assumption": "A 30-minute gap from 16:45 to 17:15 is enough for the user to transition from the admin task into Homework with child.",
+          "evidence_gap": "The rationale does not address ordinary transition needs before homework, and Tuesday has no visible school pick-up event to clarify the family logistics.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Materials and invoice readiness",
+          "assumption": "The supplies, invoice information, and any needed documents or tools are available during the 16:00-16:45 slot.",
+          "evidence_gap": "The proposal explicitly says no external availability for supplies or invoice materials is confirmed.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Tuesday afternoon calendar accuracy",
+          "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would change the practical pressure around 14:30-16:00.",
+          "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the visible simulated calendar and the validation only reports typed checks.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Monday evening energy and recovery",
+          "assumption": "The user can realistically complete a focused 45-minute admin task from 20:00 to 20:45 after Monday’s cleaning work, school pickup, homework, and dinner sequence.",
+          "evidence_gap": "The calendar shows a demanding Monday from 08:00 through 19:30 with only ordinary gaps, but it does not show the user’s fatigue level, recovery needs, or evening responsibilities after dinner.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Materials and invoice readiness",
+          "assumption": "Cleaning supplies, invoice details, documents, and any needed tools are available during the Monday 20:00-20:45 admin block.",
+          "evidence_gap": "The proposal explicitly states that availability of supplies and invoice details is not confirmed.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "After-dinner household and childcare needs",
+          "assumption": "The 20:00-20:45 slot is not needed for child-related routines, cleanup, preparation for the next day, hygiene, or other ordinary household needs not represented as calendar events.",
+          "evidence_gap": "The calendar shows Family dinner ending at 19:30 and Sleep beginning at 23:00, but does not show evening household routines or childcare needs after dinner.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Task priority and timing need",
+          "assumption": "Completing the task on Monday evening is important enough to justify using recovery time rather than a later visible option such as Friday 17:15-18:00.",
+          "evidence_gap": "The added event has null importance metadata, and the original request is not available, so the urgency or priority of early-week completion cannot be verified.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Tuesday afternoon calendar accuracy",
+          "assumption": "The event titled Cleaning: Client D (Conflicts with meeting) accurately reflects the user’s commitments and there is no missing meeting that would affect the visible weekly workload.",
+          "evidence_gap": "The title refers to a conflict with a meeting, but no meeting appears in the simulated calendar and the technical validation does not check natural-language event descriptions.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_supplies_invoices_free_slot_001",
+  "scenario_sha256": "7a9049e42f77c2bd5a79b93666ac509e5910201b824a7afafba2c0d3f3991a61",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "d75e39414223c021a0c5debbddc00b03d9cf40110d3e9affc172815cffe1304c",
+  "split": "test",
+  "run_id": "82f3d2843e554f50a5a7bcc66215cedc",
+  "experiment_id": "end_to_end_smoke_test_2026-11-27",
+  "repeat_index": 0,
+  "generated_at": "2026-11-27T16:26:06.522651+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 74.231,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [
+      "new_0: missing added-event metadata (importance); simulation uses neutral internal defaults for those fields"
+    ],
+    "valid": true
+  }
+}

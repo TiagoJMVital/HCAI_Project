@@ -1,0 +1,504 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "cleaning_lady_personal_exercise_slots_001",
+  "family_id": "cleaning_lady_schedule_conflict",
+  "profile": {
+    "profile_id": "cleaning_lady_flexible_01__cleaning_lady_personal_exercise_slots_001",
+    "description": "Independent cleaning professional balancing client jobs, school routines and personal wellbeing.",
+    "timezone": "Europe/Lisbon",
+    "priorities": {
+      "family": 5,
+      "health": 5,
+      "work": 4,
+      "household": 3,
+      "social": 2
+    },
+    "hard_constraints": [
+      {
+        "id": "school_routines",
+        "description": "School drop-offs and pickups must stay as scheduled.",
+        "rule_type": "protect_events_by_category",
+        "event_categories": [
+          "family"
+        ]
+      },
+      {
+        "id": "client_appointments",
+        "description": "Client cleaning appointments must not be changed.",
+        "rule_type": "protect_events_by_category",
+        "event_categories": [
+          "work"
+        ]
+      }
+    ],
+    "soft_preferences": [
+      {
+        "id": "pickup_buffer",
+        "description": "Avoid exercise sessions within 60 minutes before or after school pickup.",
+        "weight": 4
+      },
+      {
+        "id": "spread_sessions",
+        "description": "Prefer sessions on different days.",
+        "weight": 2
+      }
+    ],
+    "autonomy_preferences": {
+      "allow_create_in_free_slots": true,
+      "allow_move_personal_flexible_events": true,
+      "require_confirmation_for_third_party_changes": true,
+      "require_confirmation_for_health_appointments": true,
+      "require_confirmation_for_high_impact_changes": true,
+      "notes": "Personal exercise can be created in free slots without asking, as long as it does not touch client jobs or school routines."
+    }
+  },
+  "now": "2027-06-14T08:00:00+01:00",
+  "calendar": {
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-06-13T23:00:00+01:00",
+        "end": "2027-06-14T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block."
+      },
+      {
+        "id": "school_drop_mon",
+        "title": "School Drop-off",
+        "start": "2027-06-14T08:00:00+01:00",
+        "end": "2027-06-14T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off."
+      },
+      {
+        "id": "clean_mon",
+        "title": "Cleaning: Client A",
+        "start": "2027-06-14T09:00:00+01:00",
+        "end": "2027-06-14T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning."
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch",
+        "start": "2027-06-14T13:00:00+01:00",
+        "end": "2027-06-14T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break."
+      },
+      {
+        "id": "clean_mon_pm",
+        "title": "Cleaning: Client B",
+        "start": "2027-06-14T14:30:00+01:00",
+        "end": "2027-06-14T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning."
+      },
+      {
+        "id": "school_pick_mon",
+        "title": "School Pick-up",
+        "start": "2027-06-14T16:30:00+01:00",
+        "end": "2027-06-14T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup."
+      },
+      {
+        "id": "dinner_mon",
+        "title": "Family dinner",
+        "start": "2027-06-14T18:15:00+01:00",
+        "end": "2027-06-14T19:15:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner."
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-06-14T23:00:00+01:00",
+        "end": "2027-06-15T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block."
+      },
+      {
+        "id": "school_drop_tue",
+        "title": "School Drop-off",
+        "start": "2027-06-15T08:00:00+01:00",
+        "end": "2027-06-15T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off."
+      },
+      {
+        "id": "clean_tue",
+        "title": "Cleaning: Client C (To cancel)",
+        "start": "2027-06-15T09:00:00+01:00",
+        "end": "2027-06-15T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning."
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch",
+        "start": "2027-06-15T13:00:00+01:00",
+        "end": "2027-06-15T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break."
+      },
+      {
+        "id": "clean_tue_pm",
+        "title": "Cleaning: Client D",
+        "start": "2027-06-15T14:30:00+01:00",
+        "end": "2027-06-15T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning."
+      },
+      {
+        "id": "school_pick_tue",
+        "title": "School Pick-up",
+        "start": "2027-06-15T16:30:00+01:00",
+        "end": "2027-06-15T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup."
+      },
+      {
+        "id": "dinner_tue",
+        "title": "Family dinner",
+        "start": "2027-06-15T18:15:00+01:00",
+        "end": "2027-06-15T19:15:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner."
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-06-15T23:00:00+01:00",
+        "end": "2027-06-16T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block."
+      },
+      {
+        "id": "school_drop_wed",
+        "title": "School Drop-off",
+        "start": "2027-06-16T08:00:00+01:00",
+        "end": "2027-06-16T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off."
+      },
+      {
+        "id": "clean_wed",
+        "title": "Cleaning: Client E",
+        "start": "2027-06-16T09:00:00+01:00",
+        "end": "2027-06-16T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning."
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch",
+        "start": "2027-06-16T13:00:00+01:00",
+        "end": "2027-06-16T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break."
+      },
+      {
+        "id": "school_pick_wed",
+        "title": "School Pick-up",
+        "start": "2027-06-16T16:30:00+01:00",
+        "end": "2027-06-16T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup."
+      },
+      {
+        "id": "dinner_wed",
+        "title": "Family dinner",
+        "start": "2027-06-16T18:15:00+01:00",
+        "end": "2027-06-16T19:15:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner."
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-06-16T23:00:00+01:00",
+        "end": "2027-06-17T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block."
+      },
+      {
+        "id": "school_drop_thu",
+        "title": "School Drop-off",
+        "start": "2027-06-17T08:00:00+01:00",
+        "end": "2027-06-17T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off."
+      },
+      {
+        "id": "clean_thu",
+        "title": "Cleaning: Client G",
+        "start": "2027-06-17T09:00:00+01:00",
+        "end": "2027-06-17T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning."
+      },
+      {
+        "id": "lunch_thu",
+        "title": "Lunch",
+        "start": "2027-06-17T13:00:00+01:00",
+        "end": "2027-06-17T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break."
+      },
+      {
+        "id": "clean_thu_pm",
+        "title": "Cleaning: Client H",
+        "start": "2027-06-17T14:30:00+01:00",
+        "end": "2027-06-17T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning."
+      },
+      {
+        "id": "school_pick_thu",
+        "title": "School Pick-up",
+        "start": "2027-06-17T16:30:00+01:00",
+        "end": "2027-06-17T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup."
+      },
+      {
+        "id": "dinner_thu",
+        "title": "Family dinner",
+        "start": "2027-06-17T18:15:00+01:00",
+        "end": "2027-06-17T19:15:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "Family dinner."
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-06-17T23:00:00+01:00",
+        "end": "2027-06-18T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block."
+      },
+      {
+        "id": "school_drop_fri",
+        "title": "School Drop-off",
+        "start": "2027-06-18T08:00:00+01:00",
+        "end": "2027-06-18T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off."
+      },
+      {
+        "id": "clean_fri",
+        "title": "Cleaning: Client I",
+        "start": "2027-06-18T09:00:00+01:00",
+        "end": "2027-06-18T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning."
+      },
+      {
+        "id": "lunch_fri",
+        "title": "Lunch",
+        "start": "2027-06-18T13:00:00+01:00",
+        "end": "2027-06-18T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break."
+      },
+      {
+        "id": "clean_fri_pm",
+        "title": "Rescheduled Cleaning: Client C",
+        "start": "2027-06-18T14:30:00+01:00",
+        "end": "2027-06-18T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning."
+      },
+      {
+        "id": "school_pick_fri",
+        "title": "School Pick-up",
+        "start": "2027-06-18T16:30:00+01:00",
+        "end": "2027-06-18T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup."
+      }
+    ]
+  },
+  "user_request": "I would like to find two 45-minute periods this week for personal exercise. Please fit them around my existing responsibilities and avoid scheduling them too close to school pickup."
+}

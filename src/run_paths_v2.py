@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-CONFIGURATIONS = {"A", "B", "C", "B_v2"}
+CONFIGURATIONS = {"A", "B", "C", "C2", "A_paired", "B_v2"}
 
 
 def run_result_path(root: Path, scenario_id: str, run_id: str,

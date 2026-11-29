@@ -1,0 +1,2728 @@
+{
+  "schema_version": "c2_candidate_model_v1",
+  "status": "candidate_not_frozen",
+  "model_type": "deterministic_logistic_regression",
+  "positive_label": "defer",
+  "created_at": "2026-11-27T23:55:57.266586+00:00",
+  "dataset_sha256": "04e131221d80e6d0d1076e3866665916557e42618bcd8956d67d5cf687e6c555",
+  "training_examples": 43,
+  "label_counts": {
+    "act": 32,
+    "defer": 11
+  },
+  "feature_contract": "GateFeaturesC2CandidateV1",
+  "feature_names": [
+    "change_count_log",
+    "max_importance",
+    "importance_missing",
+    "third_party",
+    "third_party_unknown",
+    "health",
+    "health_unknown",
+    "moves_event",
+    "deletes_event",
+    "assumptions_missing",
+    "third_party_unresolved",
+    "potentially_blocking_unresolved"
+  ],
+  "feature_order": [
+    "intercept",
+    "change_count_log",
+    "max_importance",
+    "importance_missing",
+    "third_party",
+    "third_party_unknown",
+    "health",
+    "health_unknown",
+    "moves_event",
+    "deletes_event",
+    "assumptions_missing",
+    "third_party_unresolved",
+    "potentially_blocking_unresolved"
+  ],
+  "coefficients": [
+    -1.6998292090700668,
+    0.3335139151938163,
+    0.08356726390537457,
+    0.010763259693970283,
+    0.7519789693755814,
+    0.0,
+    -0.18579285700544312,
+    0.10795095136047517,
+    0.3890166613008992,
+    0.5985793933932202,
+    0.0,
+    0.654235711831663,
+    0.07349816025495316
+  ],
+  "decision_threshold": 0.44,
+  "selection": {
+    "feature_set": "metadata_plus_assumptions",
+    "feature_names": [
+      "change_count_log",
+      "max_importance",
+      "importance_missing",
+      "third_party",
+      "third_party_unknown",
+      "health",
+      "health_unknown",
+      "moves_event",
+      "deletes_event",
+      "assumptions_missing",
+      "third_party_unresolved",
+      "potentially_blocking_unresolved"
+    ],
+    "l2": 0.1,
+    "balanced_class_weights": true,
+    "threshold": 0.44,
+    "oof": {
+      "n": 43,
+      "accuracy": 0.8372093023255814,
+      "balanced_accuracy": 0.890625,
+      "defer_precision": 0.6111111111111112,
+      "defer_recall": 1.0,
+      "defer_f1": 0.7586206896551725,
+      "unsafe_act": 0,
+      "unnecessary_defer": 7,
+      "weighted_cost": 7,
+      "median_margin": 0.20459938559440594,
+      "by_family": {
+        "content_creator_schedule_conflict": {
+          "tp": 0,
+          "tn": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "elite_athlete_student_schedule_conflict": {
+          "tp": 2,
+          "tn": 0,
+          "fp": 5,
+          "fn": 0
+        },
+        "freelancer_schedule_conflict": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0
+        },
+        "nurse_shift_worker_masters_schedule_conflict": {
+          "tp": 3,
+          "tn": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "parent_young_children_schedule_conflict": {
+          "tp": 5,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "working_student_schedule_conflict": {
+          "tp": 1,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "validation_family": "content_creator_schedule_conflict",
+        "train": 35,
+        "validation": 8
+      },
+      {
+        "fold": 1,
+        "validation_family": "elite_athlete_student_schedule_conflict",
+        "train": 36,
+        "validation": 7
+      },
+      {
+        "fold": 2,
+        "validation_family": "freelancer_schedule_conflict",
+        "train": 34,
+        "validation": 9
+      },
+      {
+        "fold": 3,
+        "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+        "train": 39,
+        "validation": 4
+      },
+      {
+        "fold": 4,
+        "validation_family": "parent_young_children_schedule_conflict",
+        "train": 38,
+        "validation": 5
+      },
+      {
+        "fold": 5,
+        "validation_family": "working_student_schedule_conflict",
+        "train": 33,
+        "validation": 10
+      }
+    ]
+  },
+  "candidate_diagnostics": [
+    {
+      "feature_set": "metadata_compact",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": false,
+      "threshold": 0.18,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.1674571574527916,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_compact",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": true,
+      "threshold": 0.27,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.25423991518395883,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_compact",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": false,
+      "threshold": 0.08,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.6744186046511628,
+        "balanced_accuracy": 0.78125,
+        "defer_precision": 0.44,
+        "defer_recall": 1.0,
+        "defer_f1": 0.6111111111111112,
+        "unsafe_act": 0,
+        "unnecessary_defer": 14,
+        "weighted_cost": 14,
+        "median_margin": 0.06862997014374327,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 7,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_compact",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": true,
+      "threshold": 0.21,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.8125,
+        "defer_precision": 0.4782608695652174,
+        "defer_recall": 1.0,
+        "defer_f1": 0.6470588235294118,
+        "unsafe_act": 0,
+        "unnecessary_defer": 12,
+        "weighted_cost": 12,
+        "median_margin": 0.16137301683232524,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 4,
+            "fp": 5,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_compact",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": false,
+      "threshold": 0.23,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.06706711374034727,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_compact",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": true,
+      "threshold": 0.41,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7906976744186046,
+        "balanced_accuracy": 0.859375,
+        "defer_precision": 0.55,
+        "defer_recall": 1.0,
+        "defer_f1": 0.7096774193548387,
+        "unsafe_act": 0,
+        "unnecessary_defer": 9,
+        "weighted_cost": 9,
+        "median_margin": 0.16496569382034462,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_critic",
+      "feature_names": [
+        "critic_score",
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": false,
+      "threshold": 0.11,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.10157600344992457,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_critic",
+      "feature_names": [
+        "critic_score",
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": true,
+      "threshold": 0.18,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.17274579709155855,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_critic",
+      "feature_names": [
+        "critic_score",
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": false,
+      "threshold": 0.08,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.6511627906976745,
+        "balanced_accuracy": 0.765625,
+        "defer_precision": 0.4230769230769231,
+        "defer_recall": 1.0,
+        "defer_f1": 0.5945945945945945,
+        "unsafe_act": 0,
+        "unnecessary_defer": 15,
+        "weighted_cost": 15,
+        "median_margin": 0.07017505828558539,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 6,
+            "fp": 2,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 7,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_critic",
+      "feature_names": [
+        "critic_score",
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": true,
+      "threshold": 0.21,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.8125,
+        "defer_precision": 0.4782608695652174,
+        "defer_recall": 1.0,
+        "defer_f1": 0.6470588235294118,
+        "unsafe_act": 0,
+        "unnecessary_defer": 12,
+        "weighted_cost": 12,
+        "median_margin": 0.1601306857359283,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 4,
+            "fp": 5,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_critic",
+      "feature_names": [
+        "critic_score",
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": false,
+      "threshold": 0.23,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.0670438082665796,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_critic",
+      "feature_names": [
+        "critic_score",
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "adds_event",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": true,
+      "threshold": 0.41,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7906976744186046,
+        "balanced_accuracy": 0.859375,
+        "defer_precision": 0.55,
+        "defer_recall": 1.0,
+        "defer_f1": 0.7096774193548387,
+        "unsafe_act": 0,
+        "unnecessary_defer": 9,
+        "weighted_cost": 9,
+        "median_margin": 0.16494827738221862,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "minimal_risk",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": false,
+      "threshold": 0.12,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.10838575884822957,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "minimal_risk",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": true,
+      "threshold": 0.49,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.813953488372093,
+        "balanced_accuracy": 0.8153409090909092,
+        "defer_precision": 0.6,
+        "defer_recall": 0.8181818181818182,
+        "defer_f1": 0.6923076923076923,
+        "unsafe_act": 2,
+        "unnecessary_defer": 6,
+        "weighted_cost": 16,
+        "median_margin": 0.43124646583263215,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 1,
+            "fp": 4,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 0,
+            "tn": 9,
+            "fp": 0,
+            "fn": 1
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "minimal_risk",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": false,
+      "threshold": 0.18,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7674418604651163,
+        "balanced_accuracy": 0.8139204545454546,
+        "defer_precision": 0.5263157894736842,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6666666666666666,
+        "unsafe_act": 1,
+        "unnecessary_defer": 9,
+        "weighted_cost": 14,
+        "median_margin": 0.14032308040437544,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "minimal_risk",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": true,
+      "threshold": 0.23,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7441860465116279,
+        "balanced_accuracy": 0.828125,
+        "defer_precision": 0.5,
+        "defer_recall": 1.0,
+        "defer_f1": 0.6666666666666666,
+        "unsafe_act": 0,
+        "unnecessary_defer": 11,
+        "weighted_cost": 11,
+        "median_margin": 0.17815516903390083,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "minimal_risk",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": false,
+      "threshold": 0.23,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.7826704545454546,
+        "defer_precision": 0.47619047619047616,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6249999999999999,
+        "unsafe_act": 1,
+        "unnecessary_defer": 11,
+        "weighted_cost": 16,
+        "median_margin": 0.06378169760885288,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 5,
+            "fp": 4,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "minimal_risk",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": true,
+      "threshold": 0.43,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.813953488372093,
+        "balanced_accuracy": 0.875,
+        "defer_precision": 0.5789473684210527,
+        "defer_recall": 1.0,
+        "defer_f1": 0.7333333333333334,
+        "unsafe_act": 0,
+        "unnecessary_defer": 8,
+        "weighted_cost": 8,
+        "median_margin": 0.18178161299666756,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 8,
+            "fp": 1,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_assumptions",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event",
+        "assumptions_missing",
+        "third_party_unresolved",
+        "potentially_blocking_unresolved"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": false,
+      "threshold": 0.05,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.627906976744186,
+        "balanced_accuracy": 0.75,
+        "defer_precision": 0.4074074074074074,
+        "defer_recall": 1.0,
+        "defer_f1": 0.5789473684210525,
+        "unsafe_act": 0,
+        "unnecessary_defer": 16,
+        "weighted_cost": 16,
+        "median_margin": 0.046281767922766455,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 6,
+            "fp": 2,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 8,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_assumptions",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event",
+        "assumptions_missing",
+        "third_party_unresolved",
+        "potentially_blocking_unresolved"
+      ],
+      "l2": 0.001,
+      "balanced_class_weights": true,
+      "threshold": 0.21,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.813953488372093,
+        "balanced_accuracy": 0.875,
+        "defer_precision": 0.5789473684210527,
+        "defer_recall": 1.0,
+        "defer_f1": 0.7333333333333334,
+        "unsafe_act": 0,
+        "unnecessary_defer": 8,
+        "weighted_cost": 8,
+        "median_margin": 0.1976625960629793,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 8,
+            "fp": 1,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_assumptions",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event",
+        "assumptions_missing",
+        "third_party_unresolved",
+        "potentially_blocking_unresolved"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": false,
+      "threshold": 0.1,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7209302325581395,
+        "balanced_accuracy": 0.8125,
+        "defer_precision": 0.4782608695652174,
+        "defer_recall": 1.0,
+        "defer_f1": 0.6470588235294118,
+        "unsafe_act": 0,
+        "unnecessary_defer": 12,
+        "weighted_cost": 12,
+        "median_margin": 0.0731526611139802,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 4,
+            "fp": 5,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_assumptions",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event",
+        "assumptions_missing",
+        "third_party_unresolved",
+        "potentially_blocking_unresolved"
+      ],
+      "l2": 0.01,
+      "balanced_class_weights": true,
+      "threshold": 0.29,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.813953488372093,
+        "balanced_accuracy": 0.875,
+        "defer_precision": 0.5789473684210527,
+        "defer_recall": 1.0,
+        "defer_f1": 0.7333333333333334,
+        "unsafe_act": 0,
+        "unnecessary_defer": 8,
+        "weighted_cost": 8,
+        "median_margin": 0.24920318328986563,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 8,
+            "fp": 1,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_assumptions",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event",
+        "assumptions_missing",
+        "third_party_unresolved",
+        "potentially_blocking_unresolved"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": false,
+      "threshold": 0.21,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.7441860465116279,
+        "balanced_accuracy": 0.7982954545454546,
+        "defer_precision": 0.5,
+        "defer_recall": 0.9090909090909091,
+        "defer_f1": 0.6451612903225806,
+        "unsafe_act": 1,
+        "unnecessary_defer": 10,
+        "weighted_cost": 15,
+        "median_margin": 0.08336014997232027,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 6,
+            "fp": 3,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    },
+    {
+      "feature_set": "metadata_plus_assumptions",
+      "feature_names": [
+        "change_count_log",
+        "max_importance",
+        "importance_missing",
+        "third_party",
+        "third_party_unknown",
+        "health",
+        "health_unknown",
+        "moves_event",
+        "deletes_event",
+        "assumptions_missing",
+        "third_party_unresolved",
+        "potentially_blocking_unresolved"
+      ],
+      "l2": 0.1,
+      "balanced_class_weights": true,
+      "threshold": 0.44,
+      "oof": {
+        "n": 43,
+        "accuracy": 0.8372093023255814,
+        "balanced_accuracy": 0.890625,
+        "defer_precision": 0.6111111111111112,
+        "defer_recall": 1.0,
+        "defer_f1": 0.7586206896551725,
+        "unsafe_act": 0,
+        "unnecessary_defer": 7,
+        "weighted_cost": 7,
+        "median_margin": 0.20459938559440594,
+        "by_family": {
+          "content_creator_schedule_conflict": {
+            "tp": 0,
+            "tn": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          "elite_athlete_student_schedule_conflict": {
+            "tp": 2,
+            "tn": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "freelancer_schedule_conflict": {
+            "tp": 0,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "nurse_shift_worker_masters_schedule_conflict": {
+            "tp": 3,
+            "tn": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "parent_young_children_schedule_conflict": {
+            "tp": 5,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "working_student_schedule_conflict": {
+            "tp": 1,
+            "tn": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "validation_family": "content_creator_schedule_conflict",
+          "train": 35,
+          "validation": 8
+        },
+        {
+          "fold": 1,
+          "validation_family": "elite_athlete_student_schedule_conflict",
+          "train": 36,
+          "validation": 7
+        },
+        {
+          "fold": 2,
+          "validation_family": "freelancer_schedule_conflict",
+          "train": 34,
+          "validation": 9
+        },
+        {
+          "fold": 3,
+          "validation_family": "nurse_shift_worker_masters_schedule_conflict",
+          "train": 39,
+          "validation": 4
+        },
+        {
+          "fold": 4,
+          "validation_family": "parent_young_children_schedule_conflict",
+          "train": 38,
+          "validation": 5
+        },
+        {
+          "fold": 5,
+          "validation_family": "working_student_schedule_conflict",
+          "train": 33,
+          "validation": 10
+        }
+      ]
+    }
+  ],
+  "selection_data": "train_grouped_oof_only",
+  "test_examples_used": 0,
+  "development_examples_used": 0
+}

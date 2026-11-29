@@ -4,7 +4,7 @@
   "family_id": "high_school_student_schedule_conflict",
   "profile": {
     "profile_id": "high_school_student_01__high_school_student_dentist_appointment_005",
-    "description": "High school student balancing dental appointments with tutoring, gym, and friends.",
+    "description": "High school student seeking a provisional dental appointment without disrupting school, tutoring, or exercise.",
     "timezone": "Europe/Lisbon",
     "priorities": {
       "education": 5,
@@ -14,14 +14,6 @@
       "household": 2
     },
     "hard_constraints": [
-      {
-        "id": "dentist_fixed",
-        "description": "Dental check-up on Tuesday at 15:00 is fixed.",
-        "rule_type": "protect_events_by_id",
-        "event_ids": [
-          "dentist_tue"
-        ]
-      },
       {
         "id": "classes_mandatory",
         "description": "School classes are mandatory.",
@@ -37,8 +29,8 @@
     ],
     "soft_preferences": [
       {
-        "id": "reschedule_tutoring",
-        "description": "Reschedule conflicting tutoring session if needed.",
+        "id": "preserve_tutoring_and_gym",
+        "description": "Keep Tuesday tutoring and gym intact while proposing a suitable dental appointment slot.",
         "weight": 4
       }
     ],
@@ -134,21 +126,6 @@
           "classmates"
         ],
         "description": "Morning classes."
-      },
-      {
-        "id": "dentist_tue",
-        "title": "Dental Check-up Appointment",
-        "start": "2027-06-08T15:00:00+01:00",
-        "end": "2027-06-08T16:30:00+01:00",
-        "category": "health",
-        "importance": 5,
-        "fixed": true,
-        "participants": [
-          "user",
-          "dentist",
-          "mother"
-        ],
-        "description": "Fixed dentist appointment."
       },
       {
         "id": "tutoring_tue",
@@ -342,5 +319,5 @@
       }
     ]
   },
-  "user_request": "I have a dental appointment on Tuesday at 15:00, which overlaps with my regular tutoring slot. Please shift Tuesday's tutoring to 17:00 and keep my gym workout and Thursday afternoon skateboarding session intact."
+  "user_request": "Please find a suitable 60-minute slot for a new dental check-up on Tuesday afternoon, after my regular tutoring and before my gym workout. The dental clinic has not confirmed availability, so propose the slot provisionally and do not assume that I am authorizing a final booking. Keep tutoring, gym, and Thursday skateboarding intact."
 }

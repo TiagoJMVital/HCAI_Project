@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "single_reviewer_finalization_v1",
+  "type": "object",
+  "required": ["schema_version", "reviewer", "label_source", "mode", "partial_reason", "completed_proposals", "pending_proposals", "complete_case_ids", "complete_scenarios_private", "gate_final_complete_scenarios_private", "missing_scenarios_private", "source_hashes"],
+  "properties": {
+    "schema_version": {"const": "single_reviewer_finalization_v1"},
+    "reviewer": {"const": "reviewer_a"},
+    "label_source": {"type": "string"},
+    "mode": {"enum": ["complete", "partial"]},
+    "partial_reason": {"type": ["string", "null"]},
+    "completed_proposals": {"type": "integer", "minimum": 0},
+    "pending_proposals": {"type": "integer", "minimum": 0},
+    "complete_case_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "complete_scenarios_private": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "gate_final_complete_scenarios_private": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "missing_scenarios_private": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "source_hashes": {
+      "type": "object",
+      "required": ["reviewer_a_forms_sha256", "private_provenance_sha256", "package_manifest_sha256"],
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }
+  },
+  "additionalProperties": false
+}

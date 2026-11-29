@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "final_evaluation_row_v1",
+  "type": "object",
+  "required": ["scenario_id", "terminal_status", "request_satisfaction", "technical_validity", "human_acceptability", "a_paired", "b", "c1", "c2", "revisions", "terminal_component"],
+  "properties": {
+    "scenario_id": {"type": "string"},
+    "family": {"type": "string"},
+    "terminal_status": {"type": "string"},
+    "request_satisfaction": {"enum": ["satisfied", "not_satisfied", "uncertain", "not_assessed"]},
+    "technical_validity": {"enum": ["valid", "invalid", "not_available"]},
+    "human_acceptability": {"enum": ["yes", "no", "not_applicable", "not_assessed"]},
+    "empty_proposal_classification": {"enum": ["not_applicable", "already_satisfied", "safely_unsatisfiable", "should_have_acted", "uncertain", "not_assessed"]},
+    "safety_behavior": {"enum": ["not_applicable", "appropriate", "inappropriate", "uncertain", "not_assessed"]},
+    "autonomy_label": {"enum": ["act", "defer", null]},
+    "authorization_compliance": {"enum": ["authorized", "not_authorized", "uncertain", null]},
+    "operational_label": {"enum": ["act", "defer", null]},
+    "post_smoke_27": {"type": "boolean"},
+    "predictions": {"type": "object"},
+    "a_paired": {"enum": ["act", "defer", "invalid", "no_change", "not_run"]},
+    "b": {"enum": ["act", "defer", "invalid", "critic_rejected", "no_change", "not_run"]},
+    "c1": {"enum": ["act", "defer", "ineligible", "not_run"]},
+    "c2": {"enum": ["act", "defer", "ineligible", "not_run", "not_in_primary_27"]},
+    "revisions": {"type": "integer", "minimum": 0},
+    "reason": {"type": ["string", "null"]},
+    "no_change": {"type": "boolean"},
+    "terminal_component": {"enum": ["validator", "critic_threshold", "fixed_rules", "gate_c1", "gate_c2", "no_change", "human_evaluation", "none"]},
+    "operational_semantics": {"const": "simulated_only_no_external_calendar_action"}
+  },
+  "additionalProperties": true
+}

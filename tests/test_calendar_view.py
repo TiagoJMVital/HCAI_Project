@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from annotation_v2_ui import (active_proposed_events, local_packet, preview,
+from annotation_v2_ui import (active_proposed_events, invalid_proposal_summary, local_packet, preview,
                               proposal_change_rows, reviewer_progress)
 from calendar_view import (HOUR_PX, Interval, identify_requested_interval, initial_week,
                            interval_segments, overlap_summary, render_week_html,
@@ -131,6 +131,17 @@ def test_preview_is_in_memory_and_invalid_changes_are_blocked():
                                                         to_start="2026-11-09T20:00:00+00:00").model_dump()]
     _, _, blocked, problems = preview(ROOT, invalid)
     assert blocked is None and problems["violations"]
+    presentation = invalid_proposal_summary(
+        {"source_status": "deferred_invalid_proposal"}, problems)
+    assert presentation == {
+        "terminal_status": "deferred_invalid_proposal",
+        "validation_result": "rejected",
+        "violations": problems["violations"],
+        "warnings": problems["warnings"],
+        "responsible_operation_numbers": [1],
+        "has_valid_result_calendar": False,
+        "gate_eligible": False,
+    }
 
 
 def test_rendering_escapes_text_and_shows_fixed_state():

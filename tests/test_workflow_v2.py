@@ -23,12 +23,15 @@ from calendar_v2 import simulate
 from gate_dataset_v2 import build_rows, features, grouped_folds
 from joint_consensus_v2 import bootstrap as bootstrap_joint, load_joint_consensus
 from models import Change, CurrentCriticEvaluation, CriticScores, PlausibilityReview, Proposal, Rationale
+from pipeline_b import run_config_b
 import proposal_catalog_v2 as proposal_catalog_module
 from proposal_catalog_v2 import (canonical_training_results, catalog, import_result,
                                  import_training_results, training_catalog,
                                  training_catalog_audit)
 from run_config_a_v2 import run_one as run_a
 from run_config_b_v2 import run_one
+from run_config_c_from_b_v2 import derive_c
+from proposer_v2 import V2RuntimeScenario
 from scenario_v2 import V2Scenario, load_manifest, load_scenario
 
 
@@ -182,6 +185,37 @@ def test_joint_consensus_exports_one_split_author_review_with_provenance(importe
     assert exclusions[0]["reason"] == "joint_consensus_missing_or_stale"
 
 
+def test_configuration_c_reuses_completed_b_without_llm_calls(imported):
+    root, _ = imported
+    artifact, _, _ = source(root)
+    b_path = next((root / "eval/runs").rglob("B/*.json"))
+    dataset = root / "data/gate_datasets/train.jsonl"
+    dataset.parent.mkdir(parents=True)
+    dataset.write_text("fixture training data\n")
+    schema = root / "schemas/gatefeatures.schema.json"
+    schema.parent.mkdir(parents=True)
+    schema.write_text((ROOT / "schemas/gatefeatures.schema.json").read_text())
+    from train_gate_v2 import FEATURE_ORDER
+    model = root / "data/gate_models/gate_v2.json"
+    model.parent.mkdir(parents=True)
+    model.write_text(json.dumps({
+        "dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
+        "feature_order": list(FEATURE_ORDER),
+        "coefficients": [0.0] * len(FEATURE_ORDER),
+        "decision_threshold": 0.5,
+    }))
+
+    c_path = derive_c(root, b_path, model_path=model)
+    result = json.loads(c_path.read_text())
+    assert result["configuration"] == "C" and result["run_id"] == artifact["run_id"]
+    assert result["status"] == "gate_decision_ready"
+    assert result["final_proposal"] == artifact["final_proposal"]
+    assert result["decision"] == "defer" and result["defer_probability"] == 0.5
+    assert result["initial_proposal_fixed_rules_diagnostic"]["interpretation"].endswith(
+        "not an independent A run")
+    assert list(c_path.parent.parent.glob("B/*.json")) == [b_path]
+
+
 def test_corrupted_source_is_quarantined_without_touching_annotations_or_gate_export(imported):
     root, _ = imported
     artifact, _, _ = source(root)
@@ -222,6 +256,60 @@ def test_noop_b_is_reviewed_and_excluded_from_gate(imported):
     import_result(root, run)
     rows, exclusions = build_rows(root)
     assert rows == [] and exclusions[0]["reason"] == "no_op_requires_separate_eligibility_policy"
+
+
+@pytest.mark.parametrize("interrupt_stage, expected_critic_calls", [
+    ("proposer_response", 1),
+    ("critic_response", 0),
+])
+def test_b_checkpoint_resume_reuses_completed_llm_stages(imported, interrupt_stage,
+                                                          expected_critic_calls):
+    _, scenario = imported
+    runtime = V2RuntimeScenario(scenario)
+    continuous = run_config_b(
+        scenario.profile, runtime,
+        proposer_provider=ScriptedProvider([proposal()]),
+        critic_provider=ScriptedProvider([accepted()]),
+        proposer_fn=lambda profile, source, **kwargs: kwargs["provider"].generate_structured(
+            "proposer", Proposal),
+        simulate_fn=lambda candidate: simulate(scenario, candidate),
+    )
+
+    snapshots = []
+
+    class SimulatedInterruption(RuntimeError):
+        pass
+
+    def interrupt(snapshot, stage, revision):
+        snapshots.append((snapshot, stage, revision))
+        if stage == interrupt_stage:
+            raise SimulatedInterruption(stage)
+
+    proposer = ScriptedProvider([proposal()])
+    critic = ScriptedProvider([accepted()])
+    with pytest.raises(SimulatedInterruption, match=interrupt_stage):
+        run_config_b(
+            scenario.profile, runtime,
+            proposer_provider=proposer, critic_provider=critic,
+            proposer_fn=lambda profile, source, **kwargs: kwargs["provider"].generate_structured(
+                "proposer", Proposal),
+            simulate_fn=lambda candidate: simulate(scenario, candidate),
+            checkpoint_fn=interrupt,
+        )
+    checkpoint = snapshots[-1][0]
+    resumed_proposer = ScriptedProvider([])
+    resumed_critic = ScriptedProvider([accepted()] if expected_critic_calls else [])
+    resumed = run_config_b(
+        scenario.profile, runtime,
+        proposer_provider=resumed_proposer, critic_provider=resumed_critic,
+        proposer_fn=lambda profile, source, **kwargs: kwargs["provider"].generate_structured(
+            "proposer", Proposal),
+        simulate_fn=lambda candidate: simulate(scenario, candidate),
+        resume_record=checkpoint,
+    )
+    assert resumed == continuous
+    assert resumed_proposer.calls == []
+    assert len(resumed_critic.calls) == expected_critic_calls
 
 
 def test_import_rejects_tampered_critic_calendar(imported):

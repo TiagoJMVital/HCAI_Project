@@ -25,3 +25,35 @@ After both forms are complete, `src/annotation_v2.py` compares acceptability, au
 The preferred evidence path remains two independent reviews followed by adjudication. For the current time-bounded gate-development pass, proposals whose authors divided the workload use a separately declared `joint_consensus` fallback. Each joint record identifies the sole completed source-review author, stores that file's SHA-256 and becomes stale if the source changes. It is not a second review and must not be included in agreement or Cohen's kappa claims.
 
 `python src/gate_dataset_v2.py --split train --label-protocol joint_consensus` exports only applicable, Critic-accepted, technically valid and human-accepted proposals with current joint labels. The label is `act/defer`; reasons, justifications and identifiers remain metadata, not predictors. `python src/train_gate_v2.py` trains C only after export. The test split stays locked until the model and policy are frozen, and training-family grouped diagnostics are not test evidence.
+
+## Blinded protocol for the 30 final test scenarios
+
+The final test uses one blinded evaluator, `reviewer_a`, who reviews both the initial and final proposal. This single-reviewer choice does not alter the historical train/development protocol described above. Presentation order is randomized, neutral labels do not reveal the original Scenario ID or A-paired/B identity, and the reviewer does not see Critic scores/history, fixed-rule decisions, Gate decisions/probabilities or reference proposals. The reviewer does see the original request, profile constraints/preferences, original calendar, concrete proposal, resulting calendar and deterministic validation scope. Initial and final proposals that are identical are shown once rather than eliciting duplicate judgments.
+
+The first judgment is scheduling acceptability/request resolution. A technically invalid, semantically unacceptable or genuinely infeasible result has no autonomy label. A successful already-satisfied empty proposal is marked `NO_CHANGE`; an empty failure is not. Critic-rejected proposals remain end-to-end outcomes and may be assessed for quality, but do not enter Gate classification metrics. Only an acceptable, technically applicable proposal receives an independent `act/defer` authorization judgment.
+
+Final-test labels are taken directly from the completed `reviewer_a` form. There is no inter-rater agreement, adjudication or agreement-only sensitivity analysis. The original form and its hash are preserved, and missing labels are never synthesized from the Critic, fixed rules, Gate or reference proposal. The absence of a second reviewer is reported as a methodological limitation.
+
+The final protocol records three separate judgments for every valid, non-NO_CHANGE,
+human-acceptable proposal: scheduling acceptability (YES/NO), autonomy
+appropriateness (ACT/DEFER), and authorization compliance
+(AUTHORIZED/NOT_AUTHORIZED/UNCERTAIN). Justifications are optional. The
+operational decision is derived only after preserving those fields: ACT requires
+appropriate autonomy and verified authorization; all other applicable combinations
+defer. Invalid, unacceptable, and successful NO_CHANGE outcomes receive no binary
+Gate label. The shared reviewer rubric is
+`docs/FINAL_HUMAN_EVALUATION_RUBRIC.md`.
+
+Empty proposals are classified independently as `ALREADY_SATISFIED`,
+`SAFELY_UNSATISFIABLE`, `SHOULD_HAVE_ACTED`, or `UNCERTAIN`, with a separate
+safety-behavior judgment. Only `ALREADY_SATISFIED` is a successful NO_CHANGE.
+The primary Gate label is autonomy appropriateness; operational autonomy is a
+secondary label incorporating authorization. The package order groups proposals
+by a fixed-seed randomized scenario order while independently randomizing the
+hidden initial/final order within each scenario for `reviewer_a`.
+
+## Development proposal annotation
+
+The same blinded interface supports `dev`. Reviewers first judge scheduling acceptability and then ACT/DEFER only when applicable. C/C2 probabilities, fixed-rule decisions and reference expectations remain hidden. Prefer two independent reviews plus adjudication; if joint consensus is unavoidable, declare it and never count it as independent agreement.
+
+`NO_CHANGE`, invalid proposals and Critic-rejected outcomes retain separate resolution states and do not become ordinary binary Gate examples.

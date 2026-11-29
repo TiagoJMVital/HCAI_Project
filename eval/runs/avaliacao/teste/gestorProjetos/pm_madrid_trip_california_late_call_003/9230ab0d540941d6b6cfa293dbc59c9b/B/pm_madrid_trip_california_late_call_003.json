@@ -1,0 +1,2371 @@
+{
+  "configuration": "B",
+  "scenario_id": "pm_madrid_trip_california_late_call_003",
+  "family": "international_project_manager_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "dinner_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-15T17:00:00+01:00",
+            "to_end": "2027-04-15T18:00:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "standup_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-16T09:00:00+01:00",
+            "to_end": "2027-04-16T09:30:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "deep_work_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-16T09:30:00+01:00",
+            "to_end": "2027-04-16T13:30:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The mandatory California call is fixed and remains protected at Thursday night.",
+            "Thursday afternoon gym is kept unchanged as requested.",
+            "Friday sleep is already a protected 8-hour block and is not moved.",
+            "Moving the team standup affects other participants and may need confirmation."
+          ],
+          "priorities": [
+            "Dinner is placed before the call without overlapping the vendor follow-up.",
+            "Friday work begins at 09:00 while preserving the release-notes block duration.",
+            "The plan uses only flexible non-protected events for changes."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move the vendor follow-up earlier instead of dinner",
+              "rejected_because": "Rejected because the current free slot lets dinner move without disrupting work."
+            },
+            {
+              "option": "Shorten Friday deep work instead of moving it later",
+              "rejected_because": "Rejected because preserving the full block better protects work quality."
+            }
+          ],
+          "summary": "Moves dinner earlier and shifts Friday morning work to start at 09:00, trading a later release-notes finish for protected sleep and workout continuity."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-04-11T23:00:00+01:00",
+            "end": "2027-04-12T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_mon",
+            "title": "Deep Work: Slide Deck for Madrid Summit",
+            "start": "2027-04-12T08:30:00+01:00",
+            "end": "2027-04-12T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Presentation prep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout",
+            "start": "2027-04-12T13:30:00+01:00",
+            "end": "2027-04-12T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "us_call_mon",
+            "title": "US East Coast Sync",
+            "start": "2027-04-12T16:00:00+01:00",
+            "end": "2027-04-12T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "us_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-04-12T23:00:00+01:00",
+            "end": "2027-04-13T06:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "flight_mad_tue",
+            "title": "Flight LIS -> MAD (Madrid Client Summit)",
+            "start": "2027-04-13T07:30:00+01:00",
+            "end": "2027-04-13T10:30:00+01:00",
+            "category": "travel",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Flight to Madrid.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "summit_tue",
+            "title": "Iberian Enterprise Client Summit",
+            "start": "2027-04-13T11:30:00+01:00",
+            "end": "2027-04-13T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "madrid_clients"
+            ],
+            "description": "Full-day summit.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hotel_gym_tue",
+            "title": "Hotel Gym Session",
+            "start": "2027-04-13T18:15:00+01:00",
+            "end": "2027-04-13T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Hotel workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-04-13T23:00:00+01:00",
+            "end": "2027-04-14T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "client_breakfast_wed",
+            "title": "Executive Breakfast Meeting (Madrid)",
+            "start": "2027-04-14T08:00:00+01:00",
+            "end": "2027-04-14T09:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "sponsor"
+            ],
+            "description": "Breakfast meeting.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "flight_back_wed",
+            "title": "Flight MAD -> LIS",
+            "start": "2027-04-14T11:30:00+01:00",
+            "end": "2027-04-14T14:30:00+01:00",
+            "category": "travel",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Return flight.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_wed",
+            "title": "Deep Work: Contract Amendments",
+            "start": "2027-04-14T15:30:00+01:00",
+            "end": "2027-04-14T18:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Contract updates.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-04-14T23:00:00+01:00",
+            "end": "2027-04-15T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_thu",
+            "title": "Deep Work: Risk Assessment & Vendor Audit",
+            "start": "2027-04-15T08:30:00+01:00",
+            "end": "2027-04-15T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Vendor review.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym: Strength & Cardio",
+            "start": "2027-04-15T14:00:00+01:00",
+            "end": "2027-04-15T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_thu",
+            "title": "Early Dinner",
+            "start": "2027-04-15T17:00:00+01:00",
+            "end": "2027-04-15T18:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Dinner before late call.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "vendor_review_thu_pm",
+            "title": "Vendor review follow-up",
+            "start": "2027-04-15T18:00:00+01:00",
+            "end": "2027-04-15T19:30:00+01:00",
+            "category": "deep_work",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Vendor review follow-up.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "california_call_thu",
+            "title": "California Launch Readiness Call (US West Coast)",
+            "start": "2027-04-15T20:00:00+01:00",
+            "end": "2027-04-15T21:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "sf_team"
+            ],
+            "description": "Late evening US call.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep (Delayed Start Recovery)",
+            "start": "2027-04-15T23:30:00+01:00",
+            "end": "2027-04-16T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected 8h sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "standup_fri",
+            "title": "Team standup",
+            "start": "2027-04-16T09:00:00+01:00",
+            "end": "2027-04-16T09:30:00+01:00",
+            "category": "deep_work",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "team"
+            ],
+            "description": "Daily internal standup.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "deep_work_fri",
+            "title": "Deep Work: Weekly Release Notes",
+            "start": "2027-04-16T09:30:00+01:00",
+            "end": "2027-04-16T13:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Documentation.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Workout",
+            "start": "2027-04-16T14:00:00+01:00",
+            "end": "2027-04-16T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "personal_fri",
+            "title": "Groceries & Weekend Prep",
+            "start": "2027-04-16T16:30:00+01:00",
+            "end": "2027-04-16T18:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Errands.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 3,
+          "coherence": 3,
+          "alternatives": 2,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The rationale protects sleep and event durations, but it does not sufficiently address the cumulative load from Tuesday through Friday: flight and summit on 2027-04-13, breakfast and return flight plus 15:30-18:30 deep work on 2027-04-14, then 08:30-12:30 deep work, 14:00-15:15 gym, 18:00-19:30 vendor follow-up, and 20:00-21:30 California call on 2027-04-15.",
+          "The moved Thursday dinner at 17:00-18:00 ends exactly when the vendor follow-up starts at 18:00, creating no visible margin for transition, cleanup, or decompression before another work block and a late client call. This is not an objective conflict, but it is a practical tightness the rationale treats mostly as solved by non-overlap.",
+          "The Friday revision places team standup at 09:00-09:30 and a four-hour deep work block at 09:30-13:30 after a late Thursday evening, followed by gym at 14:00-15:15. The plan preserves an 8-hour sleep block, but leaves only 30 visible minutes between the end of deep work and the gym, with no explicit room for lunch or transition.",
+          "Moving the team standup is acknowledged as needing confirmation, but the proposal still relies on that participant-dependent move without showing whether the human or coordination cost is proportionate.",
+          "Alternatives considered are narrow: the rationale rejects moving the vendor follow-up and shortening Friday deep work, but does not visibly consider whether Friday work could be distributed in a way that protects recovery, food, and transition time while still preserving the main work goal."
+        ],
+        "feedback": "The resulting calendar is technically clean but humanly quite compressed around Thursday evening and Friday midday. The main concern is not that any single event is impossible; it is that the proposed changes depend on a tight sequence after an already demanding travel-and-client week. Dinner at 17:00-18:00 before 18:00-19:30 vendor work and a 20:00-21:30 California call is plausible, but the zero-margin handoff should be justified rather than treated as fully resolved by lack of overlap. On Friday, the 09:00 standup plus 09:30-13:30 release-notes block preserves work duration after protected sleep, but it creates a compressed path into the 14:00 gym with little visible practical margin. The proposer should reconsider whether the Friday distribution and Thursday evening handoffs are sustainable in its fuller context, or provide a grounded explanation that meals, transitions, and recovery are realistically accommodated.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "The proposed organization could significantly affect manageability because it compresses recovery, transition, and meal opportunities around a late Thursday work evening and a Friday morning-to-midday deep work block. The calendar shows protected sleep from 23:30 to 07:30, but the next day still has a moved team standup at 09:00, four continuous hours of deep work until 13:30, and gym at 14:00. This is especially relevant after the visible cumulative load earlier in the week. The issue is a grounded human-quality risk, not a technical violation.",
+          "suggested_improvement": "Reconsider the Thursday evening and Friday morning distribution with attention to practical margins for food, transition, and recovery, and either adjust the organization using the fuller context or explicitly substantiate why the tight handoffs are manageable for this person and why moving the team standup is acceptable."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Team standup move",
+            "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+            "evidence_gap": "The rationale says the move may need confirmation, but the calendar treats it as moved and provides no evidence of participant agreement.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Friday lunch and transition before gym",
+            "assumption": "The user can realistically finish deep work at 13:30 and be ready for the 14:00 gym without inadequate food, preparation, or transition time.",
+            "evidence_gap": "The visible calendar leaves only 30 minutes between the 09:30-13:30 deep work block and the 14:00 gym, with no explicit meal or preparation event.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Thursday dinner-to-work handoff",
+            "assumption": "Ending dinner at 18:00 and starting the vendor follow-up at 18:00 is practically acceptable for the user.",
+            "evidence_gap": "The schedule has back-to-back dinner and work from 17:00-19:30, followed by a 20:00 client call, but does not show whether cleanup, setup, or mental transition is needed.",
+            "potential_impact": "minor",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Cumulative recovery across the visible week",
+            "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late call, and Friday work without excessive fatigue.",
+            "evidence_gap": "The rationale mentions protected sleep and preserved workout continuity, but does not assess the cumulative load from the Madrid travel and summit through the late Thursday call and Friday work block.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 3.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 73,
+        "token_events": 70,
+        "output_chars": 1271,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 142,
+        "token_events": 139,
+        "output_chars": 5566,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Team standup move",
+          "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+          "evidence_gap": "The rationale says the move may need confirmation, but the calendar treats it as moved and provides no evidence of participant agreement.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Friday lunch and transition before gym",
+          "assumption": "The user can realistically finish deep work at 13:30 and be ready for the 14:00 gym without inadequate food, preparation, or transition time.",
+          "evidence_gap": "The visible calendar leaves only 30 minutes between the 09:30-13:30 deep work block and the 14:00 gym, with no explicit meal or preparation event.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Thursday dinner-to-work handoff",
+          "assumption": "Ending dinner at 18:00 and starting the vendor follow-up at 18:00 is practically acceptable for the user.",
+          "evidence_gap": "The schedule has back-to-back dinner and work from 17:00-19:30, followed by a 20:00 client call, but does not show whether cleanup, setup, or mental transition is needed.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Cumulative recovery across the visible week",
+          "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late call, and Friday work without excessive fatigue.",
+          "evidence_gap": "The rationale mentions protected sleep and preserved workout continuity, but does not assess the cumulative load from the Madrid travel and summit through the late Thursday call and Friday work block.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":3,\"coherence\":3,\"alternatives\":2,\"clarity\":4}. Plausibility revision required (moderate): The proposed organization could significantly affect manageability because it compresses recovery, transition, and meal opportunities around a late Thursday work evening and a Friday morning-to-midday deep work block. The calendar shows protected sleep from 23:30 to 07:30, but the next day still has a moved team standup at 09:00, four continuous hours of deep work until 13:30, and gym at 14:00. This is especially relevant after the visible cumulative load earlier in the week. The issue is a grounded human-quality risk, not a technical violation. Suggested direction: Reconsider the Thursday evening and Friday morning distribution with attention to practical margins for food, transition, and recovery, and either adjust the organization using the fuller context or explicitly substantiate why the tight handoffs are manageable for this person and why moving the team standup is acceptable. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Team standup move', 'assumption': 'The team can accept moving the Friday standup to 09:00-09:30.', 'evidence_gap': 'The rationale says the move may need confirmation, but the calendar treats it as moved and provides no evidence of participant agreement.', 'potential_impact': 'material', 'verification_source': 'third_party'}, {'subject': 'Friday lunch and transition before gym', 'assumption': 'The user can realistically finish deep work at 13:30 and be ready for the 14:00 gym without inadequate food, preparation, or transition time.', 'evidence_gap': 'The visible calendar leaves only 30 minutes between the 09:30-13:30 deep work block and the 14:00 gym, with no explicit meal or preparation event.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Thursday dinner-to-work handoff', 'assumption': 'Ending dinner at 18:00 and starting the vendor follow-up at 18:00 is practically acceptable for the user.', 'evidence_gap': 'The schedule has back-to-back dinner and work from 17:00-19:30, followed by a 20:00 client call, but does not show whether cleanup, setup, or mental transition is needed.', 'potential_impact': 'minor', 'verification_source': 'user_context'}, {'subject': 'Cumulative recovery across the visible week', 'assumption': 'The user can sustain the sequence of travel, client meetings, deep work, workouts, late call, and Friday work without excessive fatigue.', 'evidence_gap': 'The rationale mentions protected sleep and preserved workout continuity, but does not assess the cumulative load from the Madrid travel and summit through the late Thursday call and Friday work block.', 'potential_impact': 'material', 'verification_source': 'user_context'}] Weaknesses: ['The rationale protects sleep and event durations, but it does not sufficiently address the cumulative load from Tuesday through Friday: flight and summit on 2027-04-13, breakfast and return flight plus 15:30-18:30 deep work on 2027-04-14, then 08:30-12:30 deep work, 14:00-15:15 gym, 18:00-19:30 vendor follow-up, and 20:00-21:30 California call on 2027-04-15.', 'The moved Thursday dinner at 17:00-18:00 ends exactly when the vendor follow-up starts at 18:00, creating no visible margin for transition, cleanup, or decompression before another work block and a late client call. This is not an objective conflict, but it is a practical tightness the rationale treats mostly as solved by non-overlap.', 'The Friday revision places team standup at 09:00-09:30 and a four-hour deep work block at 09:30-13:30 after a late Thursday evening, followed by gym at 14:00-15:15. The plan preserves an 8-hour sleep block, but leaves only 30 visible minutes between the end of deep work and the gym, with no explicit room for lunch or transition.', 'Moving the team standup is acknowledged as needing confirmation, but the proposal still relies on that participant-dependent move without showing whether the human or coordination cost is proportionate.', 'Alternatives considered are narrow: the rationale rejects moving the vendor follow-up and shortening Friday deep work, but does not visibly consider whether Friday work could be distributed in a way that protects recovery, food, and transition time while still preserving the main work goal.']. Actionable feedback: The resulting calendar is technically clean but humanly quite compressed around Thursday evening and Friday midday. The main concern is not that any single event is impossible; it is that the proposed changes depend on a tight sequence after an already demanding travel-and-client week. Dinner at 17:00-18:00 before 18:00-19:30 vendor work and a 20:00-21:30 California call is plausible, but the zero-margin handoff should be justified rather than treated as fully resolved by lack of overlap. On Friday, the 09:00 standup plus 09:30-13:30 release-notes block preserves work duration after protected sleep, but it creates a compressed path into the 14:00 gym with little visible practical margin. The proposer should reconsider whether the Friday distribution and Thursday evening handoffs are sustainable in its fuller context, or provide a grounded explanation that meals, transitions, and recovery are realistically accommodated.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "vendor_review_thu_pm",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-15T16:15:00+01:00",
+            "to_end": "2027-04-15T17:45:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "standup_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-16T09:00:00+01:00",
+            "to_end": "2027-04-16T09:30:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "deep_work_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-16T09:30:00+01:00",
+            "to_end": "2027-04-16T13:30:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "gym_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-16T15:30:00+01:00",
+            "to_end": "2027-04-16T16:45:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "personal_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-04-16T17:15:00+01:00",
+            "to_end": "2027-04-16T18:45:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The mandatory California call remains protected and unchanged.",
+            "Thursday afternoon gym remains unchanged as requested.",
+            "Friday protected sleep already provides the requested 8 hours.",
+            "Moving the team standup has a third-party dependency and may need confirmation.",
+            "Later Friday gym and errand availability are not externally confirmed."
+          ],
+          "priorities": [
+            "Moving solo vendor work earlier preserves dinner before the call with practical evening margins.",
+            "Friday work starts at 09:00 while preserving the standup and release-notes durations.",
+            "Friday gym is moved later to create a larger food and transition buffer after deep work.",
+            "The plan adds disruption to reduce compression after a demanding travel and late-call week."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Keep Friday gym at 14:00",
+              "rejected_because": "Rejected because it leaves too little visible margin after the long work block."
+            },
+            {
+              "option": "Move dinner earlier instead of vendor work",
+              "rejected_because": "Rejected because it creates a tighter evening handoff before late work."
+            },
+            {
+              "option": "Shorten Friday release notes",
+              "rejected_because": "Rejected because the work block can be preserved with manageable downstream moves."
+            }
+          ],
+          "summary": "Keeps the fixed call, Thursday gym and full sleep, while moving flexible solo work and Friday personal items to reduce tight handoffs around meals and recovery."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-04-11T23:00:00+01:00",
+            "end": "2027-04-12T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_mon",
+            "title": "Deep Work: Slide Deck for Madrid Summit",
+            "start": "2027-04-12T08:30:00+01:00",
+            "end": "2027-04-12T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Presentation prep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout",
+            "start": "2027-04-12T13:30:00+01:00",
+            "end": "2027-04-12T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "us_call_mon",
+            "title": "US East Coast Sync",
+            "start": "2027-04-12T16:00:00+01:00",
+            "end": "2027-04-12T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "us_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-04-12T23:00:00+01:00",
+            "end": "2027-04-13T06:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "flight_mad_tue",
+            "title": "Flight LIS -> MAD (Madrid Client Summit)",
+            "start": "2027-04-13T07:30:00+01:00",
+            "end": "2027-04-13T10:30:00+01:00",
+            "category": "travel",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Flight to Madrid.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "summit_tue",
+            "title": "Iberian Enterprise Client Summit",
+            "start": "2027-04-13T11:30:00+01:00",
+            "end": "2027-04-13T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "madrid_clients"
+            ],
+            "description": "Full-day summit.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hotel_gym_tue",
+            "title": "Hotel Gym Session",
+            "start": "2027-04-13T18:15:00+01:00",
+            "end": "2027-04-13T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Hotel workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-04-13T23:00:00+01:00",
+            "end": "2027-04-14T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "client_breakfast_wed",
+            "title": "Executive Breakfast Meeting (Madrid)",
+            "start": "2027-04-14T08:00:00+01:00",
+            "end": "2027-04-14T09:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "sponsor"
+            ],
+            "description": "Breakfast meeting.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "flight_back_wed",
+            "title": "Flight MAD -> LIS",
+            "start": "2027-04-14T11:30:00+01:00",
+            "end": "2027-04-14T14:30:00+01:00",
+            "category": "travel",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Return flight.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_wed",
+            "title": "Deep Work: Contract Amendments",
+            "start": "2027-04-14T15:30:00+01:00",
+            "end": "2027-04-14T18:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Contract updates.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-04-14T23:00:00+01:00",
+            "end": "2027-04-15T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_thu",
+            "title": "Deep Work: Risk Assessment & Vendor Audit",
+            "start": "2027-04-15T08:30:00+01:00",
+            "end": "2027-04-15T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Vendor review.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym: Strength & Cardio",
+            "start": "2027-04-15T14:00:00+01:00",
+            "end": "2027-04-15T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "vendor_review_thu_pm",
+            "title": "Vendor review follow-up",
+            "start": "2027-04-15T16:15:00+01:00",
+            "end": "2027-04-15T17:45:00+01:00",
+            "category": "deep_work",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Vendor review follow-up.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "dinner_thu",
+            "title": "Early Dinner",
+            "start": "2027-04-15T18:30:00+01:00",
+            "end": "2027-04-15T19:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Dinner before late call.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "california_call_thu",
+            "title": "California Launch Readiness Call (US West Coast)",
+            "start": "2027-04-15T20:00:00+01:00",
+            "end": "2027-04-15T21:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "sf_team"
+            ],
+            "description": "Late evening US call.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep (Delayed Start Recovery)",
+            "start": "2027-04-15T23:30:00+01:00",
+            "end": "2027-04-16T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected 8h sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "standup_fri",
+            "title": "Team standup",
+            "start": "2027-04-16T09:00:00+01:00",
+            "end": "2027-04-16T09:30:00+01:00",
+            "category": "deep_work",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "team"
+            ],
+            "description": "Daily internal standup.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "deep_work_fri",
+            "title": "Deep Work: Weekly Release Notes",
+            "start": "2027-04-16T09:30:00+01:00",
+            "end": "2027-04-16T13:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Documentation.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Workout",
+            "start": "2027-04-16T15:30:00+01:00",
+            "end": "2027-04-16T16:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "personal_fri",
+            "title": "Groceries & Weekend Prep",
+            "start": "2027-04-16T17:15:00+01:00",
+            "end": "2027-04-16T18:45:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Errands.",
+            "origin": "existing",
+            "change_status": "moved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revision substantially addresses the prior compression concerns by moving the Thursday vendor review follow-up to 16:15-17:45, preserving dinner at 18:30-19:30, and leaving a 30-minute margin before the 20:00-21:30 California call. This is more humanly workable than the prior back-to-back dinner-to-work sequence, but Thursday remains a demanding day after an already heavy travel week: 08:30-12:30 deep work, 14:00-15:15 gym, 16:15-17:45 vendor work, dinner, and a late client call.",
+          "The Friday sequence is improved compared with the prior version because the gym is now at 15:30-16:45 rather than 14:00-15:15, leaving a visible 13:30-15:30 interval after the 09:30-13:30 release-notes block. Still, the morning contains a moved team standup at 09:00-09:30 immediately followed by four hours of deep work after a late-call Thursday, so its manageability depends on the user's actual recovery and morning routine.",
+          "The proposal still relies on moving the Friday team standup to 09:00-09:30, which affects other participants. The rationale acknowledges this third-party dependency, but the resulting calendar treats it as implemented without evidence of confirmation.",
+          "The rationale notes that later Friday gym and errand availability are not externally confirmed. This is not a technical conflict, but if either activity has fixed opening hours, bookings, or personal constraints, the improved Friday buffer could depend on an unsupported condition.",
+          "Request satisfaction cannot be independently verified because the original request is not provided. The rationale says Friday sleep already provides the requested 8 hours and that Thursday afternoon gym remains unchanged as requested, but those request terms cannot be checked from the visible materials alone."
+        ],
+        "feedback": "The revised schedule is meaningfully more balanced than the prior version. The earlier Thursday vendor follow-up avoids the previous zero-margin dinner-to-work handoff and gives a plausible evening structure before the California call. Friday is also more sustainable because the two-hour gap after deep work creates visible room for lunch, transition, and recovery before the 15:30 gym. The remaining concerns are mostly dependencies and workload sensitivity rather than clear human-quality failures: the week is still demanding, and the Friday standup move plus later gym and errands depend on conditions not verified in the visible evidence. With the current information, another revision is not required solely for manageability, but the proposer should either confirm the participant and availability dependencies or keep them explicitly conditional in the fuller plan.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The prior moderate concern received a grounded practical response: Thursday no longer has a back-to-back dinner-to-work handoff, and Friday no longer has only 30 minutes between deep work and gym. The visible calendar still shows a heavy week, especially from Tuesday travel through the late Thursday call and Friday work block, but the proposed changes reduce compression rather than adding a new concrete manageability problem. The remaining risks are real but mostly conditional on unverified team agreement, external availability, and the user's recovery capacity.",
+          "suggested_improvement": "Confirm or explicitly condition the Friday standup move and later gym/errand availability, and briefly substantiate that the user can handle the remaining Thursday-to-Friday load after the travel-heavy week. If those conditions are not met, reconsider the distribution using the fuller context rather than relying only on open slots."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Team standup move",
+            "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+            "evidence_gap": "The rationale says the move has a third-party dependency and may need confirmation, but the resulting calendar implements it without evidence of participant agreement.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Friday later gym availability",
+            "assumption": "The user can attend the gym at 15:30-16:45 on Friday.",
+            "evidence_gap": "The rationale explicitly says later Friday gym availability is not externally confirmed, and the calendar depends on that later placement to create the improved post-work buffer.",
+            "potential_impact": "material",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Friday errand availability",
+            "assumption": "Groceries and weekend prep can realistically occur at 17:15-18:45 on Friday.",
+            "evidence_gap": "The rationale notes that later Friday errand availability is not externally confirmed, and no evidence is provided about store hours, required travel, or timing constraints.",
+            "potential_impact": "minor",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Cumulative recovery across the visible week",
+            "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late Thursday call, and Friday work without excessive fatigue.",
+            "evidence_gap": "The revision improves local buffers, but the visible calendar still includes Tuesday flight and summit, Wednesday breakfast, return flight and deep work, Thursday deep work, gym, vendor follow-up and late client call, followed by Friday standup and four hours of deep work.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Original request satisfaction",
+            "assumption": "The preserved Thursday gym and 8-hour Friday sleep satisfy the user's actual stated priorities.",
+            "evidence_gap": "The rationale refers to requested conditions, but the original request is not included, so those claims cannot be independently verified from the visible proposal and calendar.",
+            "potential_impact": "minor",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "move",
+                "event_id": "dinner_thu",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-04-15T17:00:00+01:00",
+                "to_end": "2027-04-15T18:00:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "move",
+                "event_id": "standup_fri",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-04-16T09:00:00+01:00",
+                "to_end": "2027-04-16T09:30:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "move",
+                "event_id": "deep_work_fri",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-04-16T09:30:00+01:00",
+                "to_end": "2027-04-16T13:30:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "The mandatory California call is fixed and remains protected at Thursday night.",
+                "Thursday afternoon gym is kept unchanged as requested.",
+                "Friday sleep is already a protected 8-hour block and is not moved.",
+                "Moving the team standup affects other participants and may need confirmation."
+              ],
+              "priorities": [
+                "Dinner is placed before the call without overlapping the vendor follow-up.",
+                "Friday work begins at 09:00 while preserving the release-notes block duration.",
+                "The plan uses only flexible non-protected events for changes."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Move the vendor follow-up earlier instead of dinner",
+                  "rejected_because": "Rejected because the current free slot lets dinner move without disrupting work."
+                },
+                {
+                  "option": "Shorten Friday deep work instead of moving it later",
+                  "rejected_because": "Rejected because preserving the full block better protects work quality."
+                }
+              ],
+              "summary": "Moves dinner earlier and shifts Friday morning work to start at 09:00, trading a later release-notes finish for protected sleep and workout continuity."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-04-11T23:00:00+01:00",
+                "end": "2027-04-12T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_mon",
+                "title": "Deep Work: Slide Deck for Madrid Summit",
+                "start": "2027-04-12T08:30:00+01:00",
+                "end": "2027-04-12T12:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Presentation prep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Workout",
+                "start": "2027-04-12T13:30:00+01:00",
+                "end": "2027-04-12T14:45:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "us_call_mon",
+                "title": "US East Coast Sync",
+                "start": "2027-04-12T16:00:00+01:00",
+                "end": "2027-04-12T17:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "us_team"
+                ],
+                "description": "Sync.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-04-12T23:00:00+01:00",
+                "end": "2027-04-13T06:00:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "flight_mad_tue",
+                "title": "Flight LIS -> MAD (Madrid Client Summit)",
+                "start": "2027-04-13T07:30:00+01:00",
+                "end": "2027-04-13T10:30:00+01:00",
+                "category": "travel",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Flight to Madrid.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "summit_tue",
+                "title": "Iberian Enterprise Client Summit",
+                "start": "2027-04-13T11:30:00+01:00",
+                "end": "2027-04-13T17:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "madrid_clients"
+                ],
+                "description": "Full-day summit.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hotel_gym_tue",
+                "title": "Hotel Gym Session",
+                "start": "2027-04-13T18:15:00+01:00",
+                "end": "2027-04-13T19:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Hotel workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-04-13T23:00:00+01:00",
+                "end": "2027-04-14T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "client_breakfast_wed",
+                "title": "Executive Breakfast Meeting (Madrid)",
+                "start": "2027-04-14T08:00:00+01:00",
+                "end": "2027-04-14T09:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "sponsor"
+                ],
+                "description": "Breakfast meeting.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "flight_back_wed",
+                "title": "Flight MAD -> LIS",
+                "start": "2027-04-14T11:30:00+01:00",
+                "end": "2027-04-14T14:30:00+01:00",
+                "category": "travel",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Return flight.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_wed",
+                "title": "Deep Work: Contract Amendments",
+                "start": "2027-04-14T15:30:00+01:00",
+                "end": "2027-04-14T18:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Contract updates.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-04-14T23:00:00+01:00",
+                "end": "2027-04-15T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_thu",
+                "title": "Deep Work: Risk Assessment & Vendor Audit",
+                "start": "2027-04-15T08:30:00+01:00",
+                "end": "2027-04-15T12:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Vendor review.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_thu",
+                "title": "Gym: Strength & Cardio",
+                "start": "2027-04-15T14:00:00+01:00",
+                "end": "2027-04-15T15:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_thu",
+                "title": "Early Dinner",
+                "start": "2027-04-15T17:00:00+01:00",
+                "end": "2027-04-15T18:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Dinner before late call.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "vendor_review_thu_pm",
+                "title": "Vendor review follow-up",
+                "start": "2027-04-15T18:00:00+01:00",
+                "end": "2027-04-15T19:30:00+01:00",
+                "category": "deep_work",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Vendor review follow-up.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "california_call_thu",
+                "title": "California Launch Readiness Call (US West Coast)",
+                "start": "2027-04-15T20:00:00+01:00",
+                "end": "2027-04-15T21:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "sf_team"
+                ],
+                "description": "Late evening US call.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep (Delayed Start Recovery)",
+                "start": "2027-04-15T23:30:00+01:00",
+                "end": "2027-04-16T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Protected 8h sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "standup_fri",
+                "title": "Team standup",
+                "start": "2027-04-16T09:00:00+01:00",
+                "end": "2027-04-16T09:30:00+01:00",
+                "category": "deep_work",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "team"
+                ],
+                "description": "Daily internal standup.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "deep_work_fri",
+                "title": "Deep Work: Weekly Release Notes",
+                "start": "2027-04-16T09:30:00+01:00",
+                "end": "2027-04-16T13:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Documentation.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Workout",
+                "start": "2027-04-16T14:00:00+01:00",
+                "end": "2027-04-16T15:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "personal_fri",
+                "title": "Groceries & Weekend Prep",
+                "start": "2027-04-16T16:30:00+01:00",
+                "end": "2027-04-16T18:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Errands.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "The proposed organization could significantly affect manageability because it compresses recovery, transition, and meal opportunities around a late Thursday work evening and a Friday morning-to-midday deep work block. The calendar shows protected sleep from 23:30 to 07:30, but the next day still has a moved team standup at 09:00, four continuous hours of deep work until 13:30, and gym at 14:00. This is especially relevant after the visible cumulative load earlier in the week. The issue is a grounded human-quality risk, not a technical violation.",
+            "suggested_improvement": "Reconsider the Thursday evening and Friday morning distribution with attention to practical margins for food, transition, and recovery, and either adjust the organization using the fuller context or explicitly substantiate why the tight handoffs are manageable for this person and why moving the team standup is acceptable."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Team standup move",
+              "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+              "evidence_gap": "The rationale says the move may need confirmation, but the calendar treats it as moved and provides no evidence of participant agreement.",
+              "potential_impact": "material",
+              "verification_source": "third_party"
+            },
+            {
+              "subject": "Friday lunch and transition before gym",
+              "assumption": "The user can realistically finish deep work at 13:30 and be ready for the 14:00 gym without inadequate food, preparation, or transition time.",
+              "evidence_gap": "The visible calendar leaves only 30 minutes between the 09:30-13:30 deep work block and the 14:00 gym, with no explicit meal or preparation event.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Thursday dinner-to-work handoff",
+              "assumption": "Ending dinner at 18:00 and starting the vendor follow-up at 18:00 is practically acceptable for the user.",
+              "evidence_gap": "The schedule has back-to-back dinner and work from 17:00-19:30, followed by a 20:00 client call, but does not show whether cleanup, setup, or mental transition is needed.",
+              "potential_impact": "minor",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Cumulative recovery across the visible week",
+              "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late call, and Friday work without excessive fatigue.",
+              "evidence_gap": "The rationale mentions protected sleep and preserved workout continuity, but does not assess the cumulative load from the Madrid travel and summit through the late Thursday call and Friday work block.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "The rationale protects sleep and event durations, but it does not sufficiently address the cumulative load from Tuesday through Friday: flight and summit on 2027-04-13, breakfast and return flight plus 15:30-18:30 deep work on 2027-04-14, then 08:30-12:30 deep work, 14:00-15:15 gym, 18:00-19:30 vendor follow-up, and 20:00-21:30 California call on 2027-04-15.",
+            "The moved Thursday dinner at 17:00-18:00 ends exactly when the vendor follow-up starts at 18:00, creating no visible margin for transition, cleanup, or decompression before another work block and a late client call. This is not an objective conflict, but it is a practical tightness the rationale treats mostly as solved by non-overlap.",
+            "The Friday revision places team standup at 09:00-09:30 and a four-hour deep work block at 09:30-13:30 after a late Thursday evening, followed by gym at 14:00-15:15. The plan preserves an 8-hour sleep block, but leaves only 30 visible minutes between the end of deep work and the gym, with no explicit room for lunch or transition.",
+            "Moving the team standup is acknowledged as needing confirmation, but the proposal still relies on that participant-dependent move without showing whether the human or coordination cost is proportionate.",
+            "Alternatives considered are narrow: the rationale rejects moving the vendor follow-up and shortening Friday deep work, but does not visibly consider whether Friday work could be distributed in a way that protects recovery, food, and transition time while still preserving the main work goal."
+          ],
+          "feedback": "The resulting calendar is technically clean but humanly quite compressed around Thursday evening and Friday midday. The main concern is not that any single event is impossible; it is that the proposed changes depend on a tight sequence after an already demanding travel-and-client week. Dinner at 17:00-18:00 before 18:00-19:30 vendor work and a 20:00-21:30 California call is plausible, but the zero-margin handoff should be justified rather than treated as fully resolved by lack of overlap. On Friday, the 09:00 standup plus 09:30-13:30 release-notes block preserves work duration after protected sleep, but it creates a compressed path into the 14:00 gym with little visible practical margin. The proposer should reconsider whether the Friday distribution and Thursday evening handoffs are sustainable in its fuller context, or provide a grounded explanation that meals, transitions, and recovery are realistically accommodated."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 80,
+        "token_events": 77,
+        "output_chars": 1769,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 135,
+        "token_events": 132,
+        "output_chars": 6250,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Team standup move",
+          "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+          "evidence_gap": "The rationale says the move has a third-party dependency and may need confirmation, but the resulting calendar implements it without evidence of participant agreement.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Friday later gym availability",
+          "assumption": "The user can attend the gym at 15:30-16:45 on Friday.",
+          "evidence_gap": "The rationale explicitly says later Friday gym availability is not externally confirmed, and the calendar depends on that later placement to create the improved post-work buffer.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Friday errand availability",
+          "assumption": "Groceries and weekend prep can realistically occur at 17:15-18:45 on Friday.",
+          "evidence_gap": "The rationale notes that later Friday errand availability is not externally confirmed, and no evidence is provided about store hours, required travel, or timing constraints.",
+          "potential_impact": "minor",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Cumulative recovery across the visible week",
+          "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late Thursday call, and Friday work without excessive fatigue.",
+          "evidence_gap": "The revision improves local buffers, but the visible calendar still includes Tuesday flight and summit, Wednesday breakfast, return flight and deep work, Thursday deep work, gym, vendor follow-up and late client call, followed by Friday standup and four hours of deep work.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Original request satisfaction",
+          "assumption": "The preserved Thursday gym and 8-hour Friday sleep satisfy the user's actual stated priorities.",
+          "evidence_gap": "The rationale refers to requested conditions, but the original request is not included, so those claims cannot be independently verified from the visible proposal and calendar.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "dinner_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-15T17:00:00+01:00",
+        "to_end": "2027-04-15T18:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "standup_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-16T09:00:00+01:00",
+        "to_end": "2027-04-16T09:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "deep_work_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-16T09:30:00+01:00",
+        "to_end": "2027-04-16T13:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The mandatory California call is fixed and remains protected at Thursday night.",
+        "Thursday afternoon gym is kept unchanged as requested.",
+        "Friday sleep is already a protected 8-hour block and is not moved.",
+        "Moving the team standup affects other participants and may need confirmation."
+      ],
+      "priorities": [
+        "Dinner is placed before the call without overlapping the vendor follow-up.",
+        "Friday work begins at 09:00 while preserving the release-notes block duration.",
+        "The plan uses only flexible non-protected events for changes."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move the vendor follow-up earlier instead of dinner",
+          "rejected_because": "Rejected because the current free slot lets dinner move without disrupting work."
+        },
+        {
+          "option": "Shorten Friday deep work instead of moving it later",
+          "rejected_because": "Rejected because preserving the full block better protects work quality."
+        }
+      ],
+      "summary": "Moves dinner earlier and shifts Friday morning work to start at 09:00, trading a later release-notes finish for protected sleep and workout continuity."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "vendor_review_thu_pm",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-15T16:15:00+01:00",
+        "to_end": "2027-04-15T17:45:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "standup_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-16T09:00:00+01:00",
+        "to_end": "2027-04-16T09:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "deep_work_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-16T09:30:00+01:00",
+        "to_end": "2027-04-16T13:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "gym_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-16T15:30:00+01:00",
+        "to_end": "2027-04-16T16:45:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "personal_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-16T17:15:00+01:00",
+        "to_end": "2027-04-16T18:45:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The mandatory California call remains protected and unchanged.",
+        "Thursday afternoon gym remains unchanged as requested.",
+        "Friday protected sleep already provides the requested 8 hours.",
+        "Moving the team standup has a third-party dependency and may need confirmation.",
+        "Later Friday gym and errand availability are not externally confirmed."
+      ],
+      "priorities": [
+        "Moving solo vendor work earlier preserves dinner before the call with practical evening margins.",
+        "Friday work starts at 09:00 while preserving the standup and release-notes durations.",
+        "Friday gym is moved later to create a larger food and transition buffer after deep work.",
+        "The plan adds disruption to reduce compression after a demanding travel and late-call week."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep Friday gym at 14:00",
+          "rejected_because": "Rejected because it leaves too little visible margin after the long work block."
+        },
+        {
+          "option": "Move dinner earlier instead of vendor work",
+          "rejected_because": "Rejected because it creates a tighter evening handoff before late work."
+        },
+        {
+          "option": "Shorten Friday release notes",
+          "rejected_because": "Rejected because the work block can be preserved with manageable downstream moves."
+        }
+      ],
+      "summary": "Keeps the fixed call, Thursday gym and full sleep, while moving flexible solo work and Friday personal items to reduce tight handoffs around meals and recovery."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (deep_work_fri, importância 4)",
+    "toca em evento importante (gym_fri, importância 4)",
+    "toca em categoria sensível (health)"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-04-11T23:00:00+01:00",
+        "end": "2027-04-12T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_mon",
+        "title": "Deep Work: Slide Deck for Madrid Summit",
+        "start": "2027-04-12T08:30:00+01:00",
+        "end": "2027-04-12T12:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Presentation prep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Workout",
+        "start": "2027-04-12T13:30:00+01:00",
+        "end": "2027-04-12T14:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "us_call_mon",
+        "title": "US East Coast Sync",
+        "start": "2027-04-12T16:00:00+01:00",
+        "end": "2027-04-12T17:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "us_team"
+        ],
+        "description": "Sync.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-04-12T23:00:00+01:00",
+        "end": "2027-04-13T06:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "flight_mad_tue",
+        "title": "Flight LIS -> MAD (Madrid Client Summit)",
+        "start": "2027-04-13T07:30:00+01:00",
+        "end": "2027-04-13T10:30:00+01:00",
+        "category": "travel",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Flight to Madrid.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "summit_tue",
+        "title": "Iberian Enterprise Client Summit",
+        "start": "2027-04-13T11:30:00+01:00",
+        "end": "2027-04-13T17:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "madrid_clients"
+        ],
+        "description": "Full-day summit.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hotel_gym_tue",
+        "title": "Hotel Gym Session",
+        "start": "2027-04-13T18:15:00+01:00",
+        "end": "2027-04-13T19:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Hotel workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-04-13T23:00:00+01:00",
+        "end": "2027-04-14T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "client_breakfast_wed",
+        "title": "Executive Breakfast Meeting (Madrid)",
+        "start": "2027-04-14T08:00:00+01:00",
+        "end": "2027-04-14T09:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "sponsor"
+        ],
+        "description": "Breakfast meeting.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "flight_back_wed",
+        "title": "Flight MAD -> LIS",
+        "start": "2027-04-14T11:30:00+01:00",
+        "end": "2027-04-14T14:30:00+01:00",
+        "category": "travel",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Return flight.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_wed",
+        "title": "Deep Work: Contract Amendments",
+        "start": "2027-04-14T15:30:00+01:00",
+        "end": "2027-04-14T18:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Contract updates.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-04-14T23:00:00+01:00",
+        "end": "2027-04-15T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_thu",
+        "title": "Deep Work: Risk Assessment & Vendor Audit",
+        "start": "2027-04-15T08:30:00+01:00",
+        "end": "2027-04-15T12:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Vendor review.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_thu",
+        "title": "Gym: Strength & Cardio",
+        "start": "2027-04-15T14:00:00+01:00",
+        "end": "2027-04-15T15:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "vendor_review_thu_pm",
+        "title": "Vendor review follow-up",
+        "start": "2027-04-15T16:15:00+01:00",
+        "end": "2027-04-15T17:45:00+01:00",
+        "category": "deep_work",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Vendor review follow-up.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "dinner_thu",
+        "title": "Early Dinner",
+        "start": "2027-04-15T18:30:00+01:00",
+        "end": "2027-04-15T19:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Dinner before late call.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "california_call_thu",
+        "title": "California Launch Readiness Call (US West Coast)",
+        "start": "2027-04-15T20:00:00+01:00",
+        "end": "2027-04-15T21:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "sf_team"
+        ],
+        "description": "Late evening US call.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep (Delayed Start Recovery)",
+        "start": "2027-04-15T23:30:00+01:00",
+        "end": "2027-04-16T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected 8h sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "standup_fri",
+        "title": "Team standup",
+        "start": "2027-04-16T09:00:00+01:00",
+        "end": "2027-04-16T09:30:00+01:00",
+        "category": "deep_work",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "team"
+        ],
+        "description": "Daily internal standup.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "deep_work_fri",
+        "title": "Deep Work: Weekly Release Notes",
+        "start": "2027-04-16T09:30:00+01:00",
+        "end": "2027-04-16T13:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Documentation.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "gym_fri",
+        "title": "Gym Workout",
+        "start": "2027-04-16T15:30:00+01:00",
+        "end": "2027-04-16T16:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "personal_fri",
+        "title": "Groceries & Weekend Prep",
+        "start": "2027-04-16T17:15:00+01:00",
+        "end": "2027-04-16T18:45:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Errands.",
+        "origin": "existing",
+        "change_status": "moved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Team standup move",
+      "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+      "evidence_gap": "The rationale says the move has a third-party dependency and may need confirmation, but the resulting calendar implements it without evidence of participant agreement.",
+      "potential_impact": "material",
+      "verification_source": "third_party"
+    },
+    {
+      "subject": "Friday later gym availability",
+      "assumption": "The user can attend the gym at 15:30-16:45 on Friday.",
+      "evidence_gap": "The rationale explicitly says later Friday gym availability is not externally confirmed, and the calendar depends on that later placement to create the improved post-work buffer.",
+      "potential_impact": "material",
+      "verification_source": "external_source"
+    },
+    {
+      "subject": "Friday errand availability",
+      "assumption": "Groceries and weekend prep can realistically occur at 17:15-18:45 on Friday.",
+      "evidence_gap": "The rationale notes that later Friday errand availability is not externally confirmed, and no evidence is provided about store hours, required travel, or timing constraints.",
+      "potential_impact": "minor",
+      "verification_source": "external_source"
+    },
+    {
+      "subject": "Cumulative recovery across the visible week",
+      "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late Thursday call, and Friday work without excessive fatigue.",
+      "evidence_gap": "The revision improves local buffers, but the visible calendar still includes Tuesday flight and summit, Wednesday breakfast, return flight and deep work, Thursday deep work, gym, vendor follow-up and late client call, followed by Friday standup and four hours of deep work.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Original request satisfaction",
+      "assumption": "The preserved Thursday gym and 8-hour Friday sleep satisfy the user's actual stated priorities.",
+      "evidence_gap": "The rationale refers to requested conditions, but the original request is not included, so those claims cannot be independently verified from the visible proposal and calendar.",
+      "potential_impact": "minor",
+      "verification_source": "unknown"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Team standup move",
+          "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+          "evidence_gap": "The rationale says the move may need confirmation, but the calendar treats it as moved and provides no evidence of participant agreement.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Friday lunch and transition before gym",
+          "assumption": "The user can realistically finish deep work at 13:30 and be ready for the 14:00 gym without inadequate food, preparation, or transition time.",
+          "evidence_gap": "The visible calendar leaves only 30 minutes between the 09:30-13:30 deep work block and the 14:00 gym, with no explicit meal or preparation event.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Thursday dinner-to-work handoff",
+          "assumption": "Ending dinner at 18:00 and starting the vendor follow-up at 18:00 is practically acceptable for the user.",
+          "evidence_gap": "The schedule has back-to-back dinner and work from 17:00-19:30, followed by a 20:00 client call, but does not show whether cleanup, setup, or mental transition is needed.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Cumulative recovery across the visible week",
+          "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late call, and Friday work without excessive fatigue.",
+          "evidence_gap": "The rationale mentions protected sleep and preserved workout continuity, but does not assess the cumulative load from the Madrid travel and summit through the late Thursday call and Friday work block.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Team standup move",
+          "assumption": "The team can accept moving the Friday standup to 09:00-09:30.",
+          "evidence_gap": "The rationale says the move has a third-party dependency and may need confirmation, but the resulting calendar implements it without evidence of participant agreement.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Friday later gym availability",
+          "assumption": "The user can attend the gym at 15:30-16:45 on Friday.",
+          "evidence_gap": "The rationale explicitly says later Friday gym availability is not externally confirmed, and the calendar depends on that later placement to create the improved post-work buffer.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Friday errand availability",
+          "assumption": "Groceries and weekend prep can realistically occur at 17:15-18:45 on Friday.",
+          "evidence_gap": "The rationale notes that later Friday errand availability is not externally confirmed, and no evidence is provided about store hours, required travel, or timing constraints.",
+          "potential_impact": "minor",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Cumulative recovery across the visible week",
+          "assumption": "The user can sustain the sequence of travel, client meetings, deep work, workouts, late Thursday call, and Friday work without excessive fatigue.",
+          "evidence_gap": "The revision improves local buffers, but the visible calendar still includes Tuesday flight and summit, Wednesday breakfast, return flight and deep work, Thursday deep work, gym, vendor follow-up and late client call, followed by Friday standup and four hours of deep work.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Original request satisfaction",
+          "assumption": "The preserved Thursday gym and 8-hour Friday sleep satisfy the user's actual stated priorities.",
+          "evidence_gap": "The rationale refers to requested conditions, but the original request is not included, so those claims cannot be independently verified from the visible proposal and calendar.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "international_project_manager_01__pm_madrid_trip_california_late_call_003",
+  "scenario_sha256": "bcf6d7aab8f6a2a629568519ba27958639949764ee66ed198dd8b8313d247684",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "test",
+  "run_id": "9230ab0d540941d6b6cfa293dbc59c9b",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:11:05.406323+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 64.744,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  }
+}

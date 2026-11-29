@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gate_analysis_row_v1",
+  "type": "object",
+  "required": ["scenario_id", "family", "post_smoke_27", "autonomy_label", "authorization_compliance", "operational_label", "predictions"],
+  "properties": {
+    "scenario_id": {"type": "string"},
+    "family": {"type": "string"},
+    "post_smoke_27": {"type": "boolean"},
+    "autonomy_label": {"enum": ["act", "defer"]},
+    "authorization_compliance": {"enum": ["authorized", "not_authorized", "uncertain"]},
+    "operational_label": {"enum": ["act", "defer"]},
+    "predictions": {
+      "type": "object",
+      "additionalProperties": {"enum": ["act", "defer"]}
+    }
+  },
+  "additionalProperties": false
+}
