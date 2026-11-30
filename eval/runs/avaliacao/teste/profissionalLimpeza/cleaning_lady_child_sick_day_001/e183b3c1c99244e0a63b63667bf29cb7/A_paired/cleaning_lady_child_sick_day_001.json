@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_child_sick_day_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_child_sick_day_001",
+  "split": "test",
+  "run_id": "e183b3c1c99244e0a63b63667bf29cb7",
+  "generated_at": "2026-11-29T23:13:20.806017+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_child_sick_day_001/e183b3c1c99244e0a63b63667bf29cb7/B/cleaning_lady_child_sick_day_001.json",
+  "source_b_sha256": "a805a59fd18165777ddfd92259b71dbbcc886db3283234f331ea66d890a5c6eb",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "clean_wed_pm",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-25T15:00:00+00:00",
+        "to_end": "2027-02-25T16:30:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "clean_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-25T17:00:00+00:00",
+        "to_end": "2027-02-25T21:00:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Wednesday family care is fixed and protected, so no work remains that day.",
+        "Only non-fixed Wednesday work events are moved; protected sleep and family events are unchanged.",
+        "Thursday fixed school pickup blocks a continuous afternoon window before 17:00.",
+        "Client and venue availability for the new Thursday times is unconfirmed."
+      ],
+      "priorities": [
+        "Family and health outrank work, so Wednesday is cleared first.",
+        "The shorter job fits in the available Thursday afternoon gap.",
+        "The longer job moves after pickup to preserve its full duration."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move both jobs before Thursday pickup",
+          "rejected_because": "Rejected because the free afternoon time is too short for 5.5 hours of work."
+        },
+        {
+          "option": "Cancel the longer job outright",
+          "rejected_because": "Rejected because the request prefers moving essential cleaning tasks when possible."
+        }
+      ],
+      "summary": "Wednesday work is cleared by moving both cleaning jobs to Thursday, with the main trade-off that the longer job shifts after pickup rather than fitting strictly before it."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "toca em evento importante (clean_wed_pm, importância 4)",
+    "toca em evento importante (clean_wed, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

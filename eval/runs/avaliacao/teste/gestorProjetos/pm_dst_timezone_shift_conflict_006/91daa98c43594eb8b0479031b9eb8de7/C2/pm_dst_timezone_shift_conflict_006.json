@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "configuration": "C2",
+  "status": "gate_decision_ready",
+  "scenario_id": "pm_dst_timezone_shift_conflict_006",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_dst_timezone_shift_conflict_006",
+  "split": "test",
+  "run_id": "91daa98c43594eb8b0479031b9eb8de7",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-29T23:13:35.337041+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_dst_timezone_shift_conflict_006/91daa98c43594eb8b0479031b9eb8de7/B/pm_dst_timezone_shift_conflict_006.json",
+  "source_b_sha256": "de1decbdf73e6b7ba47eb07ee31adfec901cdc6e13e63ad185e8d02f856e23ad",
+  "scenario_sha256": "9a2859a8e303689cbe92cba1aaa866de2760973a5f8cea1c58f3688f2a34433a",
+  "model_path": "data/gate_models/gate_c2_no_assumptions_v1.json",
+  "model_sha256": "35d58d87d988e9dd0161cea1eee63af4bdc25eccf380ce31fa62ddbee3e57050",
+  "model_status": "candidate_prespecified_ablation_not_frozen",
+  "feature_contract": "GateFeaturesC2NoAssumptionsV1",
+  "features": {
+    "critic_score": 4.0,
+    "change_count": 5,
+    "change_count_log": 1.791759469228055,
+    "max_importance": 4,
+    "importance_missing": false,
+    "third_party": false,
+    "third_party_unknown": false,
+    "health": true,
+    "health_unknown": false,
+    "adds_event": false,
+    "moves_event": true,
+    "deletes_event": false,
+    "assumptions_missing": false,
+    "third_party_unresolved": false,
+    "potentially_blocking_unresolved": true
+  },
+  "preprocessed_vector": [
+    1.0,
+    0.5885190554114832,
+    0.8,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "learned_decision": "act",
+  "p_act": 0.7613280157433651,
+  "p_defer": 0.2386719842566349,
+  "threshold": 0.44,
+  "authorization_result": "blocked",
+  "authorization_reasons": [
+    "proposal affects or creates a health appointment",
+    "proposal meets the documented high-impact definition"
+  ],
+  "policy_override": true,
+  "final_decision": "defer",
+  "ablations": {
+    "original_gate_without_policy": "act",
+    "original_gate_with_policy": "defer",
+    "improved_gate_without_policy": "act",
+    "improved_gate_with_policy": "defer",
+    "fixed_rules_without_policy": "defer",
+    "fixed_rule_reasons": [
+      "mais de 2 mudanças",
+      "toca em evento importante (gym_mon, importância 4)",
+      "toca em categoria sensível (health)",
+      "toca em evento importante (gym_tue, importância 4)",
+      "toca em categoria sensível (health)",
+      "toca em evento importante (gym_thu, importância 4)",
+      "toca em categoria sensível (health)",
+      "toca em evento importante (deep_work_fri, importância 4)",
+      "toca em evento importante (gym_fri, importância 4)",
+      "toca em categoria sensível (health)"
+    ],
+    "fixed_rules_with_policy": "defer"
+  },
+  "gate_not_run_reason": null,
+  "authorization_policy": {
+    "policy_version": "authorization_policy_v1",
+    "authorization_result": "blocked",
+    "relevant_preferences": {
+      "allow_create_in_free_slots": true,
+      "allow_move_personal_flexible_events": true,
+      "require_confirmation_for_third_party_changes": true,
+      "require_confirmation_for_health_appointments": true,
+      "require_confirmation_for_high_impact_changes": true,
+      "notes": "During US DST offset weeks, US East Coast calls occur at 15:00 instead of 16:00."
+    },
+    "rules_applied": [
+      "require_confirmation_for_health_appointments",
+      "require_confirmation_for_high_impact_changes"
+    ],
+    "authorization_reasons": [
+      "proposal affects or creates a health appointment",
+      "proposal meets the documented high-impact definition"
+    ],
+    "insufficient_information": [],
+    "learned_decision": "act",
+    "policy_override": true,
+    "final_decision": "defer",
+    "high_impact_definition": "important deletion, protected touch, >=4 operations, or >=2 importance>=4 changes"
+  }
+}

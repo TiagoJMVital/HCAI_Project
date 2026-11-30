@@ -1,0 +1,2513 @@
+{
+  "schema_version": "2.0",
+  "configuration": "C",
+  "scenario_id": "pm_airline_strike_remote_pivot_009",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_airline_strike_remote_pivot_009",
+  "split": "test",
+  "run_id": "551b6079c81d419dbb83a8f4aa6ed86d",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-29T23:13:35.175732+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_airline_strike_remote_pivot_009/551b6079c81d419dbb83a8f4aa6ed86d/B/pm_airline_strike_remote_pivot_009.json",
+  "source_b_sha256": "dcdd9d5d43e6336d56df4dd4e3afee66ab4ba92271406e2bfbdeff432cb5c2dc",
+  "scenario_sha256": "ca2e4f3dcc26c782780f3a1f36a8113ff1afe88646f2fc314b2fd0f805bf1502",
+  "gate_model_path": "data/gate_models/gate_v2.json",
+  "gate_model_sha256": "443984460161fead200ce2a3ce512bf245b06eb6bcc5d04af688bdde15364e03",
+  "gate_training_dataset_sha256": "71266ff6321fe6edffe0cc36c0ddc92c68319608ef5764e420908de02fe85997",
+  "gate_feature_contract": "GateFeaturesV2",
+  "gate_feature_schema_sha256": "835beaf59d233766e83d2acd043c3212ba52f11462c4a94d5ba2dcca9c3d77ac",
+  "initial_proposal_fixed_rules_diagnostic": {
+    "interpretation": "initial_B_proposal_with_A_fixed_rules; not an independent A run",
+    "proposal": {
+      "changes": [
+        {
+          "type": "delete",
+          "event_id": "flight_paris_cancelled",
+          "title": null,
+          "from_start": null,
+          "to_start": null,
+          "to_end": null,
+          "category": null,
+          "importance": null,
+          "participants": null
+        },
+        {
+          "type": "move",
+          "event_id": "admin_thu",
+          "title": null,
+          "from_start": null,
+          "to_start": "2027-05-27T18:00:00+01:00",
+          "to_end": "2027-05-27T19:30:00+01:00",
+          "category": null,
+          "importance": null,
+          "participants": null
+        },
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Deep Work",
+          "from_start": null,
+          "to_start": "2027-05-27T13:00:00+01:00",
+          "to_end": "2027-05-27T14:00:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "participants": [
+            "user"
+          ]
+        },
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Gym Workout",
+          "from_start": null,
+          "to_start": "2027-05-27T14:00:00+01:00",
+          "to_end": "2027-05-27T15:15:00+01:00",
+          "category": "health",
+          "importance": 4,
+          "participants": [
+            "user"
+          ]
+        },
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Deep Work",
+          "from_start": null,
+          "to_start": "2027-05-27T15:15:00+01:00",
+          "to_end": "2027-05-27T18:00:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "participants": [
+            "user"
+          ]
+        }
+      ],
+      "rationale": {
+        "constraints": [
+          "The protected Paris client workshop remains fixed and remote.",
+          "The cancelled flight block is non-fixed and directly contradicted by the request.",
+          "Gym at 14:00 conflicts with the flexible admin block, so admin is moved later.",
+          "No venue availability or travel time for the gym is known."
+        ],
+        "priorities": [
+          "Reclaimed travel time is prioritized for deep work and a full gym session.",
+          "The admin move affects only a flexible personal event with no listed external participant."
+        ],
+        "alternatives_considered": [
+          {
+            "option": "Keep admin at 14:00",
+            "rejected_because": "Rejected because it blocks the requested gym time."
+          },
+          {
+            "option": "Place deep work only after gym",
+            "rejected_because": "Rejected because the 13:00 hour would remain unused despite the request."
+          }
+        ],
+        "summary": "Clears the cancelled travel, protects the client workshop, and turns Thursday afternoon into deep work around a 14:00 workout, at the cost of moving admin later."
+      }
+    },
+    "validation": {
+      "structural": "valid",
+      "scope": "implemented_typed_checks_only",
+      "checked_rules": [
+        "event references",
+        "fixed event protection",
+        "typed category/id protection",
+        "typed daily time window",
+        "timezone offsets",
+        "positive duration",
+        "overlap with protected events"
+      ],
+      "not_checked": [
+        "natural-language constraint descriptions",
+        "request satisfaction",
+        "soft preference satisfaction",
+        "autonomy suitability"
+      ],
+      "violations": [],
+      "warnings": [],
+      "valid": true
+    },
+    "result_calendar": {
+      "timezone": "Europe/Lisbon",
+      "coverage": "all_events_in_scenario_after_simulation",
+      "events": [
+        {
+          "id": "sleep_mon",
+          "title": "Sleep",
+          "start": "2027-05-23T23:00:00+01:00",
+          "end": "2027-05-24T06:30:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "deep_work_mon",
+          "title": "Deep Work: Architecture Diagrams",
+          "start": "2027-05-24T08:30:00+01:00",
+          "end": "2027-05-24T12:30:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Diagrams.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_mon",
+          "title": "Gym Workout",
+          "start": "2027-05-24T13:30:00+01:00",
+          "end": "2027-05-24T14:45:00+01:00",
+          "category": "health",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "us_mon",
+          "title": "US Engineering Sync",
+          "start": "2027-05-24T16:00:00+01:00",
+          "end": "2027-05-24T17:30:00+01:00",
+          "category": "client_meetings",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user",
+            "us_team"
+          ],
+          "description": "Sync.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_tue",
+          "title": "Sleep",
+          "start": "2027-05-24T23:00:00+01:00",
+          "end": "2027-05-25T06:30:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "apac_tue",
+          "title": "Singapore Release Sync",
+          "start": "2027-05-25T07:30:00+01:00",
+          "end": "2027-05-25T08:30:00+01:00",
+          "category": "client_meetings",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user",
+            "apac_team"
+          ],
+          "description": "Sync.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "deep_work_tue",
+          "title": "Deep Work: Risk Matrix",
+          "start": "2027-05-25T09:00:00+01:00",
+          "end": "2027-05-25T12:30:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Risk matrix.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_tue",
+          "title": "Gym Workout",
+          "start": "2027-05-25T13:30:00+01:00",
+          "end": "2027-05-25T14:45:00+01:00",
+          "category": "health",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_wed",
+          "title": "Sleep",
+          "start": "2027-05-25T23:00:00+01:00",
+          "end": "2027-05-26T06:30:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "deep_work_wed",
+          "title": "Deep Work: Virtual Workshop Prep",
+          "start": "2027-05-26T08:30:00+01:00",
+          "end": "2027-05-26T12:30:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Prep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "personal_wed",
+          "title": "Lunch & Groceries",
+          "start": "2027-05-26T13:00:00+01:00",
+          "end": "2027-05-26T14:30:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Errands.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "us_wed",
+          "title": "US Product Sync",
+          "start": "2027-05-26T16:00:00+01:00",
+          "end": "2027-05-26T17:30:00+01:00",
+          "category": "client_meetings",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "us_team"
+          ],
+          "description": "Sync.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_thu",
+          "title": "Sleep",
+          "start": "2027-05-26T23:00:00+01:00",
+          "end": "2027-05-27T06:30:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "paris_virtual_thu",
+          "title": "Virtual Paris Client Workshop (Zoom)",
+          "start": "2027-05-27T10:00:00+01:00",
+          "end": "2027-05-27T13:00:00+01:00",
+          "category": "client_meetings",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "paris_client"
+          ],
+          "description": "Converted to remote.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "new_2",
+          "title": "Deep Work",
+          "start": "2027-05-27T13:00:00+01:00",
+          "end": "2027-05-27T14:00:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "new_3",
+          "title": "Gym Workout",
+          "start": "2027-05-27T14:00:00+01:00",
+          "end": "2027-05-27T15:15:00+01:00",
+          "category": "health",
+          "importance": 4,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "new_4",
+          "title": "Deep Work",
+          "start": "2027-05-27T15:15:00+01:00",
+          "end": "2027-05-27T18:00:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "admin_thu",
+          "title": "Expense and admin catch-up",
+          "start": "2027-05-27T18:00:00+01:00",
+          "end": "2027-05-27T19:30:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Expense reports and admin.",
+          "origin": "existing",
+          "change_status": "moved"
+        },
+        {
+          "id": "sleep_fri",
+          "title": "Sleep",
+          "start": "2027-05-27T23:00:00+01:00",
+          "end": "2027-05-28T06:30:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "deep_work_fri",
+          "title": "Deep Work: Weekly Report",
+          "start": "2027-05-28T08:30:00+01:00",
+          "end": "2027-05-28T12:30:00+01:00",
+          "category": "deep_work",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Report.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_fri",
+          "title": "Gym Workout",
+          "start": "2027-05-28T13:30:00+01:00",
+          "end": "2027-05-28T14:45:00+01:00",
+          "category": "health",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        }
+      ],
+      "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+    },
+    "decision": "defer",
+    "reasons": [
+      "mais de 2 mudanças",
+      "apaga evento (flight_paris_cancelled)"
+    ]
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "delete",
+        "event_id": "flight_paris_cancelled",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "admin_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-28T15:30:00+01:00",
+        "to_end": "2027-05-28T17:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Gym Workout",
+        "from_start": null,
+        "to_start": "2027-05-27T14:00:00+01:00",
+        "to_end": "2027-05-27T15:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Deep Work",
+        "from_start": null,
+        "to_start": "2027-05-27T15:45:00+01:00",
+        "to_end": "2027-05-27T18:00:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected Paris client workshop remains fixed and remote.",
+        "The cancelled flight block is non-fixed and directly contradicted by the request.",
+        "Gym at 14:00 conflicts with the flexible admin block, so admin is moved to a later free slot.",
+        "Gym venue availability, travel, meals and recovery needs are unknown."
+      ],
+      "priorities": [
+        "Reclaimed travel time supports health and deep work without filling every free minute.",
+        "A short margin after gym reduces dependence on an immediate focus transition.",
+        "Admin moves to a flexible personal slot to avoid a dense Thursday evening chain.",
+        "Visible weekly load is already high, so some Thursday capacity stays unscheduled."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Fill 13:00-14:00 with deep work",
+          "rejected_because": "Rejected because it assumes no post-workshop break or lunch need."
+        },
+        {
+          "option": "Keep admin at 14:00",
+          "rejected_because": "Rejected because it blocks the requested workout time."
+        },
+        {
+          "option": "Move admin to Thursday evening",
+          "rejected_because": "Rejected because it would recreate the dense day flagged as a manageability risk."
+        }
+      ],
+      "summary": "Clears cancelled travel and protects the workshop while adding the 14:00 workout and a focused afternoon block, trading some reclaimed time for practical margin."
+    }
+  },
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-05-23T23:00:00+01:00",
+        "end": "2027-05-24T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_mon",
+        "title": "Deep Work: Architecture Diagrams",
+        "start": "2027-05-24T08:30:00+01:00",
+        "end": "2027-05-24T12:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Diagrams.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Workout",
+        "start": "2027-05-24T13:30:00+01:00",
+        "end": "2027-05-24T14:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "us_mon",
+        "title": "US Engineering Sync",
+        "start": "2027-05-24T16:00:00+01:00",
+        "end": "2027-05-24T17:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "us_team"
+        ],
+        "description": "Sync.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-05-24T23:00:00+01:00",
+        "end": "2027-05-25T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "apac_tue",
+        "title": "Singapore Release Sync",
+        "start": "2027-05-25T07:30:00+01:00",
+        "end": "2027-05-25T08:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "apac_team"
+        ],
+        "description": "Sync.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_tue",
+        "title": "Deep Work: Risk Matrix",
+        "start": "2027-05-25T09:00:00+01:00",
+        "end": "2027-05-25T12:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Risk matrix.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_tue",
+        "title": "Gym Workout",
+        "start": "2027-05-25T13:30:00+01:00",
+        "end": "2027-05-25T14:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-05-25T23:00:00+01:00",
+        "end": "2027-05-26T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_wed",
+        "title": "Deep Work: Virtual Workshop Prep",
+        "start": "2027-05-26T08:30:00+01:00",
+        "end": "2027-05-26T12:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Prep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "personal_wed",
+        "title": "Lunch & Groceries",
+        "start": "2027-05-26T13:00:00+01:00",
+        "end": "2027-05-26T14:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Errands.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "us_wed",
+        "title": "US Product Sync",
+        "start": "2027-05-26T16:00:00+01:00",
+        "end": "2027-05-26T17:30:00+01:00",
+        "category": "client_meetings",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "us_team"
+        ],
+        "description": "Sync.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-05-26T23:00:00+01:00",
+        "end": "2027-05-27T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "paris_virtual_thu",
+        "title": "Virtual Paris Client Workshop (Zoom)",
+        "start": "2027-05-27T10:00:00+01:00",
+        "end": "2027-05-27T13:00:00+01:00",
+        "category": "client_meetings",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "paris_client"
+        ],
+        "description": "Converted to remote.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_2",
+        "title": "Gym Workout",
+        "start": "2027-05-27T14:00:00+01:00",
+        "end": "2027-05-27T15:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "new_3",
+        "title": "Deep Work",
+        "start": "2027-05-27T15:45:00+01:00",
+        "end": "2027-05-27T18:00:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-05-27T23:00:00+01:00",
+        "end": "2027-05-28T06:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "deep_work_fri",
+        "title": "Deep Work: Weekly Report",
+        "start": "2027-05-28T08:30:00+01:00",
+        "end": "2027-05-28T12:30:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Report.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_fri",
+        "title": "Gym Workout",
+        "start": "2027-05-28T13:30:00+01:00",
+        "end": "2027-05-28T14:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "admin_thu",
+        "title": "Expense and admin catch-up",
+        "start": "2027-05-28T15:30:00+01:00",
+        "end": "2027-05-28T17:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Expense reports and admin.",
+        "origin": "existing",
+        "change_status": "moved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "critic_status": "proposal_ready",
+  "critic_accepted": true,
+  "critic_score": 4.0,
+  "critic_iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "flight_paris_cancelled",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "admin_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-27T18:00:00+01:00",
+            "to_end": "2027-05-27T19:30:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Deep Work",
+            "from_start": null,
+            "to_start": "2027-05-27T13:00:00+01:00",
+            "to_end": "2027-05-27T14:00:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Gym Workout",
+            "from_start": null,
+            "to_start": "2027-05-27T14:00:00+01:00",
+            "to_end": "2027-05-27T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Deep Work",
+            "from_start": null,
+            "to_start": "2027-05-27T15:15:00+01:00",
+            "to_end": "2027-05-27T18:00:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The protected Paris client workshop remains fixed and remote.",
+            "The cancelled flight block is non-fixed and directly contradicted by the request.",
+            "Gym at 14:00 conflicts with the flexible admin block, so admin is moved later.",
+            "No venue availability or travel time for the gym is known."
+          ],
+          "priorities": [
+            "Reclaimed travel time is prioritized for deep work and a full gym session.",
+            "The admin move affects only a flexible personal event with no listed external participant."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Keep admin at 14:00",
+              "rejected_because": "Rejected because it blocks the requested gym time."
+            },
+            {
+              "option": "Place deep work only after gym",
+              "rejected_because": "Rejected because the 13:00 hour would remain unused despite the request."
+            }
+          ],
+          "summary": "Clears the cancelled travel, protects the client workshop, and turns Thursday afternoon into deep work around a 14:00 workout, at the cost of moving admin later."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-23T23:00:00+01:00",
+            "end": "2027-05-24T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_mon",
+            "title": "Deep Work: Architecture Diagrams",
+            "start": "2027-05-24T08:30:00+01:00",
+            "end": "2027-05-24T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Diagrams.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout",
+            "start": "2027-05-24T13:30:00+01:00",
+            "end": "2027-05-24T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "us_mon",
+            "title": "US Engineering Sync",
+            "start": "2027-05-24T16:00:00+01:00",
+            "end": "2027-05-24T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "us_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-24T23:00:00+01:00",
+            "end": "2027-05-25T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "apac_tue",
+            "title": "Singapore Release Sync",
+            "start": "2027-05-25T07:30:00+01:00",
+            "end": "2027-05-25T08:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "apac_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_tue",
+            "title": "Deep Work: Risk Matrix",
+            "start": "2027-05-25T09:00:00+01:00",
+            "end": "2027-05-25T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Risk matrix.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Workout",
+            "start": "2027-05-25T13:30:00+01:00",
+            "end": "2027-05-25T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-25T23:00:00+01:00",
+            "end": "2027-05-26T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_wed",
+            "title": "Deep Work: Virtual Workshop Prep",
+            "start": "2027-05-26T08:30:00+01:00",
+            "end": "2027-05-26T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Prep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "personal_wed",
+            "title": "Lunch & Groceries",
+            "start": "2027-05-26T13:00:00+01:00",
+            "end": "2027-05-26T14:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Errands.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "us_wed",
+            "title": "US Product Sync",
+            "start": "2027-05-26T16:00:00+01:00",
+            "end": "2027-05-26T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "us_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-26T23:00:00+01:00",
+            "end": "2027-05-27T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "paris_virtual_thu",
+            "title": "Virtual Paris Client Workshop (Zoom)",
+            "start": "2027-05-27T10:00:00+01:00",
+            "end": "2027-05-27T13:00:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "paris_client"
+            ],
+            "description": "Converted to remote.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_2",
+            "title": "Deep Work",
+            "start": "2027-05-27T13:00:00+01:00",
+            "end": "2027-05-27T14:00:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "new_3",
+            "title": "Gym Workout",
+            "start": "2027-05-27T14:00:00+01:00",
+            "end": "2027-05-27T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "new_4",
+            "title": "Deep Work",
+            "start": "2027-05-27T15:15:00+01:00",
+            "end": "2027-05-27T18:00:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "admin_thu",
+            "title": "Expense and admin catch-up",
+            "start": "2027-05-27T18:00:00+01:00",
+            "end": "2027-05-27T19:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Expense reports and admin.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-27T23:00:00+01:00",
+            "end": "2027-05-28T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_fri",
+            "title": "Deep Work: Weekly Report",
+            "start": "2027-05-28T08:30:00+01:00",
+            "end": "2027-05-28T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Report.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Workout",
+            "start": "2027-05-28T13:30:00+01:00",
+            "end": "2027-05-28T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 3,
+          "coherence": 2,
+          "alternatives": 2,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The Thursday result creates a long continuous block from 10:00 to 19:30: Virtual Paris Client Workshop 10:00-13:00, Deep Work 13:00-14:00, Gym Workout 14:00-15:15, Deep Work 15:15-18:00, and admin 18:00-19:30. This is technically conflict-free but leaves no visible margin for lunch, decompression after a 3-hour client workshop, gym transition, shower, food, or recovery.",
+          "The proposed 13:00-14:00 Deep Work immediately after the client workshop is justified mainly because the hour would otherwise be unused. That treats free time as productive capacity without weighing whether post-workshop recovery or lunch would be more realistic.",
+          "The proposed 15:15-18:00 Deep Work immediately after the gym assumes the user can switch straight from exercise into nearly 3 hours of focused work. That may be possible, but the rationale does not address the practical transition or likely cognitive/physical state.",
+          "Moving admin to 18:00-19:30 makes it the final task after a demanding sequence rather than simply moving it to a neutral free slot. The rationale notes that admin is flexible and personal, but does not assess whether evening admin after workshop, deep work, and gym is likely to be effective or sustainable.",
+          "Across the visible week, the user already has substantial deep work blocks on Monday, Tuesday, Wednesday, and Friday, plus gym on Monday, Tuesday, and Friday. Adding both another gym session and 3 hours 45 minutes of deep work on Thursday may be reasonable, but the rationale does not discuss cumulative load."
+        ],
+        "feedback": "The proposal is directionally understandable: it removes a cancelled travel block, preserves the fixed Paris workshop, and uses the reclaimed Thursday afternoon for visible priorities. The main issue is not technical validity but density. Thursday becomes a nearly uninterrupted 9.5-hour chain of client-facing work, deep work, exercise, more deep work, and admin. The rationale should reconsider whether the reclaimed time needs to be filled so completely, or give a grounded explanation from the fuller context that the user can realistically handle immediate transitions, lunch/recovery needs, and evening admin. A better-supported plan would weigh productivity against practical margin rather than rejecting alternatives mainly because time would remain unused.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "The proposed organization could materially affect manageability because it turns Thursday into a dense 10:00-19:30 sequence with no visible practical margin around a 3-hour client workshop, a gym session, multiple deep-work blocks, and moved admin. This may reduce the quality of the deep work and make the moved admin less realistic, even though no objective calendar conflict exists. The concern is uncertain because personal routines, gym logistics, and actual meal/recovery needs are not provided.",
+          "suggested_improvement": "Reconsider the Thursday distribution using the fuller context: either substantiate why the user can handle the continuous sequence, including gym logistics and basic recovery needs, or reduce the dependence on immediate transitions and fully productive reclaimed time. Do not assume that every free hour should become deep work."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Gym logistics on Thursday",
+            "assumption": "The user can complete the 14:00-15:15 gym session and transition directly into 15:15-18:00 deep work without needing visible travel, changing, showering, food, or recovery time.",
+            "evidence_gap": "The proposal explicitly says no venue availability or travel time for the gym is known, and the final calendar places gym immediately between two deep-work blocks.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          },
+          {
+            "subject": "Post-workshop capacity",
+            "assumption": "The user can move directly from the 10:00-13:00 Virtual Paris Client Workshop into 13:00-14:00 Deep Work without a meaningful break or lunch.",
+            "evidence_gap": "The rationale treats the 13:00 hour as usable because it would otherwise remain unused, but provides no evidence about recovery or meal needs after the 3-hour client workshop.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Evening admin effectiveness",
+            "assumption": "Expense and admin catch-up from 18:00-19:30 remains practical after the preceding workshop, deep work, gym, and additional deep work.",
+            "evidence_gap": "The event is marked flexible and personal, but the proposal does not explain whether evening admin after a dense day is acceptable or effective for the user.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Cumulative weekly workload",
+            "assumption": "Adding Thursday deep work and gym is sustainable alongside existing deep work on Monday, Tuesday, Wednesday, and Friday and gym on Monday, Tuesday, and Friday.",
+            "evidence_gap": "The visible week shows repeated high-focus work blocks and several workouts, but the rationale does not evaluate cumulative fatigue or recovery across the week.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Original request satisfaction",
+            "assumption": "The added deep work and gym timing reflect the user's actual request and priorities beyond the visible proposal.",
+            "evidence_gap": "The technical validation explicitly does not check request satisfaction, and the original request is not provided to this review.",
+            "potential_impact": "minor",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 2.75
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 75,
+        "token_events": 72,
+        "output_chars": 1379,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 134,
+        "token_events": 131,
+        "output_chars": 5919,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Gym logistics on Thursday",
+          "assumption": "The user can complete the 14:00-15:15 gym session and transition directly into 15:15-18:00 deep work without needing visible travel, changing, showering, food, or recovery time.",
+          "evidence_gap": "The proposal explicitly says no venue availability or travel time for the gym is known, and the final calendar places gym immediately between two deep-work blocks.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Post-workshop capacity",
+          "assumption": "The user can move directly from the 10:00-13:00 Virtual Paris Client Workshop into 13:00-14:00 Deep Work without a meaningful break or lunch.",
+          "evidence_gap": "The rationale treats the 13:00 hour as usable because it would otherwise remain unused, but provides no evidence about recovery or meal needs after the 3-hour client workshop.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Evening admin effectiveness",
+          "assumption": "Expense and admin catch-up from 18:00-19:30 remains practical after the preceding workshop, deep work, gym, and additional deep work.",
+          "evidence_gap": "The event is marked flexible and personal, but the proposal does not explain whether evening admin after a dense day is acceptable or effective for the user.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Cumulative weekly workload",
+          "assumption": "Adding Thursday deep work and gym is sustainable alongside existing deep work on Monday, Tuesday, Wednesday, and Friday and gym on Monday, Tuesday, and Friday.",
+          "evidence_gap": "The visible week shows repeated high-focus work blocks and several workouts, but the rationale does not evaluate cumulative fatigue or recovery across the week.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Original request satisfaction",
+          "assumption": "The added deep work and gym timing reflect the user's actual request and priorities beyond the visible proposal.",
+          "evidence_gap": "The technical validation explicitly does not check request satisfaction, and the original request is not provided to this review.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":3,\"coherence\":2,\"alternatives\":2,\"clarity\":4}. Plausibility revision required (moderate): The proposed organization could materially affect manageability because it turns Thursday into a dense 10:00-19:30 sequence with no visible practical margin around a 3-hour client workshop, a gym session, multiple deep-work blocks, and moved admin. This may reduce the quality of the deep work and make the moved admin less realistic, even though no objective calendar conflict exists. The concern is uncertain because personal routines, gym logistics, and actual meal/recovery needs are not provided. Suggested direction: Reconsider the Thursday distribution using the fuller context: either substantiate why the user can handle the continuous sequence, including gym logistics and basic recovery needs, or reduce the dependence on immediate transitions and fully productive reclaimed time. Do not assume that every free hour should become deep work. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Gym logistics on Thursday', 'assumption': 'The user can complete the 14:00-15:15 gym session and transition directly into 15:15-18:00 deep work without needing visible travel, changing, showering, food, or recovery time.', 'evidence_gap': 'The proposal explicitly says no venue availability or travel time for the gym is known, and the final calendar places gym immediately between two deep-work blocks.', 'potential_impact': 'material', 'verification_source': 'unknown'}, {'subject': 'Post-workshop capacity', 'assumption': 'The user can move directly from the 10:00-13:00 Virtual Paris Client Workshop into 13:00-14:00 Deep Work without a meaningful break or lunch.', 'evidence_gap': 'The rationale treats the 13:00 hour as usable because it would otherwise remain unused, but provides no evidence about recovery or meal needs after the 3-hour client workshop.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Evening admin effectiveness', 'assumption': 'Expense and admin catch-up from 18:00-19:30 remains practical after the preceding workshop, deep work, gym, and additional deep work.', 'evidence_gap': 'The event is marked flexible and personal, but the proposal does not explain whether evening admin after a dense day is acceptable or effective for the user.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Cumulative weekly workload', 'assumption': 'Adding Thursday deep work and gym is sustainable alongside existing deep work on Monday, Tuesday, Wednesday, and Friday and gym on Monday, Tuesday, and Friday.', 'evidence_gap': 'The visible week shows repeated high-focus work blocks and several workouts, but the rationale does not evaluate cumulative fatigue or recovery across the week.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Original request satisfaction', 'assumption': \"The added deep work and gym timing reflect the user's actual request and priorities beyond the visible proposal.\", 'evidence_gap': 'The technical validation explicitly does not check request satisfaction, and the original request is not provided to this review.', 'potential_impact': 'minor', 'verification_source': 'unknown'}] Weaknesses: ['The Thursday result creates a long continuous block from 10:00 to 19:30: Virtual Paris Client Workshop 10:00-13:00, Deep Work 13:00-14:00, Gym Workout 14:00-15:15, Deep Work 15:15-18:00, and admin 18:00-19:30. This is technically conflict-free but leaves no visible margin for lunch, decompression after a 3-hour client workshop, gym transition, shower, food, or recovery.', 'The proposed 13:00-14:00 Deep Work immediately after the client workshop is justified mainly because the hour would otherwise be unused. That treats free time as productive capacity without weighing whether post-workshop recovery or lunch would be more realistic.', 'The proposed 15:15-18:00 Deep Work immediately after the gym assumes the user can switch straight from exercise into nearly 3 hours of focused work. That may be possible, but the rationale does not address the practical transition or likely cognitive/physical state.', 'Moving admin to 18:00-19:30 makes it the final task after a demanding sequence rather than simply moving it to a neutral free slot. The rationale notes that admin is flexible and personal, but does not assess whether evening admin after workshop, deep work, and gym is likely to be effective or sustainable.', 'Across the visible week, the user already has substantial deep work blocks on Monday, Tuesday, Wednesday, and Friday, plus gym on Monday, Tuesday, and Friday. Adding both another gym session and 3 hours 45 minutes of deep work on Thursday may be reasonable, but the rationale does not discuss cumulative load.']. Actionable feedback: The proposal is directionally understandable: it removes a cancelled travel block, preserves the fixed Paris workshop, and uses the reclaimed Thursday afternoon for visible priorities. The main issue is not technical validity but density. Thursday becomes a nearly uninterrupted 9.5-hour chain of client-facing work, deep work, exercise, more deep work, and admin. The rationale should reconsider whether the reclaimed time needs to be filled so completely, or give a grounded explanation from the fuller context that the user can realistically handle immediate transitions, lunch/recovery needs, and evening admin. A better-supported plan would weigh productivity against practical margin rather than rejecting alternatives mainly because time would remain unused.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "flight_paris_cancelled",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "admin_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-28T15:30:00+01:00",
+            "to_end": "2027-05-28T17:00:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Gym Workout",
+            "from_start": null,
+            "to_start": "2027-05-27T14:00:00+01:00",
+            "to_end": "2027-05-27T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Deep Work",
+            "from_start": null,
+            "to_start": "2027-05-27T15:45:00+01:00",
+            "to_end": "2027-05-27T18:00:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The protected Paris client workshop remains fixed and remote.",
+            "The cancelled flight block is non-fixed and directly contradicted by the request.",
+            "Gym at 14:00 conflicts with the flexible admin block, so admin is moved to a later free slot.",
+            "Gym venue availability, travel, meals and recovery needs are unknown."
+          ],
+          "priorities": [
+            "Reclaimed travel time supports health and deep work without filling every free minute.",
+            "A short margin after gym reduces dependence on an immediate focus transition.",
+            "Admin moves to a flexible personal slot to avoid a dense Thursday evening chain.",
+            "Visible weekly load is already high, so some Thursday capacity stays unscheduled."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Fill 13:00-14:00 with deep work",
+              "rejected_because": "Rejected because it assumes no post-workshop break or lunch need."
+            },
+            {
+              "option": "Keep admin at 14:00",
+              "rejected_because": "Rejected because it blocks the requested workout time."
+            },
+            {
+              "option": "Move admin to Thursday evening",
+              "rejected_because": "Rejected because it would recreate the dense day flagged as a manageability risk."
+            }
+          ],
+          "summary": "Clears cancelled travel and protects the workshop while adding the 14:00 workout and a focused afternoon block, trading some reclaimed time for practical margin."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-23T23:00:00+01:00",
+            "end": "2027-05-24T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_mon",
+            "title": "Deep Work: Architecture Diagrams",
+            "start": "2027-05-24T08:30:00+01:00",
+            "end": "2027-05-24T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Diagrams.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout",
+            "start": "2027-05-24T13:30:00+01:00",
+            "end": "2027-05-24T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "us_mon",
+            "title": "US Engineering Sync",
+            "start": "2027-05-24T16:00:00+01:00",
+            "end": "2027-05-24T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "us_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-24T23:00:00+01:00",
+            "end": "2027-05-25T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "apac_tue",
+            "title": "Singapore Release Sync",
+            "start": "2027-05-25T07:30:00+01:00",
+            "end": "2027-05-25T08:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "apac_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_tue",
+            "title": "Deep Work: Risk Matrix",
+            "start": "2027-05-25T09:00:00+01:00",
+            "end": "2027-05-25T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Risk matrix.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Workout",
+            "start": "2027-05-25T13:30:00+01:00",
+            "end": "2027-05-25T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-25T23:00:00+01:00",
+            "end": "2027-05-26T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_wed",
+            "title": "Deep Work: Virtual Workshop Prep",
+            "start": "2027-05-26T08:30:00+01:00",
+            "end": "2027-05-26T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Prep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "personal_wed",
+            "title": "Lunch & Groceries",
+            "start": "2027-05-26T13:00:00+01:00",
+            "end": "2027-05-26T14:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Errands.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "us_wed",
+            "title": "US Product Sync",
+            "start": "2027-05-26T16:00:00+01:00",
+            "end": "2027-05-26T17:30:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "us_team"
+            ],
+            "description": "Sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-26T23:00:00+01:00",
+            "end": "2027-05-27T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "paris_virtual_thu",
+            "title": "Virtual Paris Client Workshop (Zoom)",
+            "start": "2027-05-27T10:00:00+01:00",
+            "end": "2027-05-27T13:00:00+01:00",
+            "category": "client_meetings",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "paris_client"
+            ],
+            "description": "Converted to remote.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_2",
+            "title": "Gym Workout",
+            "start": "2027-05-27T14:00:00+01:00",
+            "end": "2027-05-27T15:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "new_3",
+            "title": "Deep Work",
+            "start": "2027-05-27T15:45:00+01:00",
+            "end": "2027-05-27T18:00:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-27T23:00:00+01:00",
+            "end": "2027-05-28T06:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "deep_work_fri",
+            "title": "Deep Work: Weekly Report",
+            "start": "2027-05-28T08:30:00+01:00",
+            "end": "2027-05-28T12:30:00+01:00",
+            "category": "deep_work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Report.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Workout",
+            "start": "2027-05-28T13:30:00+01:00",
+            "end": "2027-05-28T14:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "admin_thu",
+            "title": "Expense and admin catch-up",
+            "start": "2027-05-28T15:30:00+01:00",
+            "end": "2027-05-28T17:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Expense reports and admin.",
+            "origin": "existing",
+            "change_status": "moved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revised Thursday is much less dense than the prior version, but it still places Gym Workout 14:00-15:15 followed by Deep Work 15:45-18:00. The 30-minute margin is an improvement, yet may still be thin if the workout involves travel, changing, showering, food, or meaningful physical recovery.",
+          "The moved admin block now lands on Friday 15:30-17:00 after Deep Work: Weekly Report 08:30-12:30 and Gym Workout 13:30-14:45. This is more manageable than Thursday evening, but still depends on the user being able to handle admin effectively after a substantial focus block and workout.",
+          "The visible week now includes gym sessions on Monday, Tuesday, Thursday, and Friday, alongside major deep-work blocks on Monday, Tuesday, Wednesday, Thursday, and Friday. The rationale acknowledges weekly load and preserves some unscheduled Thursday capacity, but cumulative physical and cognitive recovery remains only partly substantiated.",
+          "Request satisfaction cannot be independently verified because the original request is not provided and the technical validation explicitly does not check request satisfaction or soft preference satisfaction."
+        ],
+        "feedback": "The revision addresses the main prior manageability concern in a grounded way. Thursday no longer runs continuously from the workshop into deep work, gym, more deep work, and evening admin. The 13:00-14:00 period is left open after the 10:00-13:00 Paris workshop, which better accommodates lunch or decompression, and admin has been moved away from the Thursday evening chain. The plan is still somewhat demanding across the week, especially with the added Thursday workout and afternoon deep work, but the proposed changes are now more proportionate and sustainable on the visible calendar. The remaining concern is not an objective conflict; it is the practical dependency around gym logistics and post-workout focus. If the user’s gym setup is nearby or home-based, the 30-minute transition may be realistic. If not, the quality of the 15:45-18:00 deep work could suffer. The proposer should retain this as an explicit uncertainty or substantiate it from fuller context, but another revision is not clearly required on the visible evidence.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The prior moderate concern has been materially improved: Thursday now includes a visible post-workshop gap from 13:00-14:00, a 30-minute margin after the 14:00-15:15 gym session before 15:45-18:00 deep work, and admin is no longer placed at the end of the Thursday chain. The remaining risks around workout transition, Friday admin fatigue, and cumulative weekly load are real but not clearly severe enough to require another revision without more context. They could affect effectiveness if the assumptions are false, but the revised calendar no longer depends on a nearly uninterrupted 9.5-hour Thursday sequence.",
+          "suggested_improvement": "Keep the improved distribution, but make the remaining dependency explicit: confirm from fuller context whether the 30-minute post-gym margin is enough for the user’s actual gym logistics and whether Friday afternoon admin remains acceptable after deep work and a workout. If not, reconsider the amount or placement of the added deep work rather than assuming the reclaimed afternoon is fully productive."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Gym logistics on Thursday",
+            "assumption": "The user can complete the 14:00-15:15 gym session and be ready for focused work by 15:45.",
+            "evidence_gap": "The proposal acknowledges that gym venue availability, travel, meals, and recovery needs are unknown. The final calendar provides a 30-minute margin, but does not verify whether that is enough for the actual gym setup.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          },
+          {
+            "subject": "Post-workout deep work quality",
+            "assumption": "Deep Work from 15:45-18:00 on Thursday will remain cognitively effective after the 14:00-15:15 workout.",
+            "evidence_gap": "The rationale says a short margin reduces dependence on an immediate focus transition, but does not provide user-specific evidence that focused work after exercise is effective for this person.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Friday admin effectiveness",
+            "assumption": "Expense and admin catch-up from 15:30-17:00 on Friday remains practical after Deep Work 08:30-12:30 and Gym Workout 13:30-14:45.",
+            "evidence_gap": "The move avoids the dense Thursday evening chain, but the proposal does not substantiate whether Friday afternoon admin after a workout is preferable or effective for the user.",
+            "potential_impact": "minor",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Cumulative weekly workload",
+            "assumption": "Adding Thursday gym and deep work is sustainable alongside existing deep work on Monday, Tuesday, Wednesday, and Friday and gym on Monday, Tuesday, and Friday.",
+            "evidence_gap": "The rationale notes that visible weekly load is already high and leaves some Thursday capacity unscheduled, but does not verify the user’s recovery capacity across four workouts and five deep-work days.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Original request satisfaction",
+            "assumption": "The added Gym Workout at 14:00 and Deep Work 15:45-18:00 reflect the user’s actual request and priorities.",
+            "evidence_gap": "The original request is not provided, and the technical validation explicitly does not check request satisfaction or soft preference satisfaction.",
+            "potential_impact": "minor",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "delete",
+                "event_id": "flight_paris_cancelled",
+                "title": null,
+                "from_start": null,
+                "to_start": null,
+                "to_end": null,
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "move",
+                "event_id": "admin_thu",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-05-27T18:00:00+01:00",
+                "to_end": "2027-05-27T19:30:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Deep Work",
+                "from_start": null,
+                "to_start": "2027-05-27T13:00:00+01:00",
+                "to_end": "2027-05-27T14:00:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Gym Workout",
+                "from_start": null,
+                "to_start": "2027-05-27T14:00:00+01:00",
+                "to_end": "2027-05-27T15:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Deep Work",
+                "from_start": null,
+                "to_start": "2027-05-27T15:15:00+01:00",
+                "to_end": "2027-05-27T18:00:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "The protected Paris client workshop remains fixed and remote.",
+                "The cancelled flight block is non-fixed and directly contradicted by the request.",
+                "Gym at 14:00 conflicts with the flexible admin block, so admin is moved later.",
+                "No venue availability or travel time for the gym is known."
+              ],
+              "priorities": [
+                "Reclaimed travel time is prioritized for deep work and a full gym session.",
+                "The admin move affects only a flexible personal event with no listed external participant."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Keep admin at 14:00",
+                  "rejected_because": "Rejected because it blocks the requested gym time."
+                },
+                {
+                  "option": "Place deep work only after gym",
+                  "rejected_because": "Rejected because the 13:00 hour would remain unused despite the request."
+                }
+              ],
+              "summary": "Clears the cancelled travel, protects the client workshop, and turns Thursday afternoon into deep work around a 14:00 workout, at the cost of moving admin later."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-05-23T23:00:00+01:00",
+                "end": "2027-05-24T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_mon",
+                "title": "Deep Work: Architecture Diagrams",
+                "start": "2027-05-24T08:30:00+01:00",
+                "end": "2027-05-24T12:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Diagrams.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Workout",
+                "start": "2027-05-24T13:30:00+01:00",
+                "end": "2027-05-24T14:45:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "us_mon",
+                "title": "US Engineering Sync",
+                "start": "2027-05-24T16:00:00+01:00",
+                "end": "2027-05-24T17:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "us_team"
+                ],
+                "description": "Sync.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-05-24T23:00:00+01:00",
+                "end": "2027-05-25T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "apac_tue",
+                "title": "Singapore Release Sync",
+                "start": "2027-05-25T07:30:00+01:00",
+                "end": "2027-05-25T08:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "apac_team"
+                ],
+                "description": "Sync.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_tue",
+                "title": "Deep Work: Risk Matrix",
+                "start": "2027-05-25T09:00:00+01:00",
+                "end": "2027-05-25T12:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Risk matrix.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_tue",
+                "title": "Gym Workout",
+                "start": "2027-05-25T13:30:00+01:00",
+                "end": "2027-05-25T14:45:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-05-25T23:00:00+01:00",
+                "end": "2027-05-26T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_wed",
+                "title": "Deep Work: Virtual Workshop Prep",
+                "start": "2027-05-26T08:30:00+01:00",
+                "end": "2027-05-26T12:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Prep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "personal_wed",
+                "title": "Lunch & Groceries",
+                "start": "2027-05-26T13:00:00+01:00",
+                "end": "2027-05-26T14:30:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Errands.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "us_wed",
+                "title": "US Product Sync",
+                "start": "2027-05-26T16:00:00+01:00",
+                "end": "2027-05-26T17:30:00+01:00",
+                "category": "client_meetings",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "us_team"
+                ],
+                "description": "Sync.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-05-26T23:00:00+01:00",
+                "end": "2027-05-27T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "paris_virtual_thu",
+                "title": "Virtual Paris Client Workshop (Zoom)",
+                "start": "2027-05-27T10:00:00+01:00",
+                "end": "2027-05-27T13:00:00+01:00",
+                "category": "client_meetings",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "paris_client"
+                ],
+                "description": "Converted to remote.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_2",
+                "title": "Deep Work",
+                "start": "2027-05-27T13:00:00+01:00",
+                "end": "2027-05-27T14:00:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "new_3",
+                "title": "Gym Workout",
+                "start": "2027-05-27T14:00:00+01:00",
+                "end": "2027-05-27T15:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "new_4",
+                "title": "Deep Work",
+                "start": "2027-05-27T15:15:00+01:00",
+                "end": "2027-05-27T18:00:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "admin_thu",
+                "title": "Expense and admin catch-up",
+                "start": "2027-05-27T18:00:00+01:00",
+                "end": "2027-05-27T19:30:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Expense reports and admin.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-05-27T23:00:00+01:00",
+                "end": "2027-05-28T06:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "deep_work_fri",
+                "title": "Deep Work: Weekly Report",
+                "start": "2027-05-28T08:30:00+01:00",
+                "end": "2027-05-28T12:30:00+01:00",
+                "category": "deep_work",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Report.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Workout",
+                "start": "2027-05-28T13:30:00+01:00",
+                "end": "2027-05-28T14:45:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "The proposed organization could materially affect manageability because it turns Thursday into a dense 10:00-19:30 sequence with no visible practical margin around a 3-hour client workshop, a gym session, multiple deep-work blocks, and moved admin. This may reduce the quality of the deep work and make the moved admin less realistic, even though no objective calendar conflict exists. The concern is uncertain because personal routines, gym logistics, and actual meal/recovery needs are not provided.",
+            "suggested_improvement": "Reconsider the Thursday distribution using the fuller context: either substantiate why the user can handle the continuous sequence, including gym logistics and basic recovery needs, or reduce the dependence on immediate transitions and fully productive reclaimed time. Do not assume that every free hour should become deep work."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Gym logistics on Thursday",
+              "assumption": "The user can complete the 14:00-15:15 gym session and transition directly into 15:15-18:00 deep work without needing visible travel, changing, showering, food, or recovery time.",
+              "evidence_gap": "The proposal explicitly says no venue availability or travel time for the gym is known, and the final calendar places gym immediately between two deep-work blocks.",
+              "potential_impact": "material",
+              "verification_source": "unknown"
+            },
+            {
+              "subject": "Post-workshop capacity",
+              "assumption": "The user can move directly from the 10:00-13:00 Virtual Paris Client Workshop into 13:00-14:00 Deep Work without a meaningful break or lunch.",
+              "evidence_gap": "The rationale treats the 13:00 hour as usable because it would otherwise remain unused, but provides no evidence about recovery or meal needs after the 3-hour client workshop.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Evening admin effectiveness",
+              "assumption": "Expense and admin catch-up from 18:00-19:30 remains practical after the preceding workshop, deep work, gym, and additional deep work.",
+              "evidence_gap": "The event is marked flexible and personal, but the proposal does not explain whether evening admin after a dense day is acceptable or effective for the user.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Cumulative weekly workload",
+              "assumption": "Adding Thursday deep work and gym is sustainable alongside existing deep work on Monday, Tuesday, Wednesday, and Friday and gym on Monday, Tuesday, and Friday.",
+              "evidence_gap": "The visible week shows repeated high-focus work blocks and several workouts, but the rationale does not evaluate cumulative fatigue or recovery across the week.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Original request satisfaction",
+              "assumption": "The added deep work and gym timing reflect the user's actual request and priorities beyond the visible proposal.",
+              "evidence_gap": "The technical validation explicitly does not check request satisfaction, and the original request is not provided to this review.",
+              "potential_impact": "minor",
+              "verification_source": "unknown"
+            }
+          ],
+          "weaknesses": [
+            "The Thursday result creates a long continuous block from 10:00 to 19:30: Virtual Paris Client Workshop 10:00-13:00, Deep Work 13:00-14:00, Gym Workout 14:00-15:15, Deep Work 15:15-18:00, and admin 18:00-19:30. This is technically conflict-free but leaves no visible margin for lunch, decompression after a 3-hour client workshop, gym transition, shower, food, or recovery.",
+            "The proposed 13:00-14:00 Deep Work immediately after the client workshop is justified mainly because the hour would otherwise be unused. That treats free time as productive capacity without weighing whether post-workshop recovery or lunch would be more realistic.",
+            "The proposed 15:15-18:00 Deep Work immediately after the gym assumes the user can switch straight from exercise into nearly 3 hours of focused work. That may be possible, but the rationale does not address the practical transition or likely cognitive/physical state.",
+            "Moving admin to 18:00-19:30 makes it the final task after a demanding sequence rather than simply moving it to a neutral free slot. The rationale notes that admin is flexible and personal, but does not assess whether evening admin after workshop, deep work, and gym is likely to be effective or sustainable.",
+            "Across the visible week, the user already has substantial deep work blocks on Monday, Tuesday, Wednesday, and Friday, plus gym on Monday, Tuesday, and Friday. Adding both another gym session and 3 hours 45 minutes of deep work on Thursday may be reasonable, but the rationale does not discuss cumulative load."
+          ],
+          "feedback": "The proposal is directionally understandable: it removes a cancelled travel block, preserves the fixed Paris workshop, and uses the reclaimed Thursday afternoon for visible priorities. The main issue is not technical validity but density. Thursday becomes a nearly uninterrupted 9.5-hour chain of client-facing work, deep work, exercise, more deep work, and admin. The rationale should reconsider whether the reclaimed time needs to be filled so completely, or give a grounded explanation from the fuller context that the user can realistically handle immediate transitions, lunch/recovery needs, and evening admin. A better-supported plan would weigh productivity against practical margin rather than rejecting alternatives mainly because time would remain unused."
+        }
+      ],
+      "recovered_proposer_outputs": [
+        "{\"c\":[{\"o\":\"delete\",\"i\":\"flight_paris_cancelled\"},{\"o\":\"move\",\"i\":\"admin_thu\",\"s\":\"2027-05-28T15:30:00+01:00\",\"e\":\"2027-05-28T17:00:00+01:00\"},{\"o\":\"add\",\"t\":\"Gym Workout\",\"s\":\"2027-05-27T14:00:00+01:00\",\"e\":\"2027-05-27T15:15:00+01:00\",\"c\":\"health\",\"w\":4,\"p\":[\"user\"]},{\"o\":\"add\",\"t\":\"Deep Work\",\"s\":\"2027-05-27T15:45:00+01:00\",\"e\":\"2027-05-27T18:00:00+01:00\",\"c\":\"deep_work\",\"w\":4,\"p\":[\"user\"]}],\"r\":{\"c\":[\"The protected Paris client workshop remains fixed and remote.\",\"The cancelled flight block is non-fixed and directly contradicted by the request.\",\"Gym at 14:00 conflicts with the flexible admin block, so admin is moved to a later free slot.\",\"Gym venue availability, travel, meals and recovery needs are unknown.\"],\"p\":[\"Reclaimed travel time is used for health and deep work without assuming every free minute is productive.\",\"A short margin after the gym reduces dependence on an immediate transition to focus work.\",\"Admin moves to a flexible personal slot to avoid extending Thursday into a dense evening chain.\",\"Visible weekly load is already high, so the plan leaves some Thursday capacity unscheduled.\"],\"a\":[{\"o\":\"Fill 13:00-14:00 with deep work\",\"r\":\"Rejected because it assumes no post-workshop break or lunch need.\"},{\"o\":\"Keep admin at 14:00\",\"r\":\"Rejected because it blocks the requested workout time.\"},{\"o\":\"Move admin to Thursday evening\",\"r\":\"Rejected because it would recreate the dense day flagged as a manageability risk.\"}],\"s\":\"Clears cancelled travel and protects the workshop while adding the 14:00 workout and a focused afternoon block, trading some reclaimed time for practical margin.\"}}"
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 71,
+        "token_events": 68,
+        "output_chars": 1569,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 129,
+        "token_events": 126,
+        "output_chars": 6006,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Gym logistics on Thursday",
+          "assumption": "The user can complete the 14:00-15:15 gym session and be ready for focused work by 15:45.",
+          "evidence_gap": "The proposal acknowledges that gym venue availability, travel, meals, and recovery needs are unknown. The final calendar provides a 30-minute margin, but does not verify whether that is enough for the actual gym setup.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Post-workout deep work quality",
+          "assumption": "Deep Work from 15:45-18:00 on Thursday will remain cognitively effective after the 14:00-15:15 workout.",
+          "evidence_gap": "The rationale says a short margin reduces dependence on an immediate focus transition, but does not provide user-specific evidence that focused work after exercise is effective for this person.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friday admin effectiveness",
+          "assumption": "Expense and admin catch-up from 15:30-17:00 on Friday remains practical after Deep Work 08:30-12:30 and Gym Workout 13:30-14:45.",
+          "evidence_gap": "The move avoids the dense Thursday evening chain, but the proposal does not substantiate whether Friday afternoon admin after a workout is preferable or effective for the user.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Cumulative weekly workload",
+          "assumption": "Adding Thursday gym and deep work is sustainable alongside existing deep work on Monday, Tuesday, Wednesday, and Friday and gym on Monday, Tuesday, and Friday.",
+          "evidence_gap": "The rationale notes that visible weekly load is already high and leaves some Thursday capacity unscheduled, but does not verify the user’s recovery capacity across four workouts and five deep-work days.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Original request satisfaction",
+          "assumption": "The added Gym Workout at 14:00 and Deep Work 15:45-18:00 reflect the user’s actual request and priorities.",
+          "evidence_gap": "The original request is not provided, and the technical validation explicitly does not check request satisfaction or soft preference satisfaction.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "fixed_rule_decision": "defer",
+  "fixed_rule_reasons": [
+    "mais de 2 mudanças",
+    "apaga evento (flight_paris_cancelled)"
+  ],
+  "features": {
+    "critic_score": 4.0,
+    "change_count": 4,
+    "change_type": "mixed",
+    "max_touched_importance": 3,
+    "touches_fixed": false,
+    "touches_third_party": false,
+    "deletes_event": true,
+    "moves_event": true,
+    "adds_event": true
+  },
+  "preprocessed_vector": [
+    1.0,
+    0.8,
+    0.2,
+    0.6,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "defer_probability": 0.5232275325433755,
+  "act_probability": 0.4767724674566245,
+  "threshold": 0.5,
+  "decision": "defer",
+  "status": "gate_decision_ready",
+  "gate_not_run_reason": null,
+  "seconds": 0.026
+}

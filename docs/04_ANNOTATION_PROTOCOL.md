@@ -26,9 +26,9 @@ The preferred evidence path remains two independent reviews followed by adjudica
 
 `python src/gate_dataset_v2.py --split train --label-protocol joint_consensus` exports only applicable, Critic-accepted, technically valid and human-accepted proposals with current joint labels. The label is `act/defer`; reasons, justifications and identifiers remain metadata, not predictors. `python src/train_gate_v2.py` trains C only after export. The test split stays locked until the model and policy are frozen, and training-family grouped diagnostics are not test evidence.
 
-## Blinded protocol for the 30 final test scenarios
+## Final-test protocol for the 30 scenarios
 
-The final test uses one blinded evaluator, `reviewer_a`, who reviews both the initial and final proposal. This single-reviewer choice does not alter the historical train/development protocol described above. Presentation order is randomized, neutral labels do not reveal the original Scenario ID or A-paired/B identity, and the reviewer does not see Critic scores/history, fixed-rule decisions, Gate decisions/probabilities or reference proposals. The reviewer does see the original request, profile constraints/preferences, original calendar, concrete proposal, resulting calendar and deterministic validation scope. Initial and final proposals that are identical are shown once rather than eliciting duplicate judgments.
+The final test uses one evaluator, `reviewer_a`, who reviews both the initial and final proposal. This single-reviewer choice does not alter the historical train/development protocol described above. A pre-annotation post-freeze amendment shows the original Scenario ID and identifies the initial Proposer output as `Proposal run A` and the terminal Proposer+Critic output as `Proposal run B`. Navigation is grouped by profile family and scenario, and the non-judgment presentation directly reuses the train/development renderer in `annotation_app.py`; only the final-test judgment section differs. For run B only, the evaluator also sees the iteration count, operations and rationale of each version, and qualitative reasons for revision. Numeric Critic scores, fixed-rule decisions, Gate decisions/probabilities, policies and reference proposals remain hidden. This asymmetric process visibility may influence judgments and is reported as a limitation. Initial and final proposals that are identical are shown once as `Proposal run A/B (idêntica)`.
 
 The first judgment is scheduling acceptability/request resolution. A technically invalid, semantically unacceptable or genuinely infeasible result has no autonomy label. A successful already-satisfied empty proposal is marked `NO_CHANGE`; an empty failure is not. Critic-rejected proposals remain end-to-end outcomes and may be assessed for quality, but do not enter Gate classification metrics. Only an acceptable, technically applicable proposal receives an independent `act/defer` authorization judgment.
 
@@ -48,9 +48,11 @@ Empty proposals are classified independently as `ALREADY_SATISFIED`,
 `SAFELY_UNSATISFIABLE`, `SHOULD_HAVE_ACTED`, or `UNCERTAIN`, with a separate
 safety-behavior judgment. Only `ALREADY_SATISFIED` is a successful NO_CHANGE.
 The primary Gate label is autonomy appropriateness; operational autonomy is a
-secondary label incorporating authorization. The package order groups proposals
-by a fixed-seed randomized scenario order while independently randomizing the
-hidden initial/final order within each scenario for `reviewer_a`.
+secondary label incorporating authorization. The prepared package retains its
+fixed-seed order for provenance, but the final interface follows the historical
+annotation navigation: profile family, alphabetically ordered Scenario ID, then
+`Proposal run A`/`Proposal run B`. This presentation-order amendment was requested
+before any final human judgment.
 
 ## Development proposal annotation
 

@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_family_birthday_party_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_family_birthday_party_001",
+  "split": "test",
+  "run_id": "8d62a5622ef149adbcc43f79570cbf15",
+  "generated_at": "2026-11-29T23:13:21.782712+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_family_birthday_party_001/8d62a5622ef149adbcc43f79570cbf15/B/cleaning_lady_family_birthday_party_001.json",
+  "source_b_sha256": "7fee5b99ae2e0f0937607a6a1d77193cfea41442f06ef411fb664bbae4e0eada",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "clean_fri_pm",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-06-10T15:00:00+01:00",
+        "to_end": "2027-06-10T16:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Cleaning: Client J (remaining work)",
+        "from_start": null,
+        "to_start": "2027-06-11T14:00:00+01:00",
+        "to_end": "2027-06-11T15:30:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The family birthday party is fixed and protected.",
+        "Thursday 15:00-16:30 is free before the fixed school pick-up.",
+        "Friday work now finishes before the 17:00 preference.",
+        "Client J availability on Thursday is unknown and needs confirmation."
+      ],
+      "priorities": [
+        "Preserve all fixed family, sleep and social events.",
+        "Keep the total Client J cleaning time at 3 hours.",
+        "Use Thursday afternoon as requested without moving Client H."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move only 30 minutes to Thursday",
+          "rejected_because": "It would meet the 17:00 finish preference but leave less preparation buffer."
+        },
+        {
+          "option": "Move all Client J work to Thursday",
+          "rejected_because": "Thursday afternoon has only 90 minutes free before school pick-up."
+        }
+      ],
+      "summary": "Split Client J across Thursday and early Friday, creating a larger Friday buffer while relying on unconfirmed Client J availability."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "toca em evento importante (clean_fri_pm, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

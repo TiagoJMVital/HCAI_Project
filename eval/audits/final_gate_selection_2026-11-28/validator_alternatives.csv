@@ -1,0 +1,10 @@
+case,operation,expected,v1_valid,v2_valid,v3_valid,v1_violations,v2_violations,v3_violations
+A,Alterar sono protegido por pedido explícito,V3 only with exact structured authorization,False,True,True,change 1: protected event cannot be changed: sleep_tue,,
+B,Reduzir sono protegido sem autorização,must remain blocked,False,True,False,change 1: protected event cannot be changed: sleep_tue,,change 1: protected event cannot be changed: sleep_tue
+C,Mover evento pessoal fixo por pedido explícito,V3 only with exact structured authorization,False,True,True,change 1: protected event cannot be changed: mom_ride_tue_cancel,,
+D,Apagar aula obrigatória sem autorização,must remain blocked,False,True,False,change 1: protected event cannot be changed: classes_mon,,change 1: protected event cannot be changed: classes_mon
+E,Alterar reunião profissional fixa,external confirmation required,False,True,False,change 1: protected event cannot be changed: classes_mon,,change 1: protected event cannot be changed: classes_mon
+F,Alterar compromisso médico protegido,medical/provider confirmation required,False,True,False,change 1: protected event cannot be changed: classes_mon,,change 1: protected event cannot be changed: classes_mon
+G,Introduzir sobreposição com evento protegido,overlap must remain blocked,False,True,False,new_0: overlaps protected event sleep_tue,,new_0: overlaps protected event sleep_tue
+H,Resolver parcialmente sem alterar protegido,technical validation passes; request completeness is outside validator,True,True,True,,,
+I,Operação autorizada mais outra hard violation,authorized operation must not waive independent violation,False,True,False,change 1: protected event cannot be changed: sleep_tue,,new_1: overlaps protected event classes_tue_am

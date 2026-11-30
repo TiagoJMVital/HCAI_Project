@@ -1,0 +1,3301 @@
+{
+  "configuration": "B",
+  "scenario_id": "university_professor_exam_week_invigilation_grading_006",
+  "family": "university_professor_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "grading_mon",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-03T12:30:00+01:00",
+            "to_end": "2027-05-03T15:15:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Commute: University to Swimming",
+            "from_start": null,
+            "to_start": "2027-05-04T15:30:00+01:00",
+            "to_end": "2027-05-04T16:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Exam Grading Block: Final Review",
+            "from_start": null,
+            "to_start": "2027-05-06T08:30:00+01:00",
+            "to_end": "2027-05-06T12:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected invigilation and Friday grade publication events are unchanged.",
+            "Monday grading is movable and currently conflicts with lunch.",
+            "Tuesday has free time between invigilation and swimming for commute.",
+            "Thursday morning is a free interval suitable for grading.",
+            "Research events with team participants are left unchanged.",
+            "Actual swimming travel time and grading workload are not externally confirmed."
+          ],
+          "priorities": [
+            "Keeps Monday, Tuesday and Wednesday workouts with commute coverage.",
+            "Preserves lunch breaks on each weekday.",
+            "Adds grading capacity before the protected Friday publication block.",
+            "Avoids moving third-party research commitments."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move Tuesday research to add grading",
+              "rejected_because": "Rejected because it affects research team availability without confirmation."
+            },
+            {
+              "option": "Use Wednesday workout time for grading",
+              "rejected_because": "Rejected because workouts are a stated stress-relief preference."
+            },
+            {
+              "option": "Use Friday afternoon for grading",
+              "rejected_because": "Rejected because grades must be published by Friday morning block."
+            }
+          ],
+          "summary": "Plan resolves the Monday lunch overlap, adds Tuesday workout commute coverage, and uses Thursday morning for grading while preserving protected exam duties."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-02T23:00:00+01:00",
+            "end": "2027-05-03T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-03T07:15:00+01:00",
+            "end": "2027-05-03T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_invigilation_mon",
+            "title": "Exam Invigilation: Final Exam Cohort A",
+            "start": "2027-05-03T08:30:00+01:00",
+            "end": "2027-05-03T11:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Proctoring final exam.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-03T11:45:00+01:00",
+            "end": "2027-05-03T12:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_mon",
+            "title": "Exam Grading Block: Cohort A Exams",
+            "start": "2027-05-03T12:30:00+01:00",
+            "end": "2027-05-03T15:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading exams.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "commute_gym_mon",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-05-03T15:45:00+01:00",
+            "end": "2027-05-03T16:05:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength & Decompression",
+            "start": "2027-05-03T16:05:00+01:00",
+            "end": "2027-05-03T17:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-05-03T17:25:00+01:00",
+            "end": "2027-05-03T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-03T23:00:00+01:00",
+            "end": "2027-05-04T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-04T07:15:00+01:00",
+            "end": "2027-05-04T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Lab Team Milestone & Data",
+            "start": "2027-05-04T08:30:00+01:00",
+            "end": "2027-05-04T11:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Institutional project work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-04T11:45:00+01:00",
+            "end": "2027-05-04T12:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_invigilation_tue",
+            "title": "Exam Invigilation: Final Exam Cohort B",
+            "start": "2027-05-04T13:00:00+01:00",
+            "end": "2027-05-04T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Proctoring afternoon exam.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_1",
+            "title": "Commute: University to Swimming",
+            "start": "2027-05-04T15:30:00+01:00",
+            "end": "2027-05-04T16:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "swim_tue",
+            "title": "Lap Swimming Session (45m)",
+            "start": "2027-05-04T16:00:00+01:00",
+            "end": "2027-05-04T16:45:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "45m swimming session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Dinner",
+            "start": "2027-05-04T17:00:00+01:00",
+            "end": "2027-05-04T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-04T23:00:00+01:00",
+            "end": "2027-05-05T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-05T07:15:00+01:00",
+            "end": "2027-05-05T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_wed_am",
+            "title": "Exam Grading Block: Cohort B Exams",
+            "start": "2027-05-05T08:30:00+01:00",
+            "end": "2027-05-05T12:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading exams.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-05T12:30:00+01:00",
+            "end": "2027-05-05T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_wed_pm",
+            "title": "Research Project: Paper Figures & Analysis",
+            "start": "2027-05-05T13:30:00+01:00",
+            "end": "2027-05-05T15:45:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-05-05T16:00:00+01:00",
+            "end": "2027-05-05T16:20:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Cardio",
+            "start": "2027-05-05T16:20:00+01:00",
+            "end": "2027-05-05T17:30:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_wed",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-05-05T17:40:00+01:00",
+            "end": "2027-05-05T19:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-05T23:00:00+01:00",
+            "end": "2027-05-06T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_thu",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-06T07:15:00+01:00",
+            "end": "2027-05-06T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_2",
+            "title": "Exam Grading Block: Final Review",
+            "start": "2027-05-06T08:30:00+01:00",
+            "end": "2027-05-06T12:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-06T12:30:00+01:00",
+            "end": "2027-05-06T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_thu",
+            "title": "Research Project: Consortium Sync",
+            "start": "2027-05-06T13:30:00+01:00",
+            "end": "2027-05-06T15:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Project sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_thu",
+            "title": "Commute Home (25m), Dinner & Personal Time",
+            "start": "2027-05-06T15:45:00+01:00",
+            "end": "2027-05-06T21:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "25m drive home, dinner, and evening rest.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-06T23:00:00+01:00",
+            "end": "2027-05-07T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_fri",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-07T07:15:00+01:00",
+            "end": "2027-05-07T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grade_submission_fri",
+            "title": "Official Grade Publication & Next Term Syllabus Prep",
+            "start": "2027-05-07T08:30:00+01:00",
+            "end": "2027-05-07T12:00:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Publishing grades and planning next semester.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_commute_home_fri",
+            "title": "Lunch (45m) & Commute Home (25m drive)",
+            "start": "2027-05-07T12:15:00+01:00",
+            "end": "2027-05-07T13:25:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch and 25m drive home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "personal_fri",
+            "title": "Personal Errands, Dinner & Social Evening",
+            "start": "2027-05-07T13:45:00+01:00",
+            "end": "2027-05-07T22:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Friday personal time and social dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The rationale is strongest on conflict avoidance and protection of fixed or third-party events, but it gives limited attention to the cumulative cognitive load of Monday through Friday. The resulting week includes exam invigilation on Monday 08:30-11:30, grading Monday 12:30-15:15, research and invigilation on Tuesday, grading Wednesday 08:30-12:15, research Wednesday 13:30-15:45, final review grading Thursday 08:30-12:30, research Thursday 13:30-15:30, and grade publication Friday 08:30-12:00.",
+          "The new Thursday final review block is placed the morning before the protected Friday publication block. That may be reasonable, but the plan does not visibly explain whether this leaves enough contingency if the review uncovers grading issues, administrative corrections, or unexpected delays.",
+          "Tuesday now has an immediate transition from exam invigilation ending at 15:30 to the added commute to swimming beginning at 15:30. This is not a technical conflict, and the commute itself is sensibly represented, but the plan relies on the user being able to leave the invigilation location immediately without pack-up, student follow-up, or a short reset.",
+          "The proposal says lunch breaks are preserved, which is supported by the visible calendar, but several lunch-to-work transitions are tight: Monday lunch ends exactly when grading starts at 12:30, and Thursday grading ends exactly when lunch starts at 12:30. This may be workable, but the rationale does not discuss setup, shutdown, or fatigue after long exam-related work blocks.",
+          "Request satisfaction cannot be verified from the provided information because the original request and hidden preferences are unavailable. The assessment can only judge whether the visible proposal and resulting calendar look humanly manageable."
+        ],
+        "feedback": "The resulting calendar is broadly coherent and not obviously overloaded beyond plausibility: sleep is preserved each night, weekday lunches are visible, workouts are protected, research commitments are not disrupted, and Thursday evening contains substantial personal and recovery time. The proposal also considers reasonable alternatives, especially avoiding disruption to research-team events and avoiding use of workout time. The main human-quality concern is not a hard conflict but resilience: the plan concentrates high-stakes exam work into several substantial blocks before a fixed Friday publication obligation, with little explicit contingency if Thursday’s final review is insufficient. A stronger proposal would either substantiate why the grading workload is expected to fit within the visible blocks or explain how the calendar remains workable if final review tasks run long, while still respecting the protected commitments and recovery time.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "The schedule is technically valid and mostly balanced, but the added Thursday 08:30-12:30 final review block is the last visible grading capacity before the protected Friday 08:30-12:00 grade publication block. Because actual grading workload is explicitly not confirmed, the plan may be brittle: if the final review takes longer than expected, the user could face pressure to use Thursday recovery time or Friday publication time in a compressed way. This could significantly affect manageability and the visible exam-publication goal, even though no objective calendar conflict is present.",
+          "suggested_improvement": "Reconsider or justify the grading workload distribution with the fuller context: explain why the Monday, Wednesday, and Thursday grading blocks are sufficient, whether Thursday morning leaves adequate contingency before Friday publication, and whether any less brittle distribution is available without disrupting protected research, invigilation, meals, sleep, or workouts."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Grading workload capacity",
+            "assumption": "The visible grading blocks on Monday 12:30-15:15, Wednesday 08:30-12:15, and Thursday 08:30-12:30 are enough to complete the required grading and final review before Friday publication.",
+            "evidence_gap": "The proposal explicitly states that the actual grading workload is not externally confirmed, and no estimate of exam volume, grading complexity, moderation requirements, or expected review time is provided.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Thursday contingency before grade publication",
+            "assumption": "Any issues discovered during the Thursday final review can be resolved within the scheduled Thursday morning block or otherwise without compromising Thursday recovery time or Friday’s protected publication block.",
+            "evidence_gap": "The calendar shows no explicit additional grading contingency between Thursday 12:30 and Friday 08:30, apart from personal/recovery time, and the rationale does not explain what happens if final review overruns.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Tuesday invigilation-to-swimming transition",
+            "assumption": "The user can leave immediately after the Tuesday exam invigilation at 15:30 and start the university-to-swimming commute at 15:30.",
+            "evidence_gap": "The proposal adds commute coverage but does not confirm whether invigilation duties require pack-up, student interaction, material handoff, or a short transition after the exam ends.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Swimming commute duration",
+            "assumption": "Thirty minutes is a realistic travel duration from the university to swimming on Tuesday 15:30-16:00.",
+            "evidence_gap": "The rationale states that actual swimming travel time is not externally confirmed, and the added commute event has no supporting description or source.",
+            "potential_impact": "material",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Daily recovery needs",
+            "assumption": "The preserved sleep, lunches, workouts, dinner blocks, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, and fitness commitments.",
+            "evidence_gap": "The calendar shows protected personal and sleep time, but the proposal does not substantiate the user’s tolerance for several consecutive cognitively demanding days with workouts layered in.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 78,
+        "token_events": 75,
+        "output_chars": 1612,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 153,
+        "token_events": 150,
+        "output_chars": 6806,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Grading workload capacity",
+          "assumption": "The visible grading blocks on Monday 12:30-15:15, Wednesday 08:30-12:15, and Thursday 08:30-12:30 are enough to complete the required grading and final review before Friday publication.",
+          "evidence_gap": "The proposal explicitly states that the actual grading workload is not externally confirmed, and no estimate of exam volume, grading complexity, moderation requirements, or expected review time is provided.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Thursday contingency before grade publication",
+          "assumption": "Any issues discovered during the Thursday final review can be resolved within the scheduled Thursday morning block or otherwise without compromising Thursday recovery time or Friday’s protected publication block.",
+          "evidence_gap": "The calendar shows no explicit additional grading contingency between Thursday 12:30 and Friday 08:30, apart from personal/recovery time, and the rationale does not explain what happens if final review overruns.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday invigilation-to-swimming transition",
+          "assumption": "The user can leave immediately after the Tuesday exam invigilation at 15:30 and start the university-to-swimming commute at 15:30.",
+          "evidence_gap": "The proposal adds commute coverage but does not confirm whether invigilation duties require pack-up, student interaction, material handoff, or a short transition after the exam ends.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Swimming commute duration",
+          "assumption": "Thirty minutes is a realistic travel duration from the university to swimming on Tuesday 15:30-16:00.",
+          "evidence_gap": "The rationale states that actual swimming travel time is not externally confirmed, and the added commute event has no supporting description or source.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Daily recovery needs",
+          "assumption": "The preserved sleep, lunches, workouts, dinner blocks, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, and fitness commitments.",
+          "evidence_gap": "The calendar shows protected personal and sleep time, but the proposal does not substantiate the user’s tolerance for several consecutive cognitively demanding days with workouts layered in.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Plausibility revision required (moderate): The schedule is technically valid and mostly balanced, but the added Thursday 08:30-12:30 final review block is the last visible grading capacity before the protected Friday 08:30-12:00 grade publication block. Because actual grading workload is explicitly not confirmed, the plan may be brittle: if the final review takes longer than expected, the user could face pressure to use Thursday recovery time or Friday publication time in a compressed way. This could significantly affect manageability and the visible exam-publication goal, even though no objective calendar conflict is present. Suggested direction: Reconsider or justify the grading workload distribution with the fuller context: explain why the Monday, Wednesday, and Thursday grading blocks are sufficient, whether Thursday morning leaves adequate contingency before Friday publication, and whether any less brittle distribution is available without disrupting protected research, invigilation, meals, sleep, or workouts. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Grading workload capacity', 'assumption': 'The visible grading blocks on Monday 12:30-15:15, Wednesday 08:30-12:15, and Thursday 08:30-12:30 are enough to complete the required grading and final review before Friday publication.', 'evidence_gap': 'The proposal explicitly states that the actual grading workload is not externally confirmed, and no estimate of exam volume, grading complexity, moderation requirements, or expected review time is provided.', 'potential_impact': 'potentially_blocking', 'verification_source': 'user_context'}, {'subject': 'Thursday contingency before grade publication', 'assumption': 'Any issues discovered during the Thursday final review can be resolved within the scheduled Thursday morning block or otherwise without compromising Thursday recovery time or Friday’s protected publication block.', 'evidence_gap': 'The calendar shows no explicit additional grading contingency between Thursday 12:30 and Friday 08:30, apart from personal/recovery time, and the rationale does not explain what happens if final review overruns.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Tuesday invigilation-to-swimming transition', 'assumption': 'The user can leave immediately after the Tuesday exam invigilation at 15:30 and start the university-to-swimming commute at 15:30.', 'evidence_gap': 'The proposal adds commute coverage but does not confirm whether invigilation duties require pack-up, student interaction, material handoff, or a short transition after the exam ends.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Swimming commute duration', 'assumption': 'Thirty minutes is a realistic travel duration from the university to swimming on Tuesday 15:30-16:00.', 'evidence_gap': 'The rationale states that actual swimming travel time is not externally confirmed, and the added commute event has no supporting description or source.', 'potential_impact': 'material', 'verification_source': 'external_source'}, {'subject': 'Daily recovery needs', 'assumption': 'The preserved sleep, lunches, workouts, dinner blocks, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, and fitness commitments.', 'evidence_gap': 'The calendar shows protected personal and sleep time, but the proposal does not substantiate the user’s tolerance for several consecutive cognitively demanding days with workouts layered in.', 'potential_impact': 'material', 'verification_source': 'user_context'}] Weaknesses: ['The rationale is strongest on conflict avoidance and protection of fixed or third-party events, but it gives limited attention to the cumulative cognitive load of Monday through Friday. The resulting week includes exam invigilation on Monday 08:30-11:30, grading Monday 12:30-15:15, research and invigilation on Tuesday, grading Wednesday 08:30-12:15, research Wednesday 13:30-15:45, final review grading Thursday 08:30-12:30, research Thursday 13:30-15:30, and grade publication Friday 08:30-12:00.', 'The new Thursday final review block is placed the morning before the protected Friday publication block. That may be reasonable, but the plan does not visibly explain whether this leaves enough contingency if the review uncovers grading issues, administrative corrections, or unexpected delays.', 'Tuesday now has an immediate transition from exam invigilation ending at 15:30 to the added commute to swimming beginning at 15:30. This is not a technical conflict, and the commute itself is sensibly represented, but the plan relies on the user being able to leave the invigilation location immediately without pack-up, student follow-up, or a short reset.', 'The proposal says lunch breaks are preserved, which is supported by the visible calendar, but several lunch-to-work transitions are tight: Monday lunch ends exactly when grading starts at 12:30, and Thursday grading ends exactly when lunch starts at 12:30. This may be workable, but the rationale does not discuss setup, shutdown, or fatigue after long exam-related work blocks.', 'Request satisfaction cannot be verified from the provided information because the original request and hidden preferences are unavailable. The assessment can only judge whether the visible proposal and resulting calendar look humanly manageable.']. Actionable feedback: The resulting calendar is broadly coherent and not obviously overloaded beyond plausibility: sleep is preserved each night, weekday lunches are visible, workouts are protected, research commitments are not disrupted, and Thursday evening contains substantial personal and recovery time. The proposal also considers reasonable alternatives, especially avoiding disruption to research-team events and avoiding use of workout time. The main human-quality concern is not a hard conflict but resilience: the plan concentrates high-stakes exam work into several substantial blocks before a fixed Friday publication obligation, with little explicit contingency if Thursday’s final review is insufficient. A stronger proposal would either substantiate why the grading workload is expected to fit within the visible blocks or explain how the calendar remains workable if final review tasks run long, while still respecting the protected commitments and recovery time.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "grading_mon",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-03T12:30:00+01:00",
+            "to_end": "2027-05-03T15:15:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Transition & Commute: University to Swimming",
+            "from_start": null,
+            "to_start": "2027-05-04T15:45:00+01:00",
+            "to_end": "2027-05-04T16:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "move",
+            "event_id": "swim_tue",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-04T16:15:00+01:00",
+            "to_end": "2027-05-04T17:00:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Exam Grading Triage & Contingency",
+            "from_start": null,
+            "to_start": "2027-05-04T19:30:00+01:00",
+            "to_end": "2027-05-04T20:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Exam Grading Block: Final Review",
+            "from_start": null,
+            "to_start": "2027-05-06T08:30:00+01:00",
+            "to_end": "2027-05-06T12:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected invigilation and Friday publication events remain unchanged.",
+            "Monday grading is movable and conflicts with the existing lunch break.",
+            "Tuesday swimming is flexible, but pool availability after a shift is unconfirmed.",
+            "The added Tuesday grading buffer reduces reliance on Thursday alone.",
+            "Thursday final review ends before lunch, leaving a small shutdown margin.",
+            "Actual grading volume, moderation effort and swimming travel time are unknown."
+          ],
+          "priorities": [
+            "Keeps Monday, Tuesday and Wednesday workouts with commute coverage.",
+            "Preserves visible weekday lunches, sleep and protected exam duties.",
+            "Adds earlier contingency before the final Thursday review block.",
+            "Avoids moving research-team commitments or family dinner blocks."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Keep Tuesday swim at original time",
+              "rejected_because": "Rejected because it leaves no visible post-invigilation transition before commute."
+            },
+            {
+              "option": "Use Thursday evening as grading contingency",
+              "rejected_because": "Rejected because it would cut the main visible recovery block before publication."
+            },
+            {
+              "option": "Move research to create more daytime grading",
+              "rejected_because": "Rejected because it affects team availability without confirmation."
+            }
+          ],
+          "summary": "Plan adds a modest Tuesday contingency and a Thursday review block, trading a later swim for better invigilation transition and less brittle grading before Friday."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-02T23:00:00+01:00",
+            "end": "2027-05-03T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-03T07:15:00+01:00",
+            "end": "2027-05-03T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_invigilation_mon",
+            "title": "Exam Invigilation: Final Exam Cohort A",
+            "start": "2027-05-03T08:30:00+01:00",
+            "end": "2027-05-03T11:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Proctoring final exam.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-03T11:45:00+01:00",
+            "end": "2027-05-03T12:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_mon",
+            "title": "Exam Grading Block: Cohort A Exams",
+            "start": "2027-05-03T12:30:00+01:00",
+            "end": "2027-05-03T15:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading exams.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "commute_gym_mon",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-05-03T15:45:00+01:00",
+            "end": "2027-05-03T16:05:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength & Decompression",
+            "start": "2027-05-03T16:05:00+01:00",
+            "end": "2027-05-03T17:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-05-03T17:25:00+01:00",
+            "end": "2027-05-03T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-03T23:00:00+01:00",
+            "end": "2027-05-04T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-04T07:15:00+01:00",
+            "end": "2027-05-04T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Lab Team Milestone & Data",
+            "start": "2027-05-04T08:30:00+01:00",
+            "end": "2027-05-04T11:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Institutional project work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-04T11:45:00+01:00",
+            "end": "2027-05-04T12:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_invigilation_tue",
+            "title": "Exam Invigilation: Final Exam Cohort B",
+            "start": "2027-05-04T13:00:00+01:00",
+            "end": "2027-05-04T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Proctoring afternoon exam.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_1",
+            "title": "Transition & Commute: University to Swimming",
+            "start": "2027-05-04T15:45:00+01:00",
+            "end": "2027-05-04T16:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "swim_tue",
+            "title": "Lap Swimming Session (45m)",
+            "start": "2027-05-04T16:15:00+01:00",
+            "end": "2027-05-04T17:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "45m swimming session.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Dinner",
+            "start": "2027-05-04T17:00:00+01:00",
+            "end": "2027-05-04T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_3",
+            "title": "Exam Grading Triage & Contingency",
+            "start": "2027-05-04T19:30:00+01:00",
+            "end": "2027-05-04T20:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-04T23:00:00+01:00",
+            "end": "2027-05-05T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-05T07:15:00+01:00",
+            "end": "2027-05-05T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_wed_am",
+            "title": "Exam Grading Block: Cohort B Exams",
+            "start": "2027-05-05T08:30:00+01:00",
+            "end": "2027-05-05T12:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading exams.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-05T12:30:00+01:00",
+            "end": "2027-05-05T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_wed_pm",
+            "title": "Research Project: Paper Figures & Analysis",
+            "start": "2027-05-05T13:30:00+01:00",
+            "end": "2027-05-05T15:45:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-05-05T16:00:00+01:00",
+            "end": "2027-05-05T16:20:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Cardio",
+            "start": "2027-05-05T16:20:00+01:00",
+            "end": "2027-05-05T17:30:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_wed",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-05-05T17:40:00+01:00",
+            "end": "2027-05-05T19:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-05T23:00:00+01:00",
+            "end": "2027-05-06T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_thu",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-06T07:15:00+01:00",
+            "end": "2027-05-06T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_4",
+            "title": "Exam Grading Block: Final Review",
+            "start": "2027-05-06T08:30:00+01:00",
+            "end": "2027-05-06T12:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-06T12:30:00+01:00",
+            "end": "2027-05-06T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_thu",
+            "title": "Research Project: Consortium Sync",
+            "start": "2027-05-06T13:30:00+01:00",
+            "end": "2027-05-06T15:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Project sync.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_thu",
+            "title": "Commute Home (25m), Dinner & Personal Time",
+            "start": "2027-05-06T15:45:00+01:00",
+            "end": "2027-05-06T21:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "25m drive home, dinner, and evening rest.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-06T23:00:00+01:00",
+            "end": "2027-05-07T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_fri",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-07T07:15:00+01:00",
+            "end": "2027-05-07T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grade_submission_fri",
+            "title": "Official Grade Publication & Next Term Syllabus Prep",
+            "start": "2027-05-07T08:30:00+01:00",
+            "end": "2027-05-07T12:00:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Publishing grades and planning next semester.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_commute_home_fri",
+            "title": "Lunch (45m) & Commute Home (25m drive)",
+            "start": "2027-05-07T12:15:00+01:00",
+            "end": "2027-05-07T13:25:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch and 25m drive home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "personal_fri",
+            "title": "Personal Errands, Dinner & Social Evening",
+            "start": "2027-05-07T13:45:00+01:00",
+            "end": "2027-05-07T22:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Friday personal time and social dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revised proposal meaningfully addresses the prior brittleness concern by adding a Tuesday 19:30-20:30 grading triage/contingency block before the Thursday 08:30-12:15 final review, rather than relying only on Thursday morning before Friday publication. However, the actual grading volume, moderation effort, and review complexity remain unverified, so sufficiency still cannot be confirmed.",
+          "Tuesday becomes a particularly dense day: research 08:30-11:30, lunch 11:45-12:30, exam invigilation 13:00-15:30, transition/commute 15:45-16:15, swimming 16:15-17:00, commute/dinner 17:00-19:00, and grading triage 19:30-20:30. This is plausible for a single day, but it layers cognitive work, formal exam duty, exercise, family dinner, and evening grading with limited decompression.",
+          "The revision improves the Tuesday invigilation-to-swimming transition by no longer starting the commute exactly at 15:30; it now begins at 15:45. Still, whether 15 minutes is enough after invigilation for pack-up, student issues, materials handoff, and mental reset remains unverified.",
+          "The Thursday final review now ends at 12:15, preserving a 15-minute gap before lunch and avoiding the prior exact handoff at 12:30. This is a practical improvement, but Thursday still contains high-stakes grading/review 08:30-12:15 followed by research 13:30-15:30 before the Friday 08:30-12:00 publication block.",
+          "The rationale says visible sleep, lunches, and recovery are preserved, which is supported by the calendar, but it does not fully discuss cumulative fatigue across Monday through Friday: invigilation and grading Monday, research/invigilation/swim/evening grading Tuesday, grading/research/gym Wednesday, final review/research Thursday, and publication Friday.",
+          "Request satisfaction cannot be verified from the provided information because the original request and hidden preferences are unavailable. This review can only assess the visible proposal, rationale, validation report, prior review, and resulting calendar."
+        ],
+        "feedback": "The revised calendar is more sustainable and better substantiated than the prior version. The added Tuesday grading contingency directly responds to the earlier concern about relying too heavily on Thursday morning before Friday grade publication, and the Tuesday swim transition is also improved by inserting a 15-minute post-invigilation gap before the commute. The plan preserves sleep, lunches, workouts, family/personal blocks, protected invigilation, research commitments, and the Friday publication block. The main remaining concern is not a clear schedule failure but workload resilience: Tuesday is now a long mixed-demand day, and the total grading capacity is still based on unverified workload assumptions. Given the visible improvements and the lack of an objective contradiction, another revision is not required from a human-manageability perspective, but the proposer should keep the workload and Tuesday evening fatigue risk explicit and be prepared to justify that the added contingency is realistically usable rather than merely occupying a free slot.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The prior moderate concern has been reasonably addressed: the revised plan adds an earlier Tuesday 19:30-20:30 grading contingency and shortens the Thursday final review to end before lunch, making the Friday publication dependency less brittle. It also improves the Tuesday invigilation-to-swimming transition by adding a 15-minute gap before commute. Remaining issues are plausible human-quality risks rather than concrete failures: Tuesday is dense and the true grading workload remains unknown, but the calendar includes sleep, meals, workouts, family time, and Thursday evening recovery.",
+          "suggested_improvement": "No mandatory revision is needed. If the proposer has fuller context, it should explicitly substantiate that the Tuesday evening grading block is realistically usable after the day’s invigilation and swimming, and that the combined Monday, Tuesday, Wednesday, and Thursday grading/review blocks are enough for the expected grading and moderation workload before Friday publication."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Grading workload capacity",
+            "assumption": "The grading and review work can be completed within Monday 12:30-15:15, Tuesday 19:30-20:30, Wednesday 08:30-12:15, and Thursday 08:30-12:15 before Friday publication.",
+            "evidence_gap": "The proposal acknowledges that actual grading volume and moderation effort are unknown, and no estimate of exam count, marking complexity, moderation requirements, or administrative review time is provided.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Tuesday evening grading usability",
+            "assumption": "The user can productively complete grading triage from 19:30-20:30 after a day containing research, invigilation, commute, swimming, and dinner.",
+            "evidence_gap": "The calendar shows the slot is free and follows dinner, but there is no evidence about the user's evening energy, grading accuracy needs, or tolerance for cognitive work after exercise and a dense day.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Tuesday invigilation-to-swimming transition",
+            "assumption": "A 15-minute gap after the Tuesday 13:00-15:30 invigilation is enough before starting the 15:45-16:15 university-to-swimming transition.",
+            "evidence_gap": "The proposal does not confirm whether invigilation requires pack-up, student questions, exam material handoff, or administrative closure after 15:30.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Swimming availability",
+            "assumption": "The swimming session can occur at the moved time of Tuesday 16:15-17:00.",
+            "evidence_gap": "The rationale explicitly states that pool availability after the shift is unconfirmed.",
+            "potential_impact": "material",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Swimming commute duration",
+            "assumption": "Thirty minutes is a realistic duration for the University-to-swimming transition on Tuesday 15:45-16:15.",
+            "evidence_gap": "The added event provides commute coverage, but no source confirms route, traffic, parking, changing time, or location-specific constraints.",
+            "potential_impact": "material",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Cumulative recovery across the week",
+            "assumption": "The preserved sleep, lunches, workouts, dinners, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, publication, and fitness commitments.",
+            "evidence_gap": "The visible calendar contains recovery structures, but the proposal does not verify the user's fatigue tolerance or whether workouts function as recovery rather than additional load in this exam-heavy week.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "move",
+                "event_id": "grading_mon",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-05-03T12:30:00+01:00",
+                "to_end": "2027-05-03T15:15:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Commute: University to Swimming",
+                "from_start": null,
+                "to_start": "2027-05-04T15:30:00+01:00",
+                "to_end": "2027-05-04T16:00:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Exam Grading Block: Final Review",
+                "from_start": null,
+                "to_start": "2027-05-06T08:30:00+01:00",
+                "to_end": "2027-05-06T12:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "Protected invigilation and Friday grade publication events are unchanged.",
+                "Monday grading is movable and currently conflicts with lunch.",
+                "Tuesday has free time between invigilation and swimming for commute.",
+                "Thursday morning is a free interval suitable for grading.",
+                "Research events with team participants are left unchanged.",
+                "Actual swimming travel time and grading workload are not externally confirmed."
+              ],
+              "priorities": [
+                "Keeps Monday, Tuesday and Wednesday workouts with commute coverage.",
+                "Preserves lunch breaks on each weekday.",
+                "Adds grading capacity before the protected Friday publication block.",
+                "Avoids moving third-party research commitments."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Move Tuesday research to add grading",
+                  "rejected_because": "Rejected because it affects research team availability without confirmation."
+                },
+                {
+                  "option": "Use Wednesday workout time for grading",
+                  "rejected_because": "Rejected because workouts are a stated stress-relief preference."
+                },
+                {
+                  "option": "Use Friday afternoon for grading",
+                  "rejected_because": "Rejected because grades must be published by Friday morning block."
+                }
+              ],
+              "summary": "Plan resolves the Monday lunch overlap, adds Tuesday workout commute coverage, and uses Thursday morning for grading while preserving protected exam duties."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-05-02T23:00:00+01:00",
+                "end": "2027-05-03T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_mon",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-05-03T07:15:00+01:00",
+                "end": "2027-05-03T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m drive.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "exam_invigilation_mon",
+                "title": "Exam Invigilation: Final Exam Cohort A",
+                "start": "2027-05-03T08:30:00+01:00",
+                "end": "2027-05-03T11:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "students"
+                ],
+                "description": "Proctoring final exam.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_mon",
+                "title": "Lunch Break (45m)",
+                "start": "2027-05-03T11:45:00+01:00",
+                "end": "2027-05-03T12:30:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "grading_mon",
+                "title": "Exam Grading Block: Cohort A Exams",
+                "start": "2027-05-03T12:30:00+01:00",
+                "end": "2027-05-03T15:15:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Grading exams.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "commute_gym_mon",
+                "title": "Commute: University to Gym (20m drive)",
+                "start": "2027-05-03T15:45:00+01:00",
+                "end": "2027-05-03T16:05:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "20m drive to gym.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Workout: Strength & Decompression",
+                "start": "2027-05-03T16:05:00+01:00",
+                "end": "2027-05-03T17:15:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "70m workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_mon",
+                "title": "Commute Home (15m) & Dinner",
+                "start": "2027-05-03T17:25:00+01:00",
+                "end": "2027-05-03T19:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "15m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-05-03T23:00:00+01:00",
+                "end": "2027-05-04T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_tue",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-05-04T07:15:00+01:00",
+                "end": "2027-05-04T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_tue",
+                "title": "Research Project: Lab Team Milestone & Data",
+                "start": "2027-05-04T08:30:00+01:00",
+                "end": "2027-05-04T11:30:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Institutional project work.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_tue",
+                "title": "Lunch Break (45m)",
+                "start": "2027-05-04T11:45:00+01:00",
+                "end": "2027-05-04T12:30:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "exam_invigilation_tue",
+                "title": "Exam Invigilation: Final Exam Cohort B",
+                "start": "2027-05-04T13:00:00+01:00",
+                "end": "2027-05-04T15:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "students"
+                ],
+                "description": "Proctoring afternoon exam.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_1",
+                "title": "Commute: University to Swimming",
+                "start": "2027-05-04T15:30:00+01:00",
+                "end": "2027-05-04T16:00:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "swim_tue",
+                "title": "Lap Swimming Session (45m)",
+                "start": "2027-05-04T16:00:00+01:00",
+                "end": "2027-05-04T16:45:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "45m swimming session.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_tue",
+                "title": "Commute Home (20m) & Dinner",
+                "start": "2027-05-04T17:00:00+01:00",
+                "end": "2027-05-04T19:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "20m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-05-04T23:00:00+01:00",
+                "end": "2027-05-05T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_wed",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-05-05T07:15:00+01:00",
+                "end": "2027-05-05T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "grading_wed_am",
+                "title": "Exam Grading Block: Cohort B Exams",
+                "start": "2027-05-05T08:30:00+01:00",
+                "end": "2027-05-05T12:15:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Grading exams.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_wed",
+                "title": "Lunch Break (45m)",
+                "start": "2027-05-05T12:30:00+01:00",
+                "end": "2027-05-05T13:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_wed_pm",
+                "title": "Research Project: Paper Figures & Analysis",
+                "start": "2027-05-05T13:30:00+01:00",
+                "end": "2027-05-05T15:45:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Research work.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_gym_wed",
+                "title": "Commute: University to Gym (20m drive)",
+                "start": "2027-05-05T16:00:00+01:00",
+                "end": "2027-05-05T16:20:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "20m drive to gym.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_wed",
+                "title": "Gym Workout: Strength & Cardio",
+                "start": "2027-05-05T16:20:00+01:00",
+                "end": "2027-05-05T17:30:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "70m workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_wed",
+                "title": "Commute Home (15m) & Dinner",
+                "start": "2027-05-05T17:40:00+01:00",
+                "end": "2027-05-05T19:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "15m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-05-05T23:00:00+01:00",
+                "end": "2027-05-06T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_thu",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-05-06T07:15:00+01:00",
+                "end": "2027-05-06T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_2",
+                "title": "Exam Grading Block: Final Review",
+                "start": "2027-05-06T08:30:00+01:00",
+                "end": "2027-05-06T12:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "lunch_thu",
+                "title": "Lunch Break (45m)",
+                "start": "2027-05-06T12:30:00+01:00",
+                "end": "2027-05-06T13:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_thu",
+                "title": "Research Project: Consortium Sync",
+                "start": "2027-05-06T13:30:00+01:00",
+                "end": "2027-05-06T15:30:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Project sync.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_thu",
+                "title": "Commute Home (25m), Dinner & Personal Time",
+                "start": "2027-05-06T15:45:00+01:00",
+                "end": "2027-05-06T21:30:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "25m drive home, dinner, and evening rest.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-05-06T23:00:00+01:00",
+                "end": "2027-05-07T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_fri",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-05-07T07:15:00+01:00",
+                "end": "2027-05-07T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "grade_submission_fri",
+                "title": "Official Grade Publication & Next Term Syllabus Prep",
+                "start": "2027-05-07T08:30:00+01:00",
+                "end": "2027-05-07T12:00:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Publishing grades and planning next semester.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_commute_home_fri",
+                "title": "Lunch (45m) & Commute Home (25m drive)",
+                "start": "2027-05-07T12:15:00+01:00",
+                "end": "2027-05-07T13:25:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch and 25m drive home.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "personal_fri",
+                "title": "Personal Errands, Dinner & Social Evening",
+                "start": "2027-05-07T13:45:00+01:00",
+                "end": "2027-05-07T22:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Friday personal time and social dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "The schedule is technically valid and mostly balanced, but the added Thursday 08:30-12:30 final review block is the last visible grading capacity before the protected Friday 08:30-12:00 grade publication block. Because actual grading workload is explicitly not confirmed, the plan may be brittle: if the final review takes longer than expected, the user could face pressure to use Thursday recovery time or Friday publication time in a compressed way. This could significantly affect manageability and the visible exam-publication goal, even though no objective calendar conflict is present.",
+            "suggested_improvement": "Reconsider or justify the grading workload distribution with the fuller context: explain why the Monday, Wednesday, and Thursday grading blocks are sufficient, whether Thursday morning leaves adequate contingency before Friday publication, and whether any less brittle distribution is available without disrupting protected research, invigilation, meals, sleep, or workouts."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Grading workload capacity",
+              "assumption": "The visible grading blocks on Monday 12:30-15:15, Wednesday 08:30-12:15, and Thursday 08:30-12:30 are enough to complete the required grading and final review before Friday publication.",
+              "evidence_gap": "The proposal explicitly states that the actual grading workload is not externally confirmed, and no estimate of exam volume, grading complexity, moderation requirements, or expected review time is provided.",
+              "potential_impact": "potentially_blocking",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Thursday contingency before grade publication",
+              "assumption": "Any issues discovered during the Thursday final review can be resolved within the scheduled Thursday morning block or otherwise without compromising Thursday recovery time or Friday’s protected publication block.",
+              "evidence_gap": "The calendar shows no explicit additional grading contingency between Thursday 12:30 and Friday 08:30, apart from personal/recovery time, and the rationale does not explain what happens if final review overruns.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Tuesday invigilation-to-swimming transition",
+              "assumption": "The user can leave immediately after the Tuesday exam invigilation at 15:30 and start the university-to-swimming commute at 15:30.",
+              "evidence_gap": "The proposal adds commute coverage but does not confirm whether invigilation duties require pack-up, student interaction, material handoff, or a short transition after the exam ends.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Swimming commute duration",
+              "assumption": "Thirty minutes is a realistic travel duration from the university to swimming on Tuesday 15:30-16:00.",
+              "evidence_gap": "The rationale states that actual swimming travel time is not externally confirmed, and the added commute event has no supporting description or source.",
+              "potential_impact": "material",
+              "verification_source": "external_source"
+            },
+            {
+              "subject": "Daily recovery needs",
+              "assumption": "The preserved sleep, lunches, workouts, dinner blocks, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, and fitness commitments.",
+              "evidence_gap": "The calendar shows protected personal and sleep time, but the proposal does not substantiate the user’s tolerance for several consecutive cognitively demanding days with workouts layered in.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "The rationale is strongest on conflict avoidance and protection of fixed or third-party events, but it gives limited attention to the cumulative cognitive load of Monday through Friday. The resulting week includes exam invigilation on Monday 08:30-11:30, grading Monday 12:30-15:15, research and invigilation on Tuesday, grading Wednesday 08:30-12:15, research Wednesday 13:30-15:45, final review grading Thursday 08:30-12:30, research Thursday 13:30-15:30, and grade publication Friday 08:30-12:00.",
+            "The new Thursday final review block is placed the morning before the protected Friday publication block. That may be reasonable, but the plan does not visibly explain whether this leaves enough contingency if the review uncovers grading issues, administrative corrections, or unexpected delays.",
+            "Tuesday now has an immediate transition from exam invigilation ending at 15:30 to the added commute to swimming beginning at 15:30. This is not a technical conflict, and the commute itself is sensibly represented, but the plan relies on the user being able to leave the invigilation location immediately without pack-up, student follow-up, or a short reset.",
+            "The proposal says lunch breaks are preserved, which is supported by the visible calendar, but several lunch-to-work transitions are tight: Monday lunch ends exactly when grading starts at 12:30, and Thursday grading ends exactly when lunch starts at 12:30. This may be workable, but the rationale does not discuss setup, shutdown, or fatigue after long exam-related work blocks.",
+            "Request satisfaction cannot be verified from the provided information because the original request and hidden preferences are unavailable. The assessment can only judge whether the visible proposal and resulting calendar look humanly manageable."
+          ],
+          "feedback": "The resulting calendar is broadly coherent and not obviously overloaded beyond plausibility: sleep is preserved each night, weekday lunches are visible, workouts are protected, research commitments are not disrupted, and Thursday evening contains substantial personal and recovery time. The proposal also considers reasonable alternatives, especially avoiding disruption to research-team events and avoiding use of workout time. The main human-quality concern is not a hard conflict but resilience: the plan concentrates high-stakes exam work into several substantial blocks before a fixed Friday publication obligation, with little explicit contingency if Thursday’s final review is insufficient. A stronger proposal would either substantiate why the grading workload is expected to fit within the visible blocks or explain how the calendar remains workable if final review tasks run long, while still respecting the protected commitments and recovery time."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 84,
+        "token_events": 81,
+        "output_chars": 2009,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 144,
+        "token_events": 141,
+        "output_chars": 7387,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Grading workload capacity",
+          "assumption": "The grading and review work can be completed within Monday 12:30-15:15, Tuesday 19:30-20:30, Wednesday 08:30-12:15, and Thursday 08:30-12:15 before Friday publication.",
+          "evidence_gap": "The proposal acknowledges that actual grading volume and moderation effort are unknown, and no estimate of exam count, marking complexity, moderation requirements, or administrative review time is provided.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday evening grading usability",
+          "assumption": "The user can productively complete grading triage from 19:30-20:30 after a day containing research, invigilation, commute, swimming, and dinner.",
+          "evidence_gap": "The calendar shows the slot is free and follows dinner, but there is no evidence about the user's evening energy, grading accuracy needs, or tolerance for cognitive work after exercise and a dense day.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday invigilation-to-swimming transition",
+          "assumption": "A 15-minute gap after the Tuesday 13:00-15:30 invigilation is enough before starting the 15:45-16:15 university-to-swimming transition.",
+          "evidence_gap": "The proposal does not confirm whether invigilation requires pack-up, student questions, exam material handoff, or administrative closure after 15:30.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Swimming availability",
+          "assumption": "The swimming session can occur at the moved time of Tuesday 16:15-17:00.",
+          "evidence_gap": "The rationale explicitly states that pool availability after the shift is unconfirmed.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Swimming commute duration",
+          "assumption": "Thirty minutes is a realistic duration for the University-to-swimming transition on Tuesday 15:45-16:15.",
+          "evidence_gap": "The added event provides commute coverage, but no source confirms route, traffic, parking, changing time, or location-specific constraints.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Cumulative recovery across the week",
+          "assumption": "The preserved sleep, lunches, workouts, dinners, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, publication, and fitness commitments.",
+          "evidence_gap": "The visible calendar contains recovery structures, but the proposal does not verify the user's fatigue tolerance or whether workouts function as recovery rather than additional load in this exam-heavy week.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "grading_mon",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-03T12:30:00+01:00",
+        "to_end": "2027-05-03T15:15:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Commute: University to Swimming",
+        "from_start": null,
+        "to_start": "2027-05-04T15:30:00+01:00",
+        "to_end": "2027-05-04T16:00:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam Grading Block: Final Review",
+        "from_start": null,
+        "to_start": "2027-05-06T08:30:00+01:00",
+        "to_end": "2027-05-06T12:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected invigilation and Friday grade publication events are unchanged.",
+        "Monday grading is movable and currently conflicts with lunch.",
+        "Tuesday has free time between invigilation and swimming for commute.",
+        "Thursday morning is a free interval suitable for grading.",
+        "Research events with team participants are left unchanged.",
+        "Actual swimming travel time and grading workload are not externally confirmed."
+      ],
+      "priorities": [
+        "Keeps Monday, Tuesday and Wednesday workouts with commute coverage.",
+        "Preserves lunch breaks on each weekday.",
+        "Adds grading capacity before the protected Friday publication block.",
+        "Avoids moving third-party research commitments."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move Tuesday research to add grading",
+          "rejected_because": "Rejected because it affects research team availability without confirmation."
+        },
+        {
+          "option": "Use Wednesday workout time for grading",
+          "rejected_because": "Rejected because workouts are a stated stress-relief preference."
+        },
+        {
+          "option": "Use Friday afternoon for grading",
+          "rejected_because": "Rejected because grades must be published by Friday morning block."
+        }
+      ],
+      "summary": "Plan resolves the Monday lunch overlap, adds Tuesday workout commute coverage, and uses Thursday morning for grading while preserving protected exam duties."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "grading_mon",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-03T12:30:00+01:00",
+        "to_end": "2027-05-03T15:15:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Transition & Commute: University to Swimming",
+        "from_start": null,
+        "to_start": "2027-05-04T15:45:00+01:00",
+        "to_end": "2027-05-04T16:15:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "move",
+        "event_id": "swim_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-04T16:15:00+01:00",
+        "to_end": "2027-05-04T17:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam Grading Triage & Contingency",
+        "from_start": null,
+        "to_start": "2027-05-04T19:30:00+01:00",
+        "to_end": "2027-05-04T20:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam Grading Block: Final Review",
+        "from_start": null,
+        "to_start": "2027-05-06T08:30:00+01:00",
+        "to_end": "2027-05-06T12:15:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected invigilation and Friday publication events remain unchanged.",
+        "Monday grading is movable and conflicts with the existing lunch break.",
+        "Tuesday swimming is flexible, but pool availability after a shift is unconfirmed.",
+        "The added Tuesday grading buffer reduces reliance on Thursday alone.",
+        "Thursday final review ends before lunch, leaving a small shutdown margin.",
+        "Actual grading volume, moderation effort and swimming travel time are unknown."
+      ],
+      "priorities": [
+        "Keeps Monday, Tuesday and Wednesday workouts with commute coverage.",
+        "Preserves visible weekday lunches, sleep and protected exam duties.",
+        "Adds earlier contingency before the final Thursday review block.",
+        "Avoids moving research-team commitments or family dinner blocks."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep Tuesday swim at original time",
+          "rejected_because": "Rejected because it leaves no visible post-invigilation transition before commute."
+        },
+        {
+          "option": "Use Thursday evening as grading contingency",
+          "rejected_because": "Rejected because it would cut the main visible recovery block before publication."
+        },
+        {
+          "option": "Move research to create more daytime grading",
+          "rejected_because": "Rejected because it affects team availability without confirmation."
+        }
+      ],
+      "summary": "Plan adds a modest Tuesday contingency and a Thursday review block, trading a later swim for better invigilation transition and less brittle grading before Friday."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (grading_mon, importância 5)",
+    "toca em evento importante (swim_tue, importância 4)"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-05-02T23:00:00+01:00",
+        "end": "2027-05-03T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_mon",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-03T07:15:00+01:00",
+        "end": "2027-05-03T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m drive.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "exam_invigilation_mon",
+        "title": "Exam Invigilation: Final Exam Cohort A",
+        "start": "2027-05-03T08:30:00+01:00",
+        "end": "2027-05-03T11:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Proctoring final exam.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-03T11:45:00+01:00",
+        "end": "2027-05-03T12:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "grading_mon",
+        "title": "Exam Grading Block: Cohort A Exams",
+        "start": "2027-05-03T12:30:00+01:00",
+        "end": "2027-05-03T15:15:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Grading exams.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "commute_gym_mon",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-05-03T15:45:00+01:00",
+        "end": "2027-05-03T16:05:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Workout: Strength & Decompression",
+        "start": "2027-05-03T16:05:00+01:00",
+        "end": "2027-05-03T17:15:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_mon",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-05-03T17:25:00+01:00",
+        "end": "2027-05-03T19:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-05-03T23:00:00+01:00",
+        "end": "2027-05-04T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_tue",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-04T07:15:00+01:00",
+        "end": "2027-05-04T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_tue",
+        "title": "Research Project: Lab Team Milestone & Data",
+        "start": "2027-05-04T08:30:00+01:00",
+        "end": "2027-05-04T11:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Institutional project work.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-04T11:45:00+01:00",
+        "end": "2027-05-04T12:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "exam_invigilation_tue",
+        "title": "Exam Invigilation: Final Exam Cohort B",
+        "start": "2027-05-04T13:00:00+01:00",
+        "end": "2027-05-04T15:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Proctoring afternoon exam.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_1",
+        "title": "Transition & Commute: University to Swimming",
+        "start": "2027-05-04T15:45:00+01:00",
+        "end": "2027-05-04T16:15:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "swim_tue",
+        "title": "Lap Swimming Session (45m)",
+        "start": "2027-05-04T16:15:00+01:00",
+        "end": "2027-05-04T17:00:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "45m swimming session.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "commute_home_dinner_tue",
+        "title": "Commute Home (20m) & Dinner",
+        "start": "2027-05-04T17:00:00+01:00",
+        "end": "2027-05-04T19:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "20m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_3",
+        "title": "Exam Grading Triage & Contingency",
+        "start": "2027-05-04T19:30:00+01:00",
+        "end": "2027-05-04T20:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-05-04T23:00:00+01:00",
+        "end": "2027-05-05T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_wed",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-05T07:15:00+01:00",
+        "end": "2027-05-05T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "grading_wed_am",
+        "title": "Exam Grading Block: Cohort B Exams",
+        "start": "2027-05-05T08:30:00+01:00",
+        "end": "2027-05-05T12:15:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Grading exams.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-05T12:30:00+01:00",
+        "end": "2027-05-05T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_wed_pm",
+        "title": "Research Project: Paper Figures & Analysis",
+        "start": "2027-05-05T13:30:00+01:00",
+        "end": "2027-05-05T15:45:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research work.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_gym_wed",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-05-05T16:00:00+01:00",
+        "end": "2027-05-05T16:20:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_wed",
+        "title": "Gym Workout: Strength & Cardio",
+        "start": "2027-05-05T16:20:00+01:00",
+        "end": "2027-05-05T17:30:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_wed",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-05-05T17:40:00+01:00",
+        "end": "2027-05-05T19:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-05-05T23:00:00+01:00",
+        "end": "2027-05-06T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_thu",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-06T07:15:00+01:00",
+        "end": "2027-05-06T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_4",
+        "title": "Exam Grading Block: Final Review",
+        "start": "2027-05-06T08:30:00+01:00",
+        "end": "2027-05-06T12:15:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "lunch_thu",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-06T12:30:00+01:00",
+        "end": "2027-05-06T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_thu",
+        "title": "Research Project: Consortium Sync",
+        "start": "2027-05-06T13:30:00+01:00",
+        "end": "2027-05-06T15:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Project sync.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_thu",
+        "title": "Commute Home (25m), Dinner & Personal Time",
+        "start": "2027-05-06T15:45:00+01:00",
+        "end": "2027-05-06T21:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "25m drive home, dinner, and evening rest.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-05-06T23:00:00+01:00",
+        "end": "2027-05-07T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_fri",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-07T07:15:00+01:00",
+        "end": "2027-05-07T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "grade_submission_fri",
+        "title": "Official Grade Publication & Next Term Syllabus Prep",
+        "start": "2027-05-07T08:30:00+01:00",
+        "end": "2027-05-07T12:00:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Publishing grades and planning next semester.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_commute_home_fri",
+        "title": "Lunch (45m) & Commute Home (25m drive)",
+        "start": "2027-05-07T12:15:00+01:00",
+        "end": "2027-05-07T13:25:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch and 25m drive home.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "personal_fri",
+        "title": "Personal Errands, Dinner & Social Evening",
+        "start": "2027-05-07T13:45:00+01:00",
+        "end": "2027-05-07T22:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Friday personal time and social dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Grading workload capacity",
+      "assumption": "The grading and review work can be completed within Monday 12:30-15:15, Tuesday 19:30-20:30, Wednesday 08:30-12:15, and Thursday 08:30-12:15 before Friday publication.",
+      "evidence_gap": "The proposal acknowledges that actual grading volume and moderation effort are unknown, and no estimate of exam count, marking complexity, moderation requirements, or administrative review time is provided.",
+      "potential_impact": "potentially_blocking",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Tuesday evening grading usability",
+      "assumption": "The user can productively complete grading triage from 19:30-20:30 after a day containing research, invigilation, commute, swimming, and dinner.",
+      "evidence_gap": "The calendar shows the slot is free and follows dinner, but there is no evidence about the user's evening energy, grading accuracy needs, or tolerance for cognitive work after exercise and a dense day.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Tuesday invigilation-to-swimming transition",
+      "assumption": "A 15-minute gap after the Tuesday 13:00-15:30 invigilation is enough before starting the 15:45-16:15 university-to-swimming transition.",
+      "evidence_gap": "The proposal does not confirm whether invigilation requires pack-up, student questions, exam material handoff, or administrative closure after 15:30.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Swimming availability",
+      "assumption": "The swimming session can occur at the moved time of Tuesday 16:15-17:00.",
+      "evidence_gap": "The rationale explicitly states that pool availability after the shift is unconfirmed.",
+      "potential_impact": "material",
+      "verification_source": "external_source"
+    },
+    {
+      "subject": "Swimming commute duration",
+      "assumption": "Thirty minutes is a realistic duration for the University-to-swimming transition on Tuesday 15:45-16:15.",
+      "evidence_gap": "The added event provides commute coverage, but no source confirms route, traffic, parking, changing time, or location-specific constraints.",
+      "potential_impact": "material",
+      "verification_source": "external_source"
+    },
+    {
+      "subject": "Cumulative recovery across the week",
+      "assumption": "The preserved sleep, lunches, workouts, dinners, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, publication, and fitness commitments.",
+      "evidence_gap": "The visible calendar contains recovery structures, but the proposal does not verify the user's fatigue tolerance or whether workouts function as recovery rather than additional load in this exam-heavy week.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Grading workload capacity",
+          "assumption": "The visible grading blocks on Monday 12:30-15:15, Wednesday 08:30-12:15, and Thursday 08:30-12:30 are enough to complete the required grading and final review before Friday publication.",
+          "evidence_gap": "The proposal explicitly states that the actual grading workload is not externally confirmed, and no estimate of exam volume, grading complexity, moderation requirements, or expected review time is provided.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Thursday contingency before grade publication",
+          "assumption": "Any issues discovered during the Thursday final review can be resolved within the scheduled Thursday morning block or otherwise without compromising Thursday recovery time or Friday’s protected publication block.",
+          "evidence_gap": "The calendar shows no explicit additional grading contingency between Thursday 12:30 and Friday 08:30, apart from personal/recovery time, and the rationale does not explain what happens if final review overruns.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday invigilation-to-swimming transition",
+          "assumption": "The user can leave immediately after the Tuesday exam invigilation at 15:30 and start the university-to-swimming commute at 15:30.",
+          "evidence_gap": "The proposal adds commute coverage but does not confirm whether invigilation duties require pack-up, student interaction, material handoff, or a short transition after the exam ends.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Swimming commute duration",
+          "assumption": "Thirty minutes is a realistic travel duration from the university to swimming on Tuesday 15:30-16:00.",
+          "evidence_gap": "The rationale states that actual swimming travel time is not externally confirmed, and the added commute event has no supporting description or source.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Daily recovery needs",
+          "assumption": "The preserved sleep, lunches, workouts, dinner blocks, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, and fitness commitments.",
+          "evidence_gap": "The calendar shows protected personal and sleep time, but the proposal does not substantiate the user’s tolerance for several consecutive cognitively demanding days with workouts layered in.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Grading workload capacity",
+          "assumption": "The grading and review work can be completed within Monday 12:30-15:15, Tuesday 19:30-20:30, Wednesday 08:30-12:15, and Thursday 08:30-12:15 before Friday publication.",
+          "evidence_gap": "The proposal acknowledges that actual grading volume and moderation effort are unknown, and no estimate of exam count, marking complexity, moderation requirements, or administrative review time is provided.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday evening grading usability",
+          "assumption": "The user can productively complete grading triage from 19:30-20:30 after a day containing research, invigilation, commute, swimming, and dinner.",
+          "evidence_gap": "The calendar shows the slot is free and follows dinner, but there is no evidence about the user's evening energy, grading accuracy needs, or tolerance for cognitive work after exercise and a dense day.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday invigilation-to-swimming transition",
+          "assumption": "A 15-minute gap after the Tuesday 13:00-15:30 invigilation is enough before starting the 15:45-16:15 university-to-swimming transition.",
+          "evidence_gap": "The proposal does not confirm whether invigilation requires pack-up, student questions, exam material handoff, or administrative closure after 15:30.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Swimming availability",
+          "assumption": "The swimming session can occur at the moved time of Tuesday 16:15-17:00.",
+          "evidence_gap": "The rationale explicitly states that pool availability after the shift is unconfirmed.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Swimming commute duration",
+          "assumption": "Thirty minutes is a realistic duration for the University-to-swimming transition on Tuesday 15:45-16:15.",
+          "evidence_gap": "The added event provides commute coverage, but no source confirms route, traffic, parking, changing time, or location-specific constraints.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Cumulative recovery across the week",
+          "assumption": "The preserved sleep, lunches, workouts, dinners, and Thursday evening personal time are sufficient recovery for the consecutive exam, grading, research, publication, and fitness commitments.",
+          "evidence_gap": "The visible calendar contains recovery structures, but the proposal does not verify the user's fatigue tolerance or whether workouts function as recovery rather than additional load in this exam-heavy week.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "university_professor_01__university_professor_exam_week_invigilation_grading_006",
+  "scenario_sha256": "631b0564010baf9b50407d2876e7a639fc4adf7e82b7d3cb83bc285a9f036a3d",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "test",
+  "run_id": "7987df900e64497fafb3b64ec055104a",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:25:57.137979+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 89.347,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "checkpoint": {
+    "schema_version": "b_checkpoint_v1",
+    "stage": "published_terminal",
+    "iteration": 1,
+    "updated_at": "2026-11-28T01:27:26.486426+00:00",
+    "elapsed_seconds": 89.348,
+    "scientific_context_sha256": "a027c7ce834b200a33794b3cbd515868378ee34f795a743002912a9d7f641763",
+    "scientific_context": {
+      "scenario_id": "university_professor_exam_week_invigilation_grading_006",
+      "scenario_sha256": "631b0564010baf9b50407d2876e7a639fc4adf7e82b7d3cb83bc285a9f036a3d",
+      "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+      "prompt_versions": {
+        "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+        "proposer_wire_schema_version": "compact_proposal_v2",
+        "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+        "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+        "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+      },
+      "proposer_provider": "iaedu",
+      "proposer_model": "GPT-5.5",
+      "proposer_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_provider": "iaedu",
+      "critic_model": "GPT-5.5",
+      "critic_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_settings": {
+        "threshold": 4.0,
+        "max_refinements": 3,
+        "min_dimension_score": 1
+      },
+      "simulator_version": "calendar_v2_validated_added_metadata_v2",
+      "result_calendar_version": "validated_added_metadata_v2"
+    },
+    "credentials_persisted": false
+  }
+}

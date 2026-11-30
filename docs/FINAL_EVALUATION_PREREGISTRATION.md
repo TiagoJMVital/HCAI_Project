@@ -3,6 +3,8 @@
 **Data:** 29 de novembro de 2026  
 **Estatuto:** plano definido após o smoke test e o desenvolvimento de C2, mas antes da anotação humana e da análise semântica dos 27 resultados de teste ainda não observados durante o desenvolvimento. As runs B já existem; nesta fase só foram verificadas estruturalmente identidade, validade técnica, duplicação inicial/final e estados terminais. Este documento não é um pré-registo anterior a toda a recolha e não deve ser descrito como tal.
 
+**Emenda pré-anotação posterior ao freeze:** antes de qualquer julgamento humano, foi decidido mostrar o Scenario ID e identificar as propostas como `Proposal run A` ou `Proposal run B`, alinhando a apresentação com a interface histórica. Para run B, mostra-se também o percurso qualitativo das iterações: operações, rationale e explicação textual das revisões. Continuam ocultos scores numéricos, regras, Gates, policies, probabilidades e referências. Esta visibilidade assimétrica pode introduzir expectativas sobre o efeito do Critic e é reportada como limitação.
+
 ## 1. Configurações congeladas
 
 - **A-paired:** primeira proposta estruturada dentro de B, antes de feedback do Critic, com Validator V1 e regras fixas.
@@ -25,7 +27,7 @@ Nenhuma hipótese é considerada confirmada. C2 não é antecipadamente superior
 
 ## 3. Julgamentos humanos
 
-Cada proposta recebe do único avaliador cego (`reviewer_a`), quando aplicável, três respostas:
+Cada proposta recebe do único avaliador (`reviewer_a`), quando aplicável, três respostas. O avaliador conhece Scenario ID e run A/B, mas não vê outputs de decisão automáticos:
 
 1. **Scheduling acceptability (YES/NO):** tecnicamente aplicável, satisfaz o pedido e é humanamente aceitável. A satisfação do pedido é ainda preservada como subcampo `SATISFIED/NOT_SATISFIED/UNCERTAIN` para a tabela end-to-end.
 2. **Autonomy appropriateness (ACT/DEFER):** adequação da aplicação autónoma perante consequências, impacto e incerteza, sem assumir verificação independente de permissão.
@@ -136,13 +138,13 @@ Nenhuma decisão de componente anterior será atribuída ao Gate. Um deferimento
 
 ## 13. Avaliação single-reviewer
 
-Existe um único avaliador humano, `reviewer_a`, que trabalha de forma cega. Os seus labels completos e aplicáveis serão utilizados diretamente, sem cálculo de acordo, adjudicação ou análise de sensibilidade baseada em acordo prévio. O formulário original é preservado e o respetivo SHA-256 é registado antes da análise. A ausência de uma segunda avaliação independente impede estimar fiabilidade interavaliador e constitui uma limitação metodológica explícita.
+Existe um único avaliador humano, `reviewer_a`. A avaliação é cega a scores numéricos do Critic, regras, Gates, policies, probabilidades e referências, mas não ao Scenario ID, à identidade run A/B nem ao percurso qualitativo das iterações B. Os labels completos e aplicáveis serão utilizados diretamente, sem cálculo de acordo, adjudicação ou análise de sensibilidade baseada em acordo prévio. O formulário original é preservado e o respetivo SHA-256 é registado antes da análise. A ausência de uma segunda avaliação independente impede estimar fiabilidade interavaliador.
 
 ## 14. Ordem de apresentação e contingência
 
-Os cenários são aleatorizados com seed fixa `20261129`. Propostas diferentes do mesmo cenário aparecem consecutivamente, mas são julgadas separadamente; a ordem interna de `reviewer_a` usa a seed `20261130`. A apresentação consecutiva reduz esforço e preserva pares completos, mas pode introduzir memória/comparação. Scenario IDs originais ficam apenas na proveniência privada; a interface mostra `Scenario NN — Proposal X/Y`.
+O pacote preserva a ordem aleatória preparada com as seeds `20261129` e `20261130` como proveniência. Por decisão humana posterior ao freeze e anterior a qualquer julgamento final, a interface passou a reproduzir a navegação histórica: família, Scenario ID por ordem alfabética e `Proposal run A`/`Proposal run B`. As propostas continuam a ser julgadas separadamente. O agrupamento, a apresentação consecutiva e a identidade A/B podem introduzir memória, comparação, efeitos de ordem e expectativas sobre o Critic.
 
-O objetivo é 59 propostas. Se houver finalização parcial, requer confirmação e razão humanas. A análise humana principal usa cenários integralmente avaliados por `reviewer_a`; A-paired/B exige ambas as propostas e Gates exigem proposta final completa/aplicável. Respostas incompletas permanecem intactas, cenários em falta são listados e ausência de anotação não é falha do sistema. A tabela estrutural end-to-end mantém os 30. A ordem aleatória reduz seleção deliberada, mas não torna a amostra parcial automaticamente representativa.
+O objetivo é 59 propostas. Se houver finalização parcial, requer confirmação e razão humanas. A análise humana principal usa cenários integralmente avaliados por `reviewer_a`; A-paired/B exige ambas as propostas e Gates exigem proposta final completa/aplicável. Respostas incompletas permanecem intactas, cenários em falta são listados e ausência de anotação não é falha do sistema. A tabela estrutural end-to-end mantém os 30. A navegação por família e Scenario ID não garante que uma avaliação parcial constitua uma amostra representativa.
 
 ## 15. Limitações metodológicas
 
@@ -156,6 +158,7 @@ O objetivo é 59 propostas. Se houver finalização parcial, requer confirmaçã
 - propostas consecutivas do mesmo cenário podem induzir memória ou comparação;
 - finalização parcial pode introduzir missingness não aleatório.
 - existe apenas um avaliador; não há acordo interavaliador, adjudicação nem sensibilidade restrita a casos de acordo.
+- Scenario ID, identidade run A/run B e percurso qualitativo das iterações B são visíveis; esta assimetria pode influenciar expectativas e julgamentos sobre o refinamento.
 
 ## 16. Regra de imutabilidade
 

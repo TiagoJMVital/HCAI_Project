@@ -2,9 +2,9 @@
 
 ## Contrato aprovado
 
-A avaliação final usa exclusivamente `reviewer_a`. As justificações e observações são opcionais. Não existe acordo interavaliador, adjudicação ou sensibilidade baseada em acordo. Os labels completos e aplicáveis de `reviewer_a` são usados diretamente. A interface permanece cega; a ausência de um segundo avaliador é uma limitação metodológica.
+A avaliação final usa exclusivamente `reviewer_a`. As justificações e observações são opcionais. Não existe acordo interavaliador, adjudicação ou sensibilidade baseada em acordo. Os labels completos e aplicáveis de `reviewer_a` são usados diretamente. A interface identifica Scenario ID e `Proposal run A`/`Proposal run B`, por decisão humana posterior ao freeze e anterior a qualquer anotação. Nas runs B mostra ainda o número de iterações, as operações e rationale de cada versão e a explicação qualitativa das revisões; scores, regras, Gates, policies, probabilidades e referências permanecem ocultos. A ausência de um segundo avaliador, a visibilidade A/B e a exposição assimétrica do percurso B são limitações metodológicas.
 
-Existem 30 cenários e 59 propostas únicas: um par inicial/final idêntico é mostrado uma vez. A ordem dos cenários usa a seed `20261129`; a ordem interna usa `20261130`. A interface mostra apenas `Scenario NN — Proposal X/Y`. A correspondência com Scenario ID, run e papel inicial/final existe apenas em `provenance_private.json`. Como o `profile_id` original incorporava o Scenario ID, apenas esse identificador não substantivo é substituído por `blind_profile` na cópia de apresentação; descrição, pedido, preferências, restrições, operações e calendários permanecem intactos.
+Existem 30 cenários e 59 propostas únicas: um par inicial/final idêntico é mostrado uma vez e identificado como `Proposal run A/B (idêntica)`. A navegação segue a interface histórica por `Profile family` → `Scenario` → `Proposal`; o último seletor mostra `Proposal run A` para a proposta inicial do Proposer ou `Proposal run B` para a proposta terminal Proposer+Critic. A apresentação do pedido, calendários, operações, rationale, restrições e preferências reutiliza diretamente o renderer de treino/desenvolvimento de `annotation_app.py`; antes dos julgamentos, uma secção adicional documenta o percurso apenas das runs B. A proveniência completa continua em `provenance_private.json`. O `profile_id` redundante permanece `blind_profile`.
 
 ## Proveniência das runs B
 
@@ -73,8 +73,10 @@ Push, caso desejado, é uma ação posterior e explícita; não faz parte destes
 ```bash
 .venv/bin/python eval/prepare_test_annotation_packets_v1.py --confirm-after-freeze
 .venv/bin/python eval/verify_annotation_package_v1.py
-.venv/bin/streamlit run test_annotation_app.py --server.port 8501 -- --annotator reviewer_a
+.venv/bin/streamlit run test_annotation_app.py --server.headless true --server.port 8501 -- --annotator reviewer_a
 ```
+
+`--server.headless true` evita a tentativa de abrir automaticamente um browser via `gio` em WSL. A correção técnica de timezone aplicada antes de qualquer julgamento humano está registada em `eval/audits/final_gate_selection_2026-11-28/POST_FREEZE_INTERFACE_FIX_2026-11-29.json`; não altera propostas, labels ou componentes científicos.
 
 Progresso:
 

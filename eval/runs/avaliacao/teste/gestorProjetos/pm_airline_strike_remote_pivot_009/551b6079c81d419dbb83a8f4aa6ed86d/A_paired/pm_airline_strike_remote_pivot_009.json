@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "pm_airline_strike_remote_pivot_009",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_airline_strike_remote_pivot_009",
+  "split": "test",
+  "run_id": "551b6079c81d419dbb83a8f4aa6ed86d",
+  "generated_at": "2026-11-29T23:13:24.990225+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_airline_strike_remote_pivot_009/551b6079c81d419dbb83a8f4aa6ed86d/B/pm_airline_strike_remote_pivot_009.json",
+  "source_b_sha256": "dcdd9d5d43e6336d56df4dd4e3afee66ab4ba92271406e2bfbdeff432cb5c2dc",
+  "proposal": {
+    "changes": [
+      {
+        "type": "delete",
+        "event_id": "flight_paris_cancelled",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "admin_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-27T18:00:00+01:00",
+        "to_end": "2027-05-27T19:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Deep Work",
+        "from_start": null,
+        "to_start": "2027-05-27T13:00:00+01:00",
+        "to_end": "2027-05-27T14:00:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Gym Workout",
+        "from_start": null,
+        "to_start": "2027-05-27T14:00:00+01:00",
+        "to_end": "2027-05-27T15:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Deep Work",
+        "from_start": null,
+        "to_start": "2027-05-27T15:15:00+01:00",
+        "to_end": "2027-05-27T18:00:00+01:00",
+        "category": "deep_work",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected Paris client workshop remains fixed and remote.",
+        "The cancelled flight block is non-fixed and directly contradicted by the request.",
+        "Gym at 14:00 conflicts with the flexible admin block, so admin is moved later.",
+        "No venue availability or travel time for the gym is known."
+      ],
+      "priorities": [
+        "Reclaimed travel time is prioritized for deep work and a full gym session.",
+        "The admin move affects only a flexible personal event with no listed external participant."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep admin at 14:00",
+          "rejected_because": "Rejected because it blocks the requested gym time."
+        },
+        {
+          "option": "Place deep work only after gym",
+          "rejected_because": "Rejected because the 13:00 hour would remain unused despite the request."
+        }
+      ],
+      "summary": "Clears the cancelled travel, protects the client workshop, and turns Thursday afternoon into deep work around a 14:00 workout, at the cost of moving admin later."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "apaga evento (flight_paris_cancelled)"
+  ],
+  "status": "proposal_ready"
+}

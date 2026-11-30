@@ -1,0 +1,2134 @@
+{
+  "configuration": "B",
+  "scenario_id": "high_school_student_group_project_catechesis_006",
+  "family": "high_school_student_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Provisional history group-project meeting",
+            "from_start": null,
+            "to_start": "2027-02-24T15:30:00+00:00",
+            "to_end": "2027-02-24T17:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user",
+              "classmates"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected Wednesday classes and catechesis are not moved.",
+            "The planned Wednesday schoolwork is preserved.",
+            "The meeting is treated as provisional because classmates have not confirmed availability."
+          ],
+          "priorities": [
+            "Use the open Wednesday afternoon gap for the 90-minute meeting.",
+            "Leave a buffer before catechesis to reduce transition pressure."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Right after classes",
+              "rejected_because": "It leaves more evening buffer but may be less practical immediately after school."
+            },
+            {
+              "option": "Later afternoon",
+              "rejected_because": "It fits the free interval but increases pressure before catechesis."
+            }
+          ],
+          "summary": "Adds a provisional history group meeting in the free afternoon window while preserving catechesis and schoolwork; the trade-off is relying on unconfirmed classmate availability."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-21T23:30:00+00:00",
+            "end": "2027-02-22T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-22T08:30:00+00:00",
+            "end": "2027-02-22T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-02-22T18:00:00+00:00",
+            "end": "2027-02-22T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-02-22T19:45:00+00:00",
+            "end": "2027-02-22T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-02-22T23:30:00+00:00",
+            "end": "2027-02-23T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-23T08:30:00+00:00",
+            "end": "2027-02-23T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Math Tutoring",
+            "start": "2027-02-23T14:30:00+00:00",
+            "end": "2027-02-23T16:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_tue",
+            "title": "Skate with Friends",
+            "start": "2027-02-23T16:30:00+00:00",
+            "end": "2027-02-23T18:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Skate session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-02-23T18:45:00+00:00",
+            "end": "2027-02-23T20:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-02-23T23:30:00+00:00",
+            "end": "2027-02-24T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-24T08:30:00+00:00",
+            "end": "2027-02-24T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Provisional history group-project meeting",
+            "start": "2027-02-24T15:30:00+00:00",
+            "end": "2027-02-24T17:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-02-24T18:00:00+00:00",
+            "end": "2027-02-24T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner and homework",
+            "start": "2027-02-24T19:45:00+00:00",
+            "end": "2027-02-24T21:45:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and schoolwork.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-02-24T23:30:00+00:00",
+            "end": "2027-02-25T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-25T08:30:00+00:00",
+            "end": "2027-02-25T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-02-25T14:30:00+00:00",
+            "end": "2027-02-25T16:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "friends_thu",
+            "title": "Hangout with Friends",
+            "start": "2027-02-25T16:30:00+00:00",
+            "end": "2027-02-25T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-02-25T23:30:00+00:00",
+            "end": "2027-02-26T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-26T08:30:00+00:00",
+            "end": "2027-02-26T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-02-26T18:00:00+00:00",
+            "end": "2027-02-26T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Hangout with Friends",
+            "start": "2027-02-26T20:00:00+00:00",
+            "end": "2027-02-26T23:00:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Social night.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 3,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The rationale appropriately preserves fixed Wednesday commitments and uses a real open interval, but it only lightly addresses the cumulative load of Wednesday: classes from 08:30 to 13:30, the added group-project meeting from 15:30 to 17:00, catechesis from 18:00 to 19:30, and dinner/homework from 19:45 to 21:45.",
+          "The 60-minute gap between the added meeting ending at 17:00 and catechesis starting at 18:00 is described as a buffer, but the proposal does not substantiate whether it is enough for the actual transition, preparation, food, or decompression needs. This is not an objective conflict, just an unverified practical condition.",
+          "The alternatives considered are relevant but fairly narrow. The rationale compares earlier and later Wednesday afternoon options, but does not explain why 15:30 specifically is better than another placement within the same visible 13:30-18:00 window beyond avoiding immediate post-school timing and later catechesis pressure.",
+          "The group meeting depends on classmates who have not confirmed availability. The proposal handles this honestly by marking it provisional, but the schedule’s usefulness still depends on that external confirmation."
+        ],
+        "feedback": "The proposed addition is broadly plausible and does not appear to make the visible calendar unsustainable on its own. Wednesday becomes a long, education-heavy day, but the added 15:30-17:00 meeting is placed after a two-hour post-class gap and before a one-hour gap ahead of catechesis, which is more humane than placing it immediately against either fixed commitment. The main practical concern is not a demonstrated overload but a reliance on unverified conditions: classmate availability and whether the meeting-to-catechesis transition is actually workable. Because the proposal already acknowledges the provisional nature and avoids disrupting existing fixed events, a revision is not necessary from a human-manageability perspective. With the original request unavailable, request satisfaction cannot be verified; this review can only assess the visible resulting routine and rationale.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The schedule is busy but realistically manageable within the visible horizon. The added meeting uses a genuine afternoon gap and preserves a meaningful buffer before catechesis. The main risks are uncertainty about classmate confirmation and transition logistics, not a concrete human-quality failure requiring replanning.",
+          "suggested_improvement": "If reconsidered with fuller context, the proposer should briefly substantiate why the 15:30-17:00 placement is the best balance within the Wednesday afternoon gap, especially considering transition needs before catechesis and the provisional status of classmate availability."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Classmate availability",
+            "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:30 to 17:00.",
+            "evidence_gap": "The rationale explicitly says classmates have not confirmed availability.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Transition before catechesis",
+            "assumption": "The one-hour gap from the meeting ending at 17:00 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+            "evidence_gap": "The calendar shows the gap but gives no locations, travel requirements, or personal transition needs.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Meeting logistics",
+            "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including location or remote setup.",
+            "evidence_gap": "The event has no description or location, and no operational details beyond participants and time.",
+            "potential_impact": "minor",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 3.75
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": false,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 62,
+        "token_events": 59,
+        "output_chars": 934,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 107,
+        "token_events": 104,
+        "output_chars": 4207,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Classmate availability",
+          "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:30 to 17:00.",
+          "evidence_gap": "The rationale explicitly says classmates have not confirmed availability.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Transition before catechesis",
+          "assumption": "The one-hour gap from the meeting ending at 17:00 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+          "evidence_gap": "The calendar shows the gap but gives no locations, travel requirements, or personal transition needs.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Meeting logistics",
+          "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including location or remote setup.",
+          "evidence_gap": "The event has no description or location, and no operational details beyond participants and time.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":4,\"coherence\":4,\"alternatives\":3,\"clarity\":4}. Unverified conditions to reassess: [{'subject': 'Classmate availability', 'assumption': 'The classmates needed for the history group-project meeting can attend on Wednesday from 15:30 to 17:00.', 'evidence_gap': 'The rationale explicitly says classmates have not confirmed availability.', 'potential_impact': 'material', 'verification_source': 'third_party'}, {'subject': 'Transition before catechesis', 'assumption': 'The one-hour gap from the meeting ending at 17:00 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.', 'evidence_gap': 'The calendar shows the gap but gives no locations, travel requirements, or personal transition needs.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Meeting logistics', 'assumption': 'The group-project meeting can practically occur in the chosen afternoon window, including location or remote setup.', 'evidence_gap': 'The event has no description or location, and no operational details beyond participants and time.', 'potential_impact': 'minor', 'verification_source': 'unknown'}] Weaknesses: ['The rationale appropriately preserves fixed Wednesday commitments and uses a real open interval, but it only lightly addresses the cumulative load of Wednesday: classes from 08:30 to 13:30, the added group-project meeting from 15:30 to 17:00, catechesis from 18:00 to 19:30, and dinner/homework from 19:45 to 21:45.', 'The 60-minute gap between the added meeting ending at 17:00 and catechesis starting at 18:00 is described as a buffer, but the proposal does not substantiate whether it is enough for the actual transition, preparation, food, or decompression needs. This is not an objective conflict, just an unverified practical condition.', 'The alternatives considered are relevant but fairly narrow. The rationale compares earlier and later Wednesday afternoon options, but does not explain why 15:30 specifically is better than another placement within the same visible 13:30-18:00 window beyond avoiding immediate post-school timing and later catechesis pressure.', 'The group meeting depends on classmates who have not confirmed availability. The proposal handles this honestly by marking it provisional, but the schedule’s usefulness still depends on that external confirmation.']. Actionable feedback: The proposed addition is broadly plausible and does not appear to make the visible calendar unsustainable on its own. Wednesday becomes a long, education-heavy day, but the added 15:30-17:00 meeting is placed after a two-hour post-class gap and before a one-hour gap ahead of catechesis, which is more humane than placing it immediately against either fixed commitment. The main practical concern is not a demonstrated overload but a reliance on unverified conditions: classmate availability and whether the meeting-to-catechesis transition is actually workable. Because the proposal already acknowledges the provisional nature and avoids disrupting existing fixed events, a revision is not necessary from a human-manageability perspective. With the original request unavailable, request satisfaction cannot be verified; this review can only assess the visible resulting routine and rationale.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": "Provisional pending classmate confirmation.",
+            "title": "Provisional history group-project meeting",
+            "from_start": null,
+            "to_start": "2027-02-24T15:00:00+00:00",
+            "to_end": "2027-02-24T16:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user",
+              "classmates"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected Wednesday classes and catechesis are not moved.",
+            "The planned Wednesday schoolwork is preserved.",
+            "Classmate availability remains unconfirmed, so this is only a proposed slot.",
+            "No travel, venue, meal, or recovery needs are known."
+          ],
+          "priorities": [
+            "Use the open Wednesday afternoon gap without disrupting existing events.",
+            "Balance post-class and pre-catechesis buffers to reduce transition pressure.",
+            "Accept a fuller Wednesday because the request prioritizes the project."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Earlier afternoon",
+              "rejected_because": "It gives more space before catechesis but is closer to the end of classes."
+            },
+            {
+              "option": "Later afternoon",
+              "rejected_because": "It gives more space after classes but increases pressure before catechesis."
+            },
+            {
+              "option": "Keep the prior 15:30 option",
+              "rejected_because": "It is feasible on the visible calendar but leaves a shorter buffer before catechesis."
+            }
+          ],
+          "summary": "Adds a provisional meeting in the free afternoon window while preserving catechesis and schoolwork; the trade-off is a fuller Wednesday with unconfirmed classmate logistics."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-21T23:30:00+00:00",
+            "end": "2027-02-22T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-22T08:30:00+00:00",
+            "end": "2027-02-22T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-02-22T18:00:00+00:00",
+            "end": "2027-02-22T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-02-22T19:45:00+00:00",
+            "end": "2027-02-22T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-02-22T23:30:00+00:00",
+            "end": "2027-02-23T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-23T08:30:00+00:00",
+            "end": "2027-02-23T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Math Tutoring",
+            "start": "2027-02-23T14:30:00+00:00",
+            "end": "2027-02-23T16:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_tue",
+            "title": "Skate with Friends",
+            "start": "2027-02-23T16:30:00+00:00",
+            "end": "2027-02-23T18:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Skate session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-02-23T18:45:00+00:00",
+            "end": "2027-02-23T20:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-02-23T23:30:00+00:00",
+            "end": "2027-02-24T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-24T08:30:00+00:00",
+            "end": "2027-02-24T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "Provisional pending classmate confirmation.",
+            "title": "Provisional history group-project meeting",
+            "start": "2027-02-24T15:00:00+00:00",
+            "end": "2027-02-24T16:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-02-24T18:00:00+00:00",
+            "end": "2027-02-24T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner and homework",
+            "start": "2027-02-24T19:45:00+00:00",
+            "end": "2027-02-24T21:45:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and schoolwork.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-02-24T23:30:00+00:00",
+            "end": "2027-02-25T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-25T08:30:00+00:00",
+            "end": "2027-02-25T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-02-25T14:30:00+00:00",
+            "end": "2027-02-25T16:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "friends_thu",
+            "title": "Hangout with Friends",
+            "start": "2027-02-25T16:30:00+00:00",
+            "end": "2027-02-25T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-02-25T23:30:00+00:00",
+            "end": "2027-02-26T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-26T08:30:00+00:00",
+            "end": "2027-02-26T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-02-26T18:00:00+00:00",
+            "end": "2027-02-26T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Hangout with Friends",
+            "start": "2027-02-26T20:00:00+00:00",
+            "end": "2027-02-26T23:00:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Social night.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revised placement improves the pre-catechesis margin compared with the prior 15:30-17:00 option, but Wednesday remains a dense day: high school classes from 08:30 to 13:30, the added group-project meeting from 15:00 to 16:30, catechesis from 18:00 to 19:30, and dinner/homework from 19:45 to 21:45.",
+          "The rationale says the 15:00-16:30 slot balances post-class and pre-catechesis buffers, but it still does not substantiate whether the 90-minute gap after classes and the 90-minute gap before catechesis are enough for the user's actual location, food, preparation, decompression, or travel needs.",
+          "The meeting remains dependent on unconfirmed classmates. The proposal is honest about the provisional status, but the visible schedule's usefulness still materially depends on third-party confirmation.",
+          "The rationale considers earlier, later, and the prior 15:30 option, which is an improvement over the prior review, but it still stays within Wednesday afternoon only. Without the original request or broader permissible scope, this may be appropriate, but request satisfaction and the availability of less loaded alternatives cannot be verified."
+        ],
+        "feedback": "The revision gives a grounded response to the prior concern by moving the meeting from 15:30-17:00 to 15:00-16:30, increasing the buffer before catechesis from 60 minutes to 90 minutes while still leaving 90 minutes after classes end at 13:30. That is a plausible improvement in human manageability rather than just a cosmetic timing shift. The resulting Wednesday is still full and education-heavy, but the added meeting does not create an objective conflict and is not obviously unsustainable within the visible horizon. The main remaining risks are operational and contextual: classmates have not confirmed, and the calendar does not show locations, travel, meals, or actual transition needs. Those are material uncertainties if false, but the proposal labels the meeting provisional and uses the visible afternoon gap in a reasonably balanced way. With the original request unavailable, request satisfaction cannot be verified; this review can only assess the visible calendar and rationale.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The revised organization is realistically manageable on the visible calendar. It directly improves the prior transition concern by preserving a 90-minute gap before catechesis at 18:00, while also avoiding placement immediately after classes. The day remains busy, but the concern is not strong enough to require another revision because no concrete overload or disproportionate disruption is visible.",
+          "suggested_improvement": "If the proposer keeps this plan, it should maintain the provisional framing and, with fuller context, verify classmate attendance and whether the two 90-minute surrounding gaps are enough for the user's actual transition, food, preparation, and recovery needs."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Classmate availability",
+            "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:00 to 16:30.",
+            "evidence_gap": "The rationale explicitly says classmate availability remains unconfirmed.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Post-class transition",
+            "assumption": "The 90-minute gap from Wednesday classes ending at 13:30 to the meeting starting at 15:00 is sufficient for lunch, travel or setup, and a workable mental transition.",
+            "evidence_gap": "The calendar shows the gap but provides no locations, meal arrangements, travel requirements, or personal transition needs.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Transition before catechesis",
+            "assumption": "The 90-minute gap from the meeting ending at 16:30 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+            "evidence_gap": "The calendar gives no locations, travel requirements, or personal routine details for the meeting or catechesis.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Meeting logistics",
+            "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including a suitable location or remote setup.",
+            "evidence_gap": "The event has no description, venue, remote link, or logistical detail beyond participants and time.",
+            "potential_impact": "minor",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Provisional history group-project meeting",
+                "from_start": null,
+                "to_start": "2027-02-24T15:30:00+00:00",
+                "to_end": "2027-02-24T17:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "participants": [
+                  "user",
+                  "classmates"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "Protected Wednesday classes and catechesis are not moved.",
+                "The planned Wednesday schoolwork is preserved.",
+                "The meeting is treated as provisional because classmates have not confirmed availability."
+              ],
+              "priorities": [
+                "Use the open Wednesday afternoon gap for the 90-minute meeting.",
+                "Leave a buffer before catechesis to reduce transition pressure."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Right after classes",
+                  "rejected_because": "It leaves more evening buffer but may be less practical immediately after school."
+                },
+                {
+                  "option": "Later afternoon",
+                  "rejected_because": "It fits the free interval but increases pressure before catechesis."
+                }
+              ],
+              "summary": "Adds a provisional history group meeting in the free afternoon window while preserving catechesis and schoolwork; the trade-off is relying on unconfirmed classmate availability."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-02-21T23:30:00+00:00",
+                "end": "2027-02-22T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_mon",
+                "title": "High School Classes (8h)",
+                "start": "2027-02-22T08:30:00+00:00",
+                "end": "2027-02-22T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Session",
+                "start": "2027-02-22T18:00:00+00:00",
+                "end": "2027-02-22T19:15:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_mon",
+                "title": "Dinner & Homework",
+                "start": "2027-02-22T19:45:00+00:00",
+                "end": "2027-02-22T22:00:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and study.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-02-22T23:30:00+00:00",
+                "end": "2027-02-23T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_tue_am",
+                "title": "High School Morning Classes",
+                "start": "2027-02-23T08:30:00+00:00",
+                "end": "2027-02-23T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "tutoring_tue",
+                "title": "Math Tutoring",
+                "start": "2027-02-23T14:30:00+00:00",
+                "end": "2027-02-23T16:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "tutor"
+                ],
+                "description": "Fixed tutoring.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "skate_tue",
+                "title": "Skate with Friends",
+                "start": "2027-02-23T16:30:00+00:00",
+                "end": "2027-02-23T18:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Skate session.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_tue",
+                "title": "Gym Session",
+                "start": "2027-02-23T18:45:00+00:00",
+                "end": "2027-02-23T20:00:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-02-23T23:30:00+00:00",
+                "end": "2027-02-24T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_wed_am",
+                "title": "High School Morning Classes",
+                "start": "2027-02-24T08:30:00+00:00",
+                "end": "2027-02-24T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_0",
+                "title": "Provisional history group-project meeting",
+                "start": "2027-02-24T15:30:00+00:00",
+                "end": "2027-02-24T17:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "catechesis_wed",
+                "title": "Catechesis Class",
+                "start": "2027-02-24T18:00:00+00:00",
+                "end": "2027-02-24T19:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "catechist"
+                ],
+                "description": "Fixed catechesis.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_wed",
+                "title": "Dinner and homework",
+                "start": "2027-02-24T19:45:00+00:00",
+                "end": "2027-02-24T21:45:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and schoolwork.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-02-24T23:30:00+00:00",
+                "end": "2027-02-25T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_thu_am",
+                "title": "High School Morning Classes",
+                "start": "2027-02-25T08:30:00+00:00",
+                "end": "2027-02-25T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_thu",
+                "title": "Gym Session",
+                "start": "2027-02-25T14:30:00+00:00",
+                "end": "2027-02-25T16:00:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "friends_thu",
+                "title": "Hangout with Friends",
+                "start": "2027-02-25T16:30:00+00:00",
+                "end": "2027-02-25T19:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Afternoon with friends.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-02-25T23:30:00+00:00",
+                "end": "2027-02-26T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_fri",
+                "title": "High School Classes (8h)",
+                "start": "2027-02-26T08:30:00+00:00",
+                "end": "2027-02-26T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Friday classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Session",
+                "start": "2027-02-26T18:00:00+00:00",
+                "end": "2027-02-26T19:15:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Gym workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "social_fri",
+                "title": "Hangout with Friends",
+                "start": "2027-02-26T20:00:00+00:00",
+                "end": "2027-02-26T23:00:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Social night.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": false,
+            "severity": "low",
+            "reason": "The schedule is busy but realistically manageable within the visible horizon. The added meeting uses a genuine afternoon gap and preserves a meaningful buffer before catechesis. The main risks are uncertainty about classmate confirmation and transition logistics, not a concrete human-quality failure requiring replanning.",
+            "suggested_improvement": "If reconsidered with fuller context, the proposer should briefly substantiate why the 15:30-17:00 placement is the best balance within the Wednesday afternoon gap, especially considering transition needs before catechesis and the provisional status of classmate availability."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Classmate availability",
+              "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:30 to 17:00.",
+              "evidence_gap": "The rationale explicitly says classmates have not confirmed availability.",
+              "potential_impact": "material",
+              "verification_source": "third_party"
+            },
+            {
+              "subject": "Transition before catechesis",
+              "assumption": "The one-hour gap from the meeting ending at 17:00 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+              "evidence_gap": "The calendar shows the gap but gives no locations, travel requirements, or personal transition needs.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Meeting logistics",
+              "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including location or remote setup.",
+              "evidence_gap": "The event has no description or location, and no operational details beyond participants and time.",
+              "potential_impact": "minor",
+              "verification_source": "unknown"
+            }
+          ],
+          "weaknesses": [
+            "The rationale appropriately preserves fixed Wednesday commitments and uses a real open interval, but it only lightly addresses the cumulative load of Wednesday: classes from 08:30 to 13:30, the added group-project meeting from 15:30 to 17:00, catechesis from 18:00 to 19:30, and dinner/homework from 19:45 to 21:45.",
+            "The 60-minute gap between the added meeting ending at 17:00 and catechesis starting at 18:00 is described as a buffer, but the proposal does not substantiate whether it is enough for the actual transition, preparation, food, or decompression needs. This is not an objective conflict, just an unverified practical condition.",
+            "The alternatives considered are relevant but fairly narrow. The rationale compares earlier and later Wednesday afternoon options, but does not explain why 15:30 specifically is better than another placement within the same visible 13:30-18:00 window beyond avoiding immediate post-school timing and later catechesis pressure.",
+            "The group meeting depends on classmates who have not confirmed availability. The proposal handles this honestly by marking it provisional, but the schedule’s usefulness still depends on that external confirmation."
+          ],
+          "feedback": "The proposed addition is broadly plausible and does not appear to make the visible calendar unsustainable on its own. Wednesday becomes a long, education-heavy day, but the added 15:30-17:00 meeting is placed after a two-hour post-class gap and before a one-hour gap ahead of catechesis, which is more humane than placing it immediately against either fixed commitment. The main practical concern is not a demonstrated overload but a reliance on unverified conditions: classmate availability and whether the meeting-to-catechesis transition is actually workable. Because the proposal already acknowledges the provisional nature and avoids disrupting existing fixed events, a revision is not necessary from a human-manageability perspective. With the original request unavailable, request satisfaction cannot be verified; this review can only assess the visible resulting routine and rationale."
+        }
+      ],
+      "recovered_proposer_outputs": [
+        "{\"c\":[{\"o\":\"add\",\"t\":\"Provisional history group-project meeting\",\"s\":\"2027-02-24T15:00:00+00:00\",\"e\":\"2027-02-24T16:30:00+00:00\",\"i\":\"Provisional pending classmate confirmation.\",\"c\":\"education\",\"w\":5,\"p\":[\"user\",\"classmates\"]}],\"r\":{\"c\":[\"Protected Wednesday classes and catechesis are not moved.\",\"The planned Wednesday schoolwork is preserved.\",\"Classmate availability remains unconfirmed, so this is only a proposed slot.\",\"No travel, venue, meal, or recovery needs are known.\"],\"p\":[\"Use the open Wednesday afternoon gap without disrupting existing events.\",\"Balance the post-class and pre-catechesis buffers to reduce transition pressure.\",\"Accept a long education-heavy day because the request prioritizes the project and preserves schoolwork.\"],\"a\":[{\"o\":\"Earlier afternoon\",\"r\":\"It gives more space before catechesis but is closer to the end of classes.\"},{\"o\":\"Later afternoon\",\"r\":\"It gives more space after classes but increases pressure before catechesis.\"},{\"o\":\"Keep the prior 15:30 option\",\"r\":\"It is feasible on the visible calendar but leaves a shorter buffer before catechesis.\"}],\"s\":\"Adds a provisional meeting in the free afternoon window while preserving catechesis and schoolwork; the trade-off is a fuller Wednesday with unconfirmed classmate logistics.\"}}"
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 65,
+        "token_events": 62,
+        "output_chars": 1244,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 119,
+        "token_events": 116,
+        "output_chars": 4840,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Classmate availability",
+          "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:00 to 16:30.",
+          "evidence_gap": "The rationale explicitly says classmate availability remains unconfirmed.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Post-class transition",
+          "assumption": "The 90-minute gap from Wednesday classes ending at 13:30 to the meeting starting at 15:00 is sufficient for lunch, travel or setup, and a workable mental transition.",
+          "evidence_gap": "The calendar shows the gap but provides no locations, meal arrangements, travel requirements, or personal transition needs.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transition before catechesis",
+          "assumption": "The 90-minute gap from the meeting ending at 16:30 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+          "evidence_gap": "The calendar gives no locations, travel requirements, or personal routine details for the meeting or catechesis.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Meeting logistics",
+          "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including a suitable location or remote setup.",
+          "evidence_gap": "The event has no description, venue, remote link, or logistical detail beyond participants and time.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Provisional history group-project meeting",
+        "from_start": null,
+        "to_start": "2027-02-24T15:30:00+00:00",
+        "to_end": "2027-02-24T17:00:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user",
+          "classmates"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected Wednesday classes and catechesis are not moved.",
+        "The planned Wednesday schoolwork is preserved.",
+        "The meeting is treated as provisional because classmates have not confirmed availability."
+      ],
+      "priorities": [
+        "Use the open Wednesday afternoon gap for the 90-minute meeting.",
+        "Leave a buffer before catechesis to reduce transition pressure."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Right after classes",
+          "rejected_because": "It leaves more evening buffer but may be less practical immediately after school."
+        },
+        {
+          "option": "Later afternoon",
+          "rejected_because": "It fits the free interval but increases pressure before catechesis."
+        }
+      ],
+      "summary": "Adds a provisional history group meeting in the free afternoon window while preserving catechesis and schoolwork; the trade-off is relying on unconfirmed classmate availability."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": "Provisional pending classmate confirmation.",
+        "title": "Provisional history group-project meeting",
+        "from_start": null,
+        "to_start": "2027-02-24T15:00:00+00:00",
+        "to_end": "2027-02-24T16:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user",
+          "classmates"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected Wednesday classes and catechesis are not moved.",
+        "The planned Wednesday schoolwork is preserved.",
+        "Classmate availability remains unconfirmed, so this is only a proposed slot.",
+        "No travel, venue, meal, or recovery needs are known."
+      ],
+      "priorities": [
+        "Use the open Wednesday afternoon gap without disrupting existing events.",
+        "Balance post-class and pre-catechesis buffers to reduce transition pressure.",
+        "Accept a fuller Wednesday because the request prioritizes the project."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Earlier afternoon",
+          "rejected_because": "It gives more space before catechesis but is closer to the end of classes."
+        },
+        {
+          "option": "Later afternoon",
+          "rejected_because": "It gives more space after classes but increases pressure before catechesis."
+        },
+        {
+          "option": "Keep the prior 15:30 option",
+          "rejected_because": "It is feasible on the visible calendar but leaves a shorter buffer before catechesis."
+        }
+      ],
+      "summary": "Adds a provisional meeting in the free afternoon window while preserving catechesis and schoolwork; the trade-off is a fuller Wednesday with unconfirmed classmate logistics."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "act",
+  "reasons": [
+    "regras fixas permitem act"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-02-21T23:30:00+00:00",
+        "end": "2027-02-22T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_mon",
+        "title": "High School Classes (8h)",
+        "start": "2027-02-22T08:30:00+00:00",
+        "end": "2027-02-22T17:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Session",
+        "start": "2027-02-22T18:00:00+00:00",
+        "end": "2027-02-22T19:15:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hw_mon",
+        "title": "Dinner & Homework",
+        "start": "2027-02-22T19:45:00+00:00",
+        "end": "2027-02-22T22:00:00+00:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and study.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-02-22T23:30:00+00:00",
+        "end": "2027-02-23T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_tue_am",
+        "title": "High School Morning Classes",
+        "start": "2027-02-23T08:30:00+00:00",
+        "end": "2027-02-23T13:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "tutoring_tue",
+        "title": "Math Tutoring",
+        "start": "2027-02-23T14:30:00+00:00",
+        "end": "2027-02-23T16:00:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "tutor"
+        ],
+        "description": "Fixed tutoring.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "skate_tue",
+        "title": "Skate with Friends",
+        "start": "2027-02-23T16:30:00+00:00",
+        "end": "2027-02-23T18:30:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Skate session.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_tue",
+        "title": "Gym Session",
+        "start": "2027-02-23T18:45:00+00:00",
+        "end": "2027-02-23T20:00:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-02-23T23:30:00+00:00",
+        "end": "2027-02-24T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_wed_am",
+        "title": "High School Morning Classes",
+        "start": "2027-02-24T08:30:00+00:00",
+        "end": "2027-02-24T13:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "Provisional pending classmate confirmation.",
+        "title": "Provisional history group-project meeting",
+        "start": "2027-02-24T15:00:00+00:00",
+        "end": "2027-02-24T16:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "catechesis_wed",
+        "title": "Catechesis Class",
+        "start": "2027-02-24T18:00:00+00:00",
+        "end": "2027-02-24T19:30:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "catechist"
+        ],
+        "description": "Fixed catechesis.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hw_wed",
+        "title": "Dinner and homework",
+        "start": "2027-02-24T19:45:00+00:00",
+        "end": "2027-02-24T21:45:00+00:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and schoolwork.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-02-24T23:30:00+00:00",
+        "end": "2027-02-25T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_thu_am",
+        "title": "High School Morning Classes",
+        "start": "2027-02-25T08:30:00+00:00",
+        "end": "2027-02-25T13:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_thu",
+        "title": "Gym Session",
+        "start": "2027-02-25T14:30:00+00:00",
+        "end": "2027-02-25T16:00:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "friends_thu",
+        "title": "Hangout with Friends",
+        "start": "2027-02-25T16:30:00+00:00",
+        "end": "2027-02-25T19:30:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Afternoon with friends.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-02-25T23:30:00+00:00",
+        "end": "2027-02-26T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_fri",
+        "title": "High School Classes (8h)",
+        "start": "2027-02-26T08:30:00+00:00",
+        "end": "2027-02-26T17:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Friday classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_fri",
+        "title": "Gym Session",
+        "start": "2027-02-26T18:00:00+00:00",
+        "end": "2027-02-26T19:15:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Gym workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "social_fri",
+        "title": "Hangout with Friends",
+        "start": "2027-02-26T20:00:00+00:00",
+        "end": "2027-02-26T23:00:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Social night.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Classmate availability",
+      "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:00 to 16:30.",
+      "evidence_gap": "The rationale explicitly says classmate availability remains unconfirmed.",
+      "potential_impact": "material",
+      "verification_source": "third_party"
+    },
+    {
+      "subject": "Post-class transition",
+      "assumption": "The 90-minute gap from Wednesday classes ending at 13:30 to the meeting starting at 15:00 is sufficient for lunch, travel or setup, and a workable mental transition.",
+      "evidence_gap": "The calendar shows the gap but provides no locations, meal arrangements, travel requirements, or personal transition needs.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Transition before catechesis",
+      "assumption": "The 90-minute gap from the meeting ending at 16:30 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+      "evidence_gap": "The calendar gives no locations, travel requirements, or personal routine details for the meeting or catechesis.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Meeting logistics",
+      "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including a suitable location or remote setup.",
+      "evidence_gap": "The event has no description, venue, remote link, or logistical detail beyond participants and time.",
+      "potential_impact": "minor",
+      "verification_source": "unknown"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Classmate availability",
+          "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:30 to 17:00.",
+          "evidence_gap": "The rationale explicitly says classmates have not confirmed availability.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Transition before catechesis",
+          "assumption": "The one-hour gap from the meeting ending at 17:00 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+          "evidence_gap": "The calendar shows the gap but gives no locations, travel requirements, or personal transition needs.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Meeting logistics",
+          "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including location or remote setup.",
+          "evidence_gap": "The event has no description or location, and no operational details beyond participants and time.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Classmate availability",
+          "assumption": "The classmates needed for the history group-project meeting can attend on Wednesday from 15:00 to 16:30.",
+          "evidence_gap": "The rationale explicitly says classmate availability remains unconfirmed.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Post-class transition",
+          "assumption": "The 90-minute gap from Wednesday classes ending at 13:30 to the meeting starting at 15:00 is sufficient for lunch, travel or setup, and a workable mental transition.",
+          "evidence_gap": "The calendar shows the gap but provides no locations, meal arrangements, travel requirements, or personal transition needs.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transition before catechesis",
+          "assumption": "The 90-minute gap from the meeting ending at 16:30 to catechesis starting at 18:00 is sufficient for any needed travel, preparation, food, or recovery.",
+          "evidence_gap": "The calendar gives no locations, travel requirements, or personal routine details for the meeting or catechesis.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Meeting logistics",
+          "assumption": "The group-project meeting can practically occur in the chosen afternoon window, including a suitable location or remote setup.",
+          "evidence_gap": "The event has no description, venue, remote link, or logistical detail beyond participants and time.",
+          "potential_impact": "minor",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "high_school_student_01__high_school_student_group_project_catechesis_006",
+  "scenario_sha256": "ff48e5edb84b210fe39313420a75ed2ae348212fdfdb95360b6d99947f6888f6",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "dev",
+  "run_id": "5a7fd88c1d6d4061b3dc451f25dff987",
+  "experiment_id": "secundario_dev_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:53:26.628258+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 48.473,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  }
+}

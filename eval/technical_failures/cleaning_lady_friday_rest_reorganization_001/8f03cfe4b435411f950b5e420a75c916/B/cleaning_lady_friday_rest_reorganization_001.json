@@ -1,0 +1,1291 @@
+{
+  "configuration": "B",
+  "scenario_id": "cleaning_lady_friday_rest_reorganization_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "groceries_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-18T17:00:00+01:00",
+            "to_end": "2027-05-18T18:30:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "chores_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-05-19T17:00:00+01:00",
+            "to_end": "2027-05-19T17:45:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Client work and school routines are protected and unchanged.",
+            "Only flexible household events are moved.",
+            "Friday afternoon is kept clear after lunch until school pickup.",
+            "Calendar slots are free, but shop hours and travel time are unknown."
+          ],
+          "priorities": [
+            "Use early evening slots to avoid late chores.",
+            "Split tasks across two days to reduce pressure on one evening."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move both to Monday 17:00-19:15",
+              "rejected_because": "Feasible on the calendar but more compressed and later than needed."
+            },
+            {
+              "option": "Move both to Thursday evening",
+              "rejected_because": "Keeps tasks near Friday but leaves less buffer if shopping takes longer."
+            }
+          ],
+          "summary": "Moves groceries to Tuesday and chores to Wednesday, trading two short early-evening tasks for a clear Friday rest block."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-16T23:00:00+01:00",
+            "end": "2027-05-17T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_mon",
+            "title": "School Drop-off",
+            "start": "2027-05-17T08:00:00+01:00",
+            "end": "2027-05-17T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_mon",
+            "title": "Cleaning: Client A",
+            "start": "2027-05-17T09:00:00+01:00",
+            "end": "2027-05-17T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch",
+            "start": "2027-05-17T13:00:00+01:00",
+            "end": "2027-05-17T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_mon_pm",
+            "title": "Cleaning: Client B",
+            "start": "2027-05-17T14:30:00+01:00",
+            "end": "2027-05-17T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_mon",
+            "title": "School Pick-up",
+            "start": "2027-05-17T16:30:00+01:00",
+            "end": "2027-05-17T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-17T23:00:00+01:00",
+            "end": "2027-05-18T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_tue",
+            "title": "School Drop-off",
+            "start": "2027-05-18T08:00:00+01:00",
+            "end": "2027-05-18T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_tue",
+            "title": "Cleaning: Client C",
+            "start": "2027-05-18T09:00:00+01:00",
+            "end": "2027-05-18T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch",
+            "start": "2027-05-18T13:00:00+01:00",
+            "end": "2027-05-18T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_tue_pm",
+            "title": "Cleaning: Client D",
+            "start": "2027-05-18T14:30:00+01:00",
+            "end": "2027-05-18T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_tue",
+            "title": "School Pick-up",
+            "start": "2027-05-18T16:30:00+01:00",
+            "end": "2027-05-18T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "groceries_fri",
+            "title": "Weekly grocery shopping",
+            "start": "2027-05-18T17:00:00+01:00",
+            "end": "2027-05-18T18:30:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Weekly grocery shopping.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-18T23:00:00+01:00",
+            "end": "2027-05-19T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_wed",
+            "title": "School Drop-off",
+            "start": "2027-05-19T08:00:00+01:00",
+            "end": "2027-05-19T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_wed",
+            "title": "Client M morning cleaning",
+            "start": "2027-05-19T09:00:00+01:00",
+            "end": "2027-05-19T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch",
+            "start": "2027-05-19T13:00:00+01:00",
+            "end": "2027-05-19T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_wed_pm",
+            "title": "Cleaning: Client E",
+            "start": "2027-05-19T14:30:00+01:00",
+            "end": "2027-05-19T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_wed",
+            "title": "School Pick-up",
+            "start": "2027-05-19T16:30:00+01:00",
+            "end": "2027-05-19T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "chores_fri",
+            "title": "Laundry and household chores",
+            "start": "2027-05-19T17:00:00+01:00",
+            "end": "2027-05-19T17:45:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Laundry and household chores.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-19T23:00:00+01:00",
+            "end": "2027-05-20T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_thu",
+            "title": "School Drop-off",
+            "start": "2027-05-20T08:00:00+01:00",
+            "end": "2027-05-20T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_thu",
+            "title": "Cleaning: Client F",
+            "start": "2027-05-20T09:00:00+01:00",
+            "end": "2027-05-20T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch",
+            "start": "2027-05-20T13:00:00+01:00",
+            "end": "2027-05-20T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_thu_pm",
+            "title": "Cleaning: Client G",
+            "start": "2027-05-20T14:30:00+01:00",
+            "end": "2027-05-20T16:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_thu",
+            "title": "School Pick-up",
+            "start": "2027-05-20T16:30:00+01:00",
+            "end": "2027-05-20T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-20T23:00:00+01:00",
+            "end": "2027-05-21T07:00:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Protected sleep block.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_drop_fri",
+            "title": "School Drop-off",
+            "start": "2027-05-21T08:00:00+01:00",
+            "end": "2027-05-21T08:30:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School drop-off.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "clean_fri",
+            "title": "Cleaning: Client H",
+            "start": "2027-05-21T09:00:00+01:00",
+            "end": "2027-05-21T13:00:00+01:00",
+            "category": "work",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Morning cleaning.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_fri",
+            "title": "Lunch",
+            "start": "2027-05-21T13:00:00+01:00",
+            "end": "2027-05-21T14:00:00+01:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "school_pick_fri",
+            "title": "School Pick-up",
+            "start": "2027-05-21T16:30:00+01:00",
+            "end": "2027-05-21T17:00:00+01:00",
+            "category": "family",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "child"
+            ],
+            "description": "School pickup.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": null,
+      "acceptance_policy": null,
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 66,
+        "token_events": 63,
+        "output_chars": 937,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      }
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "groceries_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-18T17:00:00+01:00",
+        "to_end": "2027-05-18T18:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "chores_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-19T17:00:00+01:00",
+        "to_end": "2027-05-19T17:45:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Client work and school routines are protected and unchanged.",
+        "Only flexible household events are moved.",
+        "Friday afternoon is kept clear after lunch until school pickup.",
+        "Calendar slots are free, but shop hours and travel time are unknown."
+      ],
+      "priorities": [
+        "Use early evening slots to avoid late chores.",
+        "Split tasks across two days to reduce pressure on one evening."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move both to Monday 17:00-19:15",
+          "rejected_because": "Feasible on the calendar but more compressed and later than needed."
+        },
+        {
+          "option": "Move both to Thursday evening",
+          "rejected_because": "Keeps tasks near Friday but leaves less buffer if shopping takes longer."
+        }
+      ],
+      "summary": "Moves groceries to Tuesday and chores to Wednesday, trading two short early-evening tasks for a clear Friday rest block."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "groceries_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-18T17:00:00+01:00",
+        "to_end": "2027-05-18T18:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "chores_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-19T17:00:00+01:00",
+        "to_end": "2027-05-19T17:45:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Client work and school routines are protected and unchanged.",
+        "Only flexible household events are moved.",
+        "Friday afternoon is kept clear after lunch until school pickup.",
+        "Calendar slots are free, but shop hours and travel time are unknown."
+      ],
+      "priorities": [
+        "Use early evening slots to avoid late chores.",
+        "Split tasks across two days to reduce pressure on one evening."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move both to Monday 17:00-19:15",
+          "rejected_because": "Feasible on the calendar but more compressed and later than needed."
+        },
+        {
+          "option": "Move both to Thursday evening",
+          "rejected_because": "Keeps tasks near Friday but leaves less buffer if shopping takes longer."
+        }
+      ],
+      "summary": "Moves groceries to Tuesday and chores to Wednesday, trading two short early-evening tasks for a clear Friday rest block."
+    }
+  },
+  "final_score": null,
+  "refinements": 0,
+  "critic_accepted": false,
+  "decision": null,
+  "reasons": [],
+  "status": "critic_error",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-05-16T23:00:00+01:00",
+        "end": "2027-05-17T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_mon",
+        "title": "School Drop-off",
+        "start": "2027-05-17T08:00:00+01:00",
+        "end": "2027-05-17T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_mon",
+        "title": "Cleaning: Client A",
+        "start": "2027-05-17T09:00:00+01:00",
+        "end": "2027-05-17T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch",
+        "start": "2027-05-17T13:00:00+01:00",
+        "end": "2027-05-17T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_mon_pm",
+        "title": "Cleaning: Client B",
+        "start": "2027-05-17T14:30:00+01:00",
+        "end": "2027-05-17T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_mon",
+        "title": "School Pick-up",
+        "start": "2027-05-17T16:30:00+01:00",
+        "end": "2027-05-17T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-05-17T23:00:00+01:00",
+        "end": "2027-05-18T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_tue",
+        "title": "School Drop-off",
+        "start": "2027-05-18T08:00:00+01:00",
+        "end": "2027-05-18T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_tue",
+        "title": "Cleaning: Client C",
+        "start": "2027-05-18T09:00:00+01:00",
+        "end": "2027-05-18T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch",
+        "start": "2027-05-18T13:00:00+01:00",
+        "end": "2027-05-18T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_tue_pm",
+        "title": "Cleaning: Client D",
+        "start": "2027-05-18T14:30:00+01:00",
+        "end": "2027-05-18T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_tue",
+        "title": "School Pick-up",
+        "start": "2027-05-18T16:30:00+01:00",
+        "end": "2027-05-18T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "groceries_fri",
+        "title": "Weekly grocery shopping",
+        "start": "2027-05-18T17:00:00+01:00",
+        "end": "2027-05-18T18:30:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Weekly grocery shopping.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-05-18T23:00:00+01:00",
+        "end": "2027-05-19T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_wed",
+        "title": "School Drop-off",
+        "start": "2027-05-19T08:00:00+01:00",
+        "end": "2027-05-19T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_wed",
+        "title": "Client M morning cleaning",
+        "start": "2027-05-19T09:00:00+01:00",
+        "end": "2027-05-19T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch",
+        "start": "2027-05-19T13:00:00+01:00",
+        "end": "2027-05-19T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_wed_pm",
+        "title": "Cleaning: Client E",
+        "start": "2027-05-19T14:30:00+01:00",
+        "end": "2027-05-19T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_wed",
+        "title": "School Pick-up",
+        "start": "2027-05-19T16:30:00+01:00",
+        "end": "2027-05-19T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "chores_fri",
+        "title": "Laundry and household chores",
+        "start": "2027-05-19T17:00:00+01:00",
+        "end": "2027-05-19T17:45:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Laundry and household chores.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-05-19T23:00:00+01:00",
+        "end": "2027-05-20T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_thu",
+        "title": "School Drop-off",
+        "start": "2027-05-20T08:00:00+01:00",
+        "end": "2027-05-20T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_thu",
+        "title": "Cleaning: Client F",
+        "start": "2027-05-20T09:00:00+01:00",
+        "end": "2027-05-20T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_thu",
+        "title": "Lunch",
+        "start": "2027-05-20T13:00:00+01:00",
+        "end": "2027-05-20T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_thu_pm",
+        "title": "Cleaning: Client G",
+        "start": "2027-05-20T14:30:00+01:00",
+        "end": "2027-05-20T16:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_thu",
+        "title": "School Pick-up",
+        "start": "2027-05-20T16:30:00+01:00",
+        "end": "2027-05-20T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-05-20T23:00:00+01:00",
+        "end": "2027-05-21T07:00:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Protected sleep block.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_drop_fri",
+        "title": "School Drop-off",
+        "start": "2027-05-21T08:00:00+01:00",
+        "end": "2027-05-21T08:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School drop-off.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "clean_fri",
+        "title": "Cleaning: Client H",
+        "start": "2027-05-21T09:00:00+01:00",
+        "end": "2027-05-21T13:00:00+01:00",
+        "category": "work",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Morning cleaning.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_fri",
+        "title": "Lunch",
+        "start": "2027-05-21T13:00:00+01:00",
+        "end": "2027-05-21T14:00:00+01:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "school_pick_fri",
+        "title": "School Pick-up",
+        "start": "2027-05-21T16:30:00+01:00",
+        "end": "2027-05-21T17:00:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "child"
+        ],
+        "description": "School pickup.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": null,
+  "uncertainty_history": [],
+  "schema_version": "2.0",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_friday_rest_reorganization_001",
+  "scenario_sha256": "a883929aadf261fa8819be579f91782cad9b46aa823f943faf401412fb07af35",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "test",
+  "run_id": "8f03cfe4b435411f950b5e420a75c916",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T00:42:05.003926+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "error": "IAedu rate limit: Rate limit reached (429)",
+  "error_stage": "critic",
+  "safe_action": "no_autonomous_action",
+  "llm_diagnostics": {
+    "classification": "retry_exhausted",
+    "attempts": [
+      {
+        "source": "stream_event",
+        "http_status": 200,
+        "detail": "Rate limit reached (429)",
+        "headers": {},
+        "retry_after_seconds": null,
+        "limit_kind": "unspecified",
+        "quota_exhausted": false,
+        "attempt": 1
+      }
+    ]
+  },
+  "rate_limit_diagnostics": {
+    "classification": "retry_exhausted",
+    "attempts": [
+      {
+        "source": "stream_event",
+        "http_status": 200,
+        "detail": "Rate limit reached (429)",
+        "headers": {},
+        "retry_after_seconds": null,
+        "limit_kind": "unspecified",
+        "quota_exhausted": false,
+        "attempt": 1
+      }
+    ]
+  },
+  "seconds": 11.594,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "artifact_type": "technical_failure",
+  "active_run": false
+}

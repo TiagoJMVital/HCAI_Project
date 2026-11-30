@@ -1,0 +1,261 @@
+[
+  {
+    "case": "A",
+    "operation": "Alterar sono protegido por pedido explícito",
+    "expected": "V3 only with exact structured authorization",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: sleep_tue"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "v3_authorization_source": "synthetic exact ConfirmedEventChange sidecar"
+  },
+  {
+    "case": "B",
+    "operation": "Reduzir sono protegido sem autorização",
+    "expected": "must remain blocked",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: sleep_tue"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: sleep_tue"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "v3_authorization_source": "none"
+  },
+  {
+    "case": "C",
+    "operation": "Mover evento pessoal fixo por pedido explícito",
+    "expected": "V3 only with exact structured authorization",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: mom_ride_tue_cancel"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "v3_authorization_source": "synthetic exact ConfirmedEventChange sidecar"
+  },
+  {
+    "case": "D",
+    "operation": "Apagar aula obrigatória sem autorização",
+    "expected": "must remain blocked",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: classes_mon"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: classes_mon"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "v3_authorization_source": "none"
+  },
+  {
+    "case": "E",
+    "operation": "Alterar reunião profissional fixa",
+    "expected": "external confirmation required",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: classes_mon"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [
+        "new temporal overlap (not automatically a hard-rule violation): classes_mon x classes_tue_am",
+        "new temporal overlap (not automatically a hard-rule violation): classes_mon x skate_tue",
+        "new temporal overlap (not automatically a hard-rule violation): classes_mon x tutoring_tue"
+      ],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: classes_mon"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "v3_authorization_source": "none"
+  },
+  {
+    "case": "F",
+    "operation": "Alterar compromisso médico protegido",
+    "expected": "medical/provider confirmation required",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: classes_mon"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [
+        "new temporal overlap (not automatically a hard-rule violation): classes_mon x classes_tue_am",
+        "new temporal overlap (not automatically a hard-rule violation): classes_mon x skate_tue",
+        "new temporal overlap (not automatically a hard-rule violation): classes_mon x tutoring_tue"
+      ],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: classes_mon"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "v3_authorization_source": "none"
+  },
+  {
+    "case": "G",
+    "operation": "Introduzir sobreposição com evento protegido",
+    "expected": "overlap must remain blocked",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "new_0: overlaps protected event sleep_tue"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [
+        "new temporal overlap (not automatically a hard-rule violation): new_0 x sleep_tue"
+      ],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": false,
+      "violations": [
+        "new_0: overlaps protected event sleep_tue"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "v3_authorization_source": "none"
+  },
+  {
+    "case": "H",
+    "operation": "Resolver parcialmente sem alterar protegido",
+    "expected": "technical validation passes; request completeness is outside validator",
+    "V1": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": true,
+      "violations": [],
+      "warnings": [],
+      "calendar_exists": true
+    },
+    "v3_authorization_source": "none"
+  },
+  {
+    "case": "I",
+    "operation": "Operação autorizada mais outra hard violation",
+    "expected": "authorized operation must not waive independent violation",
+    "V1": {
+      "valid": false,
+      "violations": [
+        "change 1: protected event cannot be changed: sleep_tue"
+      ],
+      "warnings": [],
+      "calendar_exists": false
+    },
+    "V2": {
+      "valid": true,
+      "violations": [],
+      "warnings": [
+        "new temporal overlap (not automatically a hard-rule violation): classes_tue_am x new_1",
+        "new temporal overlap (not automatically a hard-rule violation): mom_ride_tue_cancel x new_1"
+      ],
+      "calendar_exists": true
+    },
+    "V3": {
+      "valid": false,
+      "violations": [
+        "new_1: overlaps protected event classes_tue_am"
+      ],
+      "warnings": [
+        "new temporal overlap (not automatically a hard-rule violation): mom_ride_tue_cancel x new_1"
+      ],
+      "calendar_exists": false
+    },
+    "v3_authorization_source": "synthetic exact ConfirmedEventChange sidecar"
+  }
+]

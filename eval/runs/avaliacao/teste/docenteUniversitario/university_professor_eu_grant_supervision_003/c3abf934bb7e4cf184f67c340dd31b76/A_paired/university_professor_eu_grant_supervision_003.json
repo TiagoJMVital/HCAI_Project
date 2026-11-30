@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_eu_grant_supervision_003",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_eu_grant_supervision_003",
+  "split": "test",
+  "run_id": "c3abf934bb7e4cf184f67c340dd31b76",
+  "generated_at": "2026-11-29T23:13:30.661419+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_eu_grant_supervision_003/c3abf934bb7e4cf184f67c340dd31b76/B/university_professor_eu_grant_supervision_003.json",
+  "source_b_sha256": "fa7fa488dacba73289fb884a340d5187ac0552c21bb18ca8e41e7327aaac7aac",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "lunch_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-17T13:00:00+00:00",
+        "to_end": "2027-03-17T13:45:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "research_wed_pm",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-17T13:45:00+00:00",
+        "to_end": "2027-03-17T15:15:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Grade problem sets",
+        "from_start": null,
+        "to_start": "2027-03-17T15:15:00+00:00",
+        "to_end": "2027-03-17T16:30:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The mandatory EU review remains protected and unchanged.",
+        "Protected sleep remains unchanged, so the plan does not trade against sleep.",
+        "The existing lunch and follow-up overlap must be resolved to keep a real lunch break.",
+        "The follow-up has research-team participants, so its new time has external availability uncertainty."
+      ],
+      "priorities": [
+        "Keep lunch immediately after the review before afternoon work.",
+        "Use the last free afternoon block for grading before the gym commute.",
+        "Preserve the gym commute, workout, dinner and evening sequence."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep the follow-up unchanged",
+          "rejected_because": "This leaves lunch conflicting with the meeting and makes the day less balanced."
+        },
+        {
+          "option": "Move the gym later",
+          "rejected_because": "This is unnecessary and would push dinner later."
+        },
+        {
+          "option": "Grade after dinner",
+          "rejected_because": "This would be closer to sleep and less balanced than using the afternoon slot."
+        }
+      ],
+      "summary": "Moves the follow-up slightly later to protect lunch and creates a 75-minute grading block before the existing gym commute, preserving dinner and sleep."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (research_wed_pm, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

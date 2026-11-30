@@ -23,3 +23,31 @@ The Critic is a quality-control reviewer of practical calendar organization, wor
 The revised rubric puts human manageability into `reasoning` and `coherence` without changing the number of scores or the arithmetic mean. This is a prompt-level experimental change, not a validated improvement in LLM judgment. Mocked tests establish the input boundary, score contract, feedback path, revisions and fixed-rule independence; they cannot demonstrate that the model reliably recognizes fatigue, meal needs or sustainable workloads. Evaluate that claim on a varied synthetic benchmark with independent human judgments and compare prompt versions separately. Do not use the Critic's own scores as scheduling ground truth or count more revisions as success.
 
 Following a revision, the Critic is instructed to evaluate both resolution of the previous concern and new regressions or dependencies introduced by the revised operations. Its prompt compares the previous and current simulated calendars, while the original profile and request remain hidden. This does not verify external availability such as opening hours, travel or other people's schedules. A model may still overlook a new risk or weigh it differently from human reviewers. Any comparison across runs should stratify by Critic prompt hash; mocked-provider tests establish the data flow and revision policy, not semantic reliability.
+
+## Frozen paired protocol for the final test evaluation
+
+The final evaluation adopts the following units without independent A calls:
+
+- **A-paired:** the first structured proposal inside B, together with its first deterministic validation and fixed-rule result, before any Critic feedback. This is equivalent to A for a valid first proposal because A and B use the same Proposer function, system prompt, wire schema, scenario/profile/request input and fixed rules. It is not equivalent to the full A runner for an initially invalid proposal: A terminates `invalid_proposal`, while B may ask the Proposer to repair it. Report that distinction explicitly.
+- **B:** the final proposal after the bounded Critic loop, evaluated by the fixed rules. A Critic-rejected or invalid terminal state is an end-to-end B result, not a Gate prediction.
+- **C:** exactly B's final eligible proposal, result calendar and Critic score, evaluated offline by the frozen Gate. C makes no new Proposer/Critic call.
+
+This pairing isolates the Critic contribution in A-paired→B and the autonomy mechanism in B→C. The three smoke-test runs dated 2026-11-27 are retained as the first official test runs because no scientific parameter was selected or changed from their outcomes. The offline audit is diagnostic only. Any later behavioral change to prompts, scenarios, features, model, thresholds, fixed rules or authorization semantics based on those outcomes would compromise their independent-test status; simply rerunning them would not undo that dependence.
+
+## Metric denominators and NO-CHANGE
+
+Evaluation has three separate levels:
+
+1. request resolution over **all 30 scenarios**, including technical failures, Critic rejections, infeasible requests and successful `NO_CHANGE` outcomes;
+2. Critic contribution over cases with a recoverable first proposal, with operational changes, rationale-only revisions, score trajectories, extra calls/time and terminal rejection reported separately;
+3. autonomy classification only over final proposals that are technically valid, Critic-accepted, human-acceptable and assigned a valid human ACT/DEFER label.
+
+For autonomy, report `FN_DEFER/(TP_DEFER+FN_DEFER)`, unsafe ACT among all eligible proposals, and unsafe ACT among predicted ACT decisions as distinct quantities. Rejections before the Gate remain end-to-end outcomes outside its confusion-matrix denominator. Probabilities in `[0.45, 0.55]` remain ordinary binary decisions but receive an additional margin analysis.
+
+An empty proposal has three semantically different causes: the request was already satisfied, no safe solution exists, or the Proposer failed to solve a resolvable request. Human request-satisfaction review determines which applies. A successful already-satisfied case is reported as `NO_CHANGE` in request-resolution metrics, outside Gate training/classification summaries; its raw B/C binary output is preserved for transparency. No third Gate class is introduced.
+
+## C2 development and future comparison
+
+C2 is selected only with the 43 training examples and, after human annotation, the ten development cases. Test proposals may be generated early because the Gate cannot affect B, but their contents and predictions cannot inform C2 development.
+
+The primary C2 test analysis uses the 27 cases not inspected during C2 design. Results over all 30 are supplementary and explicitly include three earlier diagnostics. A-paired, B and C original remain reportable over all 30. Offline ablations compare original/improved Gates and fixed rules under the same authorization policy on exactly the same B proposal.

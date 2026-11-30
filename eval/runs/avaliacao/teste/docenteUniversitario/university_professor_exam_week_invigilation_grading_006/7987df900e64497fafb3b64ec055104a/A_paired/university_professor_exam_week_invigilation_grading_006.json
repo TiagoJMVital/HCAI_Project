@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_exam_week_invigilation_grading_006",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_exam_week_invigilation_grading_006",
+  "split": "test",
+  "run_id": "7987df900e64497fafb3b64ec055104a",
+  "generated_at": "2026-11-29T23:13:31.569713+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_exam_week_invigilation_grading_006/7987df900e64497fafb3b64ec055104a/B/university_professor_exam_week_invigilation_grading_006.json",
+  "source_b_sha256": "83d23f9e731c078a67dc7f5ac2fd1bb8c9d75bd98e247e2a72f8962f280ee513",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "grading_mon",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-03T12:30:00+01:00",
+        "to_end": "2027-05-03T15:15:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Commute: University to Swimming",
+        "from_start": null,
+        "to_start": "2027-05-04T15:30:00+01:00",
+        "to_end": "2027-05-04T16:00:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam Grading Block: Final Review",
+        "from_start": null,
+        "to_start": "2027-05-06T08:30:00+01:00",
+        "to_end": "2027-05-06T12:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected invigilation and Friday grade publication events are unchanged.",
+        "Monday grading is movable and currently conflicts with lunch.",
+        "Tuesday has free time between invigilation and swimming for commute.",
+        "Thursday morning is a free interval suitable for grading.",
+        "Research events with team participants are left unchanged.",
+        "Actual swimming travel time and grading workload are not externally confirmed."
+      ],
+      "priorities": [
+        "Keeps Monday, Tuesday and Wednesday workouts with commute coverage.",
+        "Preserves lunch breaks on each weekday.",
+        "Adds grading capacity before the protected Friday publication block.",
+        "Avoids moving third-party research commitments."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move Tuesday research to add grading",
+          "rejected_because": "Rejected because it affects research team availability without confirmation."
+        },
+        {
+          "option": "Use Wednesday workout time for grading",
+          "rejected_because": "Rejected because workouts are a stated stress-relief preference."
+        },
+        {
+          "option": "Use Friday afternoon for grading",
+          "rejected_because": "Rejected because grades must be published by Friday morning block."
+        }
+      ],
+      "summary": "Plan resolves the Monday lunch overlap, adds Tuesday workout commute coverage, and uses Thursday morning for grading while preserving protected exam duties."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (grading_mon, importância 5)"
+  ],
+  "status": "proposal_ready"
+}

@@ -75,6 +75,16 @@ def week_after(week_start: date, offset: int) -> date:
     return week_start + timedelta(days=7 * offset)
 
 
+def _local_wall_time(value: datetime) -> datetime:
+    """Return a timezone-naive display copy without shifting its wall clock.
+
+    Scenario timestamps already carry the intended local offset.  The weekly
+    grid is indexed by local dates and naive day boundaries, so presentation
+    must consistently discard only ``tzinfo`` rather than convert to UTC.
+    """
+    return value.replace(tzinfo=None) if value.tzinfo is not None else value
+
+
 def _parse_iso_datetime(day: str, clock: str) -> datetime | None:
     try:
         return datetime.fromisoformat(f"{day}T{clock}")
@@ -94,8 +104,8 @@ def _anchored_weekday_date(weekday: int, now: datetime,
     candidate_dates: set[date] = set()
     for event in calendar:
         try:
-            start = datetime.fromisoformat(event["start"])
-            end = datetime.fromisoformat(event["end"])
+            start = _local_wall_time(datetime.fromisoformat(event["start"]))
+            end = _local_wall_time(datetime.fromisoformat(event["end"]))
         except (KeyError, TypeError, ValueError):
             continue
         cursor = start.date()
@@ -122,7 +132,7 @@ def identify_requested_interval(packet: dict) -> Interval | None:
     if re.search(r"\b(?:do not|don't|never|avoid|without)\s+(?:\w+\s+){0,2}"
                  r"(?:clear|free|reserve|schedule|book|add|block)\b", request, re.I):
         return None
-    now = datetime.fromisoformat(packet["now"])
+    now = _local_wall_time(datetime.fromisoformat(packet["now"]))
 
     iso_pattern = (r"\bfrom\s+(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})\s+to\s+"
                    r"(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})\b")
@@ -162,11 +172,11 @@ def identify_requested_interval(packet: dict) -> Interval | None:
 def initial_week(packet: dict, interval: Interval | None) -> date:
     if interval is not None:
         return monday_of(interval.start.date())
-    now = datetime.fromisoformat(packet["now"])
+    now = _local_wall_time(datetime.fromisoformat(packet["now"]))
     starts = []
     for event in packet["calendar"]:
         try:
-            start = datetime.fromisoformat(event["start"])
+            start = _local_wall_time(datetime.fromisoformat(event["start"]))
             if start >= now:
                 starts.append(start)
         except (KeyError, TypeError, ValueError):
@@ -179,10 +189,41 @@ def view_events(calendar: list[dict], *, status_by_id: dict[str, str] | None = N
     result = []
     for raw in calendar:
         result.append(ViewEvent(raw["id"], raw["title"],
-                                datetime.fromisoformat(raw["start"]),
-                                datetime.fromisoformat(raw["end"]),
+                                _local_wall_time(datetime.fromisoformat(raw["start"])),
+                                _local_wall_time(datetime.fromisoformat(raw["end"])),
                                 raw["category"], raw["importance"], raw["fixed"],
                                 status_by_id.get(raw["id"], "unchanged")))
+    return result
+
+
+def comparison_view_events(original_calendar: list[dict],
+                           proposed_calendar: list[dict]) -> list[ViewEvent]:
+    """Build the old annotation UI's visual change overlay from two calendars.
+
+    Active proposed events are marked preserved, moved or added. Deleted events
+    and the former position of moved events are appended as red reference
+    ghosts; they are display-only and do not become part of the proposed state.
+    """
+    before = {raw["id"]: raw for raw in original_calendar}
+    after = {raw["id"]: raw for raw in proposed_calendar}
+    status = {}
+    for event_id, raw in after.items():
+        previous = before.get(event_id)
+        if previous is None:
+            status[event_id] = "added"
+        elif (_local_wall_time(datetime.fromisoformat(raw["start"])),
+              _local_wall_time(datetime.fromisoformat(raw["end"]))) != (
+              _local_wall_time(datetime.fromisoformat(previous["start"])),
+              _local_wall_time(datetime.fromisoformat(previous["end"]))):
+            status[event_id] = "moved"
+        else:
+            status[event_id] = "preserved"
+    result = view_events(proposed_calendar, status_by_id=status)
+    for event_id, raw in before.items():
+        if event_id not in after:
+            result.extend(view_events([raw], status_by_id={event_id: "removed"}))
+        elif status[event_id] == "moved":
+            result.extend(view_events([raw], status_by_id={event_id: "previous_position"}))
     return result
 
 

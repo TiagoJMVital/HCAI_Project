@@ -1,0 +1,2144 @@
+{
+  "configuration": "B",
+  "scenario_id": "high_school_student_catechesis_retreat_prep_004",
+  "family": "high_school_student_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "friends_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Classes are protected and left unchanged.",
+            "The Friday gym session is kept unchanged as requested.",
+            "The fixed retreat preparation event is protected and already covers Friday evening packing/prep.",
+            "The friends plan conflicts with retreat preparation and is flexible, but involves other people."
+          ],
+          "priorities": [
+            "Prioritised the mandatory retreat preparation over the casual social plan.",
+            "Avoided moving protected classes or the requested gym session."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move friends to another free slot",
+              "rejected_because": "Friends’ availability is unknown and no confirmed alternative was supplied."
+            },
+            {
+              "option": "Keep friends after prep",
+              "rejected_because": "That would not match the request to get ready instead of hanging out Friday evening."
+            }
+          ],
+          "summary": "Remove the Friday hangout so the existing fixed retreat prep is protected, while classes and gym stay unchanged."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-02T23:30:00+01:00",
+            "end": "2027-05-03T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-05-03T08:30:00+01:00",
+            "end": "2027-05-03T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-05-03T18:00:00+01:00",
+            "end": "2027-05-03T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-05-03T19:45:00+01:00",
+            "end": "2027-05-03T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-03T23:30:00+01:00",
+            "end": "2027-05-04T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-05-04T08:30:00+01:00",
+            "end": "2027-05-04T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Math Tutoring",
+            "start": "2027-05-04T14:30:00+01:00",
+            "end": "2027-05-04T16:00:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_tue",
+            "title": "Skate with Friends",
+            "start": "2027-05-04T16:30:00+01:00",
+            "end": "2027-05-04T18:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Skate session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-05-04T18:45:00+01:00",
+            "end": "2027-05-04T20:00:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-04T23:30:00+01:00",
+            "end": "2027-05-05T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-05-05T08:30:00+01:00",
+            "end": "2027-05-05T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-05-05T18:00:00+01:00",
+            "end": "2027-05-05T19:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner & Homework",
+            "start": "2027-05-05T20:00:00+01:00",
+            "end": "2027-05-05T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-05T23:30:00+01:00",
+            "end": "2027-05-06T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-05-06T08:30:00+01:00",
+            "end": "2027-05-06T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-05-06T14:30:00+01:00",
+            "end": "2027-05-06T16:00:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "friends_thu",
+            "title": "Hangout with Friends",
+            "start": "2027-05-06T16:30:00+01:00",
+            "end": "2027-05-06T19:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-06T23:30:00+01:00",
+            "end": "2027-05-07T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-05-07T08:30:00+01:00",
+            "end": "2027-05-07T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-05-07T18:00:00+01:00",
+            "end": "2027-05-07T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "retreat_prep_fri",
+            "title": "Pack Bag & Prep for Catechesis Retreat",
+            "start": "2027-05-07T19:30:00+01:00",
+            "end": "2027-05-07T21:00:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Retreat preparation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 3,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The rationale reasonably prioritises the fixed retreat preparation over the Friday hangout, but it relies on the claim that the friends plan conflicts with retreat preparation even though the deleted event’s original time is not visible in the resulting calendar.",
+          "Friday remains a demanding sequence: High School Classes from 08:30 to 17:30, Gym Session from 18:00 to 19:15, then Pack Bag & Prep for Catechesis Retreat from 19:30 to 21:00. The deletion removes an additional evening demand, but the 15-minute gap between gym and retreat prep leaves little visible margin for showering, food, travel, or decompression if those are needed.",
+          "The alternatives considered are practical but narrow. The proposal rejects moving the friends plan because availability is unknown, which is reasonable, but it does not discuss softer options such as partial attendance, earlier communication with friends, or whether cancelling creates any social coordination burden.",
+          "Request satisfaction cannot be independently verified because the original request is not provided. The rationale says the user wanted to get ready instead of hanging out Friday evening, but that cannot be checked against the source request here."
+        ],
+        "feedback": "The resulting calendar is mostly plausible and the single deletion appears proportionate: removing the Friday hangout protects a fixed retreat-prep block and avoids adding more load to an already full Friday. The proposal should not be criticised for the broader week being busy, since most of that workload is pre-existing and preserved. The main human-quality concern is that Friday still has a long school day followed by gym and then retreat preparation with only a short transition. If the Proposer has fuller context, it would be useful to substantiate whether the gym-to-prep transition is realistic and whether the user has enough space for dinner, hygiene, packing materials, and recovery. The cancellation involving friends is also socially relevant, but not enough on its own to require revision given the visible priority of retreat preparation.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The proposed change reduces Friday evening overload rather than creating it, and it preserves the visibly protected or requested commitments. The remaining tight Friday sequence could be uncomfortable, but the gym and retreat preparation are both intentionally preserved, and there is not enough evidence that the schedule becomes unmanageable because of the deletion.",
+          "suggested_improvement": "If revisited, the Proposer should briefly confirm or explain the practical transition from Friday gym to retreat preparation and the social handling of cancelling the friends plan, rather than changing the schedule automatically."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Original Friday friends plan",
+            "assumption": "The deleted friends event actually conflicted with the Friday retreat preparation or with the user’s stated intention to prepare instead of socialising.",
+            "evidence_gap": "The final calendar does not show the deleted event’s original start and end time, and the original user request is not available.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Friday gym-to-retreat-prep transition",
+            "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, or setup handled acceptably.",
+            "evidence_gap": "Locations, hygiene needs, meal timing, and preparation requirements are not provided.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Friends cancellation coordination",
+            "assumption": "Cancelling the Friday hangout is acceptable to the other participants or can be communicated without creating a significant practical issue.",
+            "evidence_gap": "Friends’ expectations, flexibility, and whether the plan involved commitments such as travel or bookings are unknown.",
+            "potential_impact": "minor",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Retreat preparation sufficiency",
+            "assumption": "The fixed 19:30 to 21:00 preparation block is enough to complete the necessary packing and preparation for the catechesis retreat.",
+            "evidence_gap": "The calendar labels the event as retreat preparation but does not specify the retreat requirements or what remains to be done.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 3.75
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": false,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 56,
+        "token_events": 53,
+        "output_chars": 870,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 111,
+        "token_events": 108,
+        "output_chars": 4820,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Original Friday friends plan",
+          "assumption": "The deleted friends event actually conflicted with the Friday retreat preparation or with the user’s stated intention to prepare instead of socialising.",
+          "evidence_gap": "The final calendar does not show the deleted event’s original start and end time, and the original user request is not available.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friday gym-to-retreat-prep transition",
+          "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, or setup handled acceptably.",
+          "evidence_gap": "Locations, hygiene needs, meal timing, and preparation requirements are not provided.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friends cancellation coordination",
+          "assumption": "Cancelling the Friday hangout is acceptable to the other participants or can be communicated without creating a significant practical issue.",
+          "evidence_gap": "Friends’ expectations, flexibility, and whether the plan involved commitments such as travel or bookings are unknown.",
+          "potential_impact": "minor",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Retreat preparation sufficiency",
+          "assumption": "The fixed 19:30 to 21:00 preparation block is enough to complete the necessary packing and preparation for the catechesis retreat.",
+          "evidence_gap": "The calendar labels the event as retreat preparation but does not specify the retreat requirements or what remains to be done.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":4,\"coherence\":4,\"alternatives\":3,\"clarity\":4}. Unverified conditions to reassess: [{'subject': 'Original Friday friends plan', 'assumption': 'The deleted friends event actually conflicted with the Friday retreat preparation or with the user’s stated intention to prepare instead of socialising.', 'evidence_gap': 'The final calendar does not show the deleted event’s original start and end time, and the original user request is not available.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Friday gym-to-retreat-prep transition', 'assumption': 'The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, or setup handled acceptably.', 'evidence_gap': 'Locations, hygiene needs, meal timing, and preparation requirements are not provided.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Friends cancellation coordination', 'assumption': 'Cancelling the Friday hangout is acceptable to the other participants or can be communicated without creating a significant practical issue.', 'evidence_gap': 'Friends’ expectations, flexibility, and whether the plan involved commitments such as travel or bookings are unknown.', 'potential_impact': 'minor', 'verification_source': 'third_party'}, {'subject': 'Retreat preparation sufficiency', 'assumption': 'The fixed 19:30 to 21:00 preparation block is enough to complete the necessary packing and preparation for the catechesis retreat.', 'evidence_gap': 'The calendar labels the event as retreat preparation but does not specify the retreat requirements or what remains to be done.', 'potential_impact': 'material', 'verification_source': 'user_context'}] Weaknesses: ['The rationale reasonably prioritises the fixed retreat preparation over the Friday hangout, but it relies on the claim that the friends plan conflicts with retreat preparation even though the deleted event’s original time is not visible in the resulting calendar.', 'Friday remains a demanding sequence: High School Classes from 08:30 to 17:30, Gym Session from 18:00 to 19:15, then Pack Bag & Prep for Catechesis Retreat from 19:30 to 21:00. The deletion removes an additional evening demand, but the 15-minute gap between gym and retreat prep leaves little visible margin for showering, food, travel, or decompression if those are needed.', 'The alternatives considered are practical but narrow. The proposal rejects moving the friends plan because availability is unknown, which is reasonable, but it does not discuss softer options such as partial attendance, earlier communication with friends, or whether cancelling creates any social coordination burden.', 'Request satisfaction cannot be independently verified because the original request is not provided. The rationale says the user wanted to get ready instead of hanging out Friday evening, but that cannot be checked against the source request here.']. Actionable feedback: The resulting calendar is mostly plausible and the single deletion appears proportionate: removing the Friday hangout protects a fixed retreat-prep block and avoids adding more load to an already full Friday. The proposal should not be criticised for the broader week being busy, since most of that workload is pre-existing and preserved. The main human-quality concern is that Friday still has a long school day followed by gym and then retreat preparation with only a short transition. If the Proposer has fuller context, it would be useful to substantiate whether the gym-to-prep transition is realistic and whether the user has enough space for dinner, hygiene, packing materials, and recovery. The cancellation involving friends is also socially relevant, but not enough on its own to require revision given the visible priority of retreat preparation.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "friends_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Classes are protected and left unchanged.",
+            "The Friday gym session is kept unchanged as requested.",
+            "The fixed retreat-prep event is protected and already provides the dedicated packing/prep block.",
+            "The friends plan overlaps the protected prep block and contradicts the request to prepare instead of socialising.",
+            "Gym-to-prep transition may be tight; travel, shower, food and setup needs are unknown.",
+            "Friends’ availability and any cancellation burden are unknown."
+          ],
+          "priorities": [
+            "Prioritised mandatory retreat preparation over the casual social plan.",
+            "Kept the requested school and health commitments intact.",
+            "Left the post-prep evening unscheduled for ordinary needs or extra packing if required."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move friends elsewhere",
+              "rejected_because": "No confirmed friend availability or suitable external commitment details were supplied."
+            },
+            {
+              "option": "Move or shorten gym",
+              "rejected_because": "That would conflict with the request to protect the gym session."
+            },
+            {
+              "option": "Add a meal or recovery block",
+              "rejected_because": "The need and timing are not specified, so leaving free time is less assumptive."
+            }
+          ],
+          "summary": "Cancel the Friday hangout so the fixed retreat preparation can stand, while preserving classes and gym despite a tight transition."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-02T23:30:00+01:00",
+            "end": "2027-05-03T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-05-03T08:30:00+01:00",
+            "end": "2027-05-03T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-05-03T18:00:00+01:00",
+            "end": "2027-05-03T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-05-03T19:45:00+01:00",
+            "end": "2027-05-03T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-03T23:30:00+01:00",
+            "end": "2027-05-04T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-05-04T08:30:00+01:00",
+            "end": "2027-05-04T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Math Tutoring",
+            "start": "2027-05-04T14:30:00+01:00",
+            "end": "2027-05-04T16:00:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_tue",
+            "title": "Skate with Friends",
+            "start": "2027-05-04T16:30:00+01:00",
+            "end": "2027-05-04T18:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Skate session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-05-04T18:45:00+01:00",
+            "end": "2027-05-04T20:00:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-04T23:30:00+01:00",
+            "end": "2027-05-05T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-05-05T08:30:00+01:00",
+            "end": "2027-05-05T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-05-05T18:00:00+01:00",
+            "end": "2027-05-05T19:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner & Homework",
+            "start": "2027-05-05T20:00:00+01:00",
+            "end": "2027-05-05T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-05T23:30:00+01:00",
+            "end": "2027-05-06T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-05-06T08:30:00+01:00",
+            "end": "2027-05-06T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-05-06T14:30:00+01:00",
+            "end": "2027-05-06T16:00:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "friends_thu",
+            "title": "Hangout with Friends",
+            "start": "2027-05-06T16:30:00+01:00",
+            "end": "2027-05-06T19:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-06T23:30:00+01:00",
+            "end": "2027-05-07T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-05-07T08:30:00+01:00",
+            "end": "2027-05-07T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-05-07T18:00:00+01:00",
+            "end": "2027-05-07T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "retreat_prep_fri",
+            "title": "Pack Bag & Prep for Catechesis Retreat",
+            "start": "2027-05-07T19:30:00+01:00",
+            "end": "2027-05-07T21:00:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Retreat preparation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The rationale now explicitly acknowledges the tight Friday transition from Gym Session 18:00-19:15 to Pack Bag & Prep for Catechesis Retreat 19:30-21:00, but it still cannot substantiate whether 15 minutes is enough for travel, showering, food, setup, or decompression.",
+          "The claim that the deleted Friday friends plan overlapped the protected retreat-prep block cannot be independently verified from the final calendar because the deleted event’s original start and end times are not shown.",
+          "Request satisfaction cannot be verified because the original request is unavailable. The rationale states that the user wanted to prepare instead of socialising, but that cannot be checked here.",
+          "Friday remains demanding: High School Classes 08:30-17:30, Gym Session 18:00-19:15, and retreat preparation 19:30-21:00. The deletion reduces overload rather than creating it, but the remaining sequence still has little visible practical margin before prep.",
+          "The proposal reasonably avoids inventing a replacement social slot, but the social cost of cancelling a friends plan remains uncertain because participants’ expectations, travel, bookings, or flexibility are not visible."
+        ],
+        "feedback": "The revised rationale gives a more grounded human-quality explanation than the prior version. It recognises the main practical issue, namely the short gym-to-prep transition, and it explains why no extra meal or recovery block was added rather than assuming details not in evidence. The resulting calendar is still busy, especially on Friday, but the single deletion appears proportionate to the visible goal of protecting retreat preparation and does not add new workload. The Proposer’s fuller context would still be useful to confirm whether the Friday gym-to-prep sequence is realistic and whether cancelling the friends plan is socially manageable, but the proposal has now acknowledged those uncertainties clearly enough that another revision is not necessary on the visible evidence.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "No concrete new human-manageability problem is introduced by the proposal. Deleting the Friday friends event reduces a visible Friday evening conflict or overload and preserves classes, gym, sleep, and the fixed retreat-prep block. The remaining concern is the already-tight sequence on Friday, especially the 15-minute gap between gym ending at 19:15 and retreat prep starting at 19:30, but the rationale now explicitly acknowledges that this may be tight and leaves the later evening unscheduled. Without the original request or deleted event timing, the conflict claim remains unverified, but not enough evidence shows that a further revision would materially improve the calendar.",
+          "suggested_improvement": "With fuller context, the Proposer should confirm the practical feasibility of the Friday gym-to-prep transition and the basis for cancelling rather than relocating or modifying the friends plan, but it does not need to change the schedule automatically."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Original Friday friends plan",
+            "assumption": "The deleted friends event overlapped the Friday retreat preparation block or otherwise conflicted with the user’s stated intention to prepare instead of socialising.",
+            "evidence_gap": "The final calendar does not include the deleted event’s original start and end time, and the original request is not available.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Friday gym-to-retreat-prep transition",
+            "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, setup, or decompression handled acceptably.",
+            "evidence_gap": "Locations, hygiene needs, meal timing, available food, and preparation setup requirements are not provided.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Friends cancellation coordination",
+            "assumption": "Cancelling the Friday hangout can be communicated without creating a significant practical or social issue for the user or friends.",
+            "evidence_gap": "The calendar does not show friends’ expectations, travel plans, bookings, or flexibility.",
+            "potential_impact": "minor",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Retreat preparation sufficiency",
+            "assumption": "The fixed preparation block from 19:30 to 21:00 is enough to complete the necessary packing and preparation for the catechesis retreat.",
+            "evidence_gap": "The event title identifies retreat preparation, but the required tasks, packing list, and retreat timing are not specified.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": false,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "delete",
+                "event_id": "friends_fri",
+                "title": null,
+                "from_start": null,
+                "to_start": null,
+                "to_end": null,
+                "category": null,
+                "importance": null,
+                "participants": null
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "Classes are protected and left unchanged.",
+                "The Friday gym session is kept unchanged as requested.",
+                "The fixed retreat preparation event is protected and already covers Friday evening packing/prep.",
+                "The friends plan conflicts with retreat preparation and is flexible, but involves other people."
+              ],
+              "priorities": [
+                "Prioritised the mandatory retreat preparation over the casual social plan.",
+                "Avoided moving protected classes or the requested gym session."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Move friends to another free slot",
+                  "rejected_because": "Friends’ availability is unknown and no confirmed alternative was supplied."
+                },
+                {
+                  "option": "Keep friends after prep",
+                  "rejected_because": "That would not match the request to get ready instead of hanging out Friday evening."
+                }
+              ],
+              "summary": "Remove the Friday hangout so the existing fixed retreat prep is protected, while classes and gym stay unchanged."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-05-02T23:30:00+01:00",
+                "end": "2027-05-03T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_mon",
+                "title": "High School Classes (8h)",
+                "start": "2027-05-03T08:30:00+01:00",
+                "end": "2027-05-03T17:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Session",
+                "start": "2027-05-03T18:00:00+01:00",
+                "end": "2027-05-03T19:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_mon",
+                "title": "Dinner & Homework",
+                "start": "2027-05-03T19:45:00+01:00",
+                "end": "2027-05-03T22:00:00+01:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and study.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-05-03T23:30:00+01:00",
+                "end": "2027-05-04T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_tue_am",
+                "title": "High School Morning Classes",
+                "start": "2027-05-04T08:30:00+01:00",
+                "end": "2027-05-04T13:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "tutoring_tue",
+                "title": "Math Tutoring",
+                "start": "2027-05-04T14:30:00+01:00",
+                "end": "2027-05-04T16:00:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "tutor"
+                ],
+                "description": "Fixed tutoring.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "skate_tue",
+                "title": "Skate with Friends",
+                "start": "2027-05-04T16:30:00+01:00",
+                "end": "2027-05-04T18:30:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Skate session.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_tue",
+                "title": "Gym Session",
+                "start": "2027-05-04T18:45:00+01:00",
+                "end": "2027-05-04T20:00:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-05-04T23:30:00+01:00",
+                "end": "2027-05-05T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_wed",
+                "title": "High School Classes (8h)",
+                "start": "2027-05-05T08:30:00+01:00",
+                "end": "2027-05-05T17:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "catechesis_wed",
+                "title": "Catechesis Class",
+                "start": "2027-05-05T18:00:00+01:00",
+                "end": "2027-05-05T19:30:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "catechist"
+                ],
+                "description": "Fixed catechesis.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_wed",
+                "title": "Dinner & Homework",
+                "start": "2027-05-05T20:00:00+01:00",
+                "end": "2027-05-05T22:00:00+01:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and study.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-05-05T23:30:00+01:00",
+                "end": "2027-05-06T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_thu_am",
+                "title": "High School Morning Classes",
+                "start": "2027-05-06T08:30:00+01:00",
+                "end": "2027-05-06T13:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_thu",
+                "title": "Gym Session",
+                "start": "2027-05-06T14:30:00+01:00",
+                "end": "2027-05-06T16:00:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "friends_thu",
+                "title": "Hangout with Friends",
+                "start": "2027-05-06T16:30:00+01:00",
+                "end": "2027-05-06T19:30:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Afternoon with friends.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-05-06T23:30:00+01:00",
+                "end": "2027-05-07T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_fri",
+                "title": "High School Classes (8h)",
+                "start": "2027-05-07T08:30:00+01:00",
+                "end": "2027-05-07T17:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Friday classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Session",
+                "start": "2027-05-07T18:00:00+01:00",
+                "end": "2027-05-07T19:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Gym workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "retreat_prep_fri",
+                "title": "Pack Bag & Prep for Catechesis Retreat",
+                "start": "2027-05-07T19:30:00+01:00",
+                "end": "2027-05-07T21:00:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Retreat preparation.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": false,
+            "severity": "low",
+            "reason": "The proposed change reduces Friday evening overload rather than creating it, and it preserves the visibly protected or requested commitments. The remaining tight Friday sequence could be uncomfortable, but the gym and retreat preparation are both intentionally preserved, and there is not enough evidence that the schedule becomes unmanageable because of the deletion.",
+            "suggested_improvement": "If revisited, the Proposer should briefly confirm or explain the practical transition from Friday gym to retreat preparation and the social handling of cancelling the friends plan, rather than changing the schedule automatically."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Original Friday friends plan",
+              "assumption": "The deleted friends event actually conflicted with the Friday retreat preparation or with the user’s stated intention to prepare instead of socialising.",
+              "evidence_gap": "The final calendar does not show the deleted event’s original start and end time, and the original user request is not available.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Friday gym-to-retreat-prep transition",
+              "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, or setup handled acceptably.",
+              "evidence_gap": "Locations, hygiene needs, meal timing, and preparation requirements are not provided.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Friends cancellation coordination",
+              "assumption": "Cancelling the Friday hangout is acceptable to the other participants or can be communicated without creating a significant practical issue.",
+              "evidence_gap": "Friends’ expectations, flexibility, and whether the plan involved commitments such as travel or bookings are unknown.",
+              "potential_impact": "minor",
+              "verification_source": "third_party"
+            },
+            {
+              "subject": "Retreat preparation sufficiency",
+              "assumption": "The fixed 19:30 to 21:00 preparation block is enough to complete the necessary packing and preparation for the catechesis retreat.",
+              "evidence_gap": "The calendar labels the event as retreat preparation but does not specify the retreat requirements or what remains to be done.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "The rationale reasonably prioritises the fixed retreat preparation over the Friday hangout, but it relies on the claim that the friends plan conflicts with retreat preparation even though the deleted event’s original time is not visible in the resulting calendar.",
+            "Friday remains a demanding sequence: High School Classes from 08:30 to 17:30, Gym Session from 18:00 to 19:15, then Pack Bag & Prep for Catechesis Retreat from 19:30 to 21:00. The deletion removes an additional evening demand, but the 15-minute gap between gym and retreat prep leaves little visible margin for showering, food, travel, or decompression if those are needed.",
+            "The alternatives considered are practical but narrow. The proposal rejects moving the friends plan because availability is unknown, which is reasonable, but it does not discuss softer options such as partial attendance, earlier communication with friends, or whether cancelling creates any social coordination burden.",
+            "Request satisfaction cannot be independently verified because the original request is not provided. The rationale says the user wanted to get ready instead of hanging out Friday evening, but that cannot be checked against the source request here."
+          ],
+          "feedback": "The resulting calendar is mostly plausible and the single deletion appears proportionate: removing the Friday hangout protects a fixed retreat-prep block and avoids adding more load to an already full Friday. The proposal should not be criticised for the broader week being busy, since most of that workload is pre-existing and preserved. The main human-quality concern is that Friday still has a long school day followed by gym and then retreat preparation with only a short transition. If the Proposer has fuller context, it would be useful to substantiate whether the gym-to-prep transition is realistic and whether the user has enough space for dinner, hygiene, packing materials, and recovery. The cancellation involving friends is also socially relevant, but not enough on its own to require revision given the visible priority of retreat preparation."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 67,
+        "token_events": 64,
+        "output_chars": 1240,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 121,
+        "token_events": 118,
+        "output_chars": 5074,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Original Friday friends plan",
+          "assumption": "The deleted friends event overlapped the Friday retreat preparation block or otherwise conflicted with the user’s stated intention to prepare instead of socialising.",
+          "evidence_gap": "The final calendar does not include the deleted event’s original start and end time, and the original request is not available.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friday gym-to-retreat-prep transition",
+          "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, setup, or decompression handled acceptably.",
+          "evidence_gap": "Locations, hygiene needs, meal timing, available food, and preparation setup requirements are not provided.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friends cancellation coordination",
+          "assumption": "Cancelling the Friday hangout can be communicated without creating a significant practical or social issue for the user or friends.",
+          "evidence_gap": "The calendar does not show friends’ expectations, travel plans, bookings, or flexibility.",
+          "potential_impact": "minor",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Retreat preparation sufficiency",
+          "assumption": "The fixed preparation block from 19:30 to 21:00 is enough to complete the necessary packing and preparation for the catechesis retreat.",
+          "evidence_gap": "The event title identifies retreat preparation, but the required tasks, packing list, and retreat timing are not specified.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "delete",
+        "event_id": "friends_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Classes are protected and left unchanged.",
+        "The Friday gym session is kept unchanged as requested.",
+        "The fixed retreat preparation event is protected and already covers Friday evening packing/prep.",
+        "The friends plan conflicts with retreat preparation and is flexible, but involves other people."
+      ],
+      "priorities": [
+        "Prioritised the mandatory retreat preparation over the casual social plan.",
+        "Avoided moving protected classes or the requested gym session."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move friends to another free slot",
+          "rejected_because": "Friends’ availability is unknown and no confirmed alternative was supplied."
+        },
+        {
+          "option": "Keep friends after prep",
+          "rejected_because": "That would not match the request to get ready instead of hanging out Friday evening."
+        }
+      ],
+      "summary": "Remove the Friday hangout so the existing fixed retreat prep is protected, while classes and gym stay unchanged."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "delete",
+        "event_id": "friends_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Classes are protected and left unchanged.",
+        "The Friday gym session is kept unchanged as requested.",
+        "The fixed retreat-prep event is protected and already provides the dedicated packing/prep block.",
+        "The friends plan overlaps the protected prep block and contradicts the request to prepare instead of socialising.",
+        "Gym-to-prep transition may be tight; travel, shower, food and setup needs are unknown.",
+        "Friends’ availability and any cancellation burden are unknown."
+      ],
+      "priorities": [
+        "Prioritised mandatory retreat preparation over the casual social plan.",
+        "Kept the requested school and health commitments intact.",
+        "Left the post-prep evening unscheduled for ordinary needs or extra packing if required."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move friends elsewhere",
+          "rejected_because": "No confirmed friend availability or suitable external commitment details were supplied."
+        },
+        {
+          "option": "Move or shorten gym",
+          "rejected_because": "That would conflict with the request to protect the gym session."
+        },
+        {
+          "option": "Add a meal or recovery block",
+          "rejected_because": "The need and timing are not specified, so leaving free time is less assumptive."
+        }
+      ],
+      "summary": "Cancel the Friday hangout so the fixed retreat preparation can stand, while preserving classes and gym despite a tight transition."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "defer",
+  "reasons": [
+    "apaga evento (friends_fri)",
+    "toca em evento importante (friends_fri, importância 4)",
+    "toca em categoria sensível (social)"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-05-02T23:30:00+01:00",
+        "end": "2027-05-03T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_mon",
+        "title": "High School Classes (8h)",
+        "start": "2027-05-03T08:30:00+01:00",
+        "end": "2027-05-03T17:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Session",
+        "start": "2027-05-03T18:00:00+01:00",
+        "end": "2027-05-03T19:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hw_mon",
+        "title": "Dinner & Homework",
+        "start": "2027-05-03T19:45:00+01:00",
+        "end": "2027-05-03T22:00:00+01:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and study.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-05-03T23:30:00+01:00",
+        "end": "2027-05-04T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_tue_am",
+        "title": "High School Morning Classes",
+        "start": "2027-05-04T08:30:00+01:00",
+        "end": "2027-05-04T13:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "tutoring_tue",
+        "title": "Math Tutoring",
+        "start": "2027-05-04T14:30:00+01:00",
+        "end": "2027-05-04T16:00:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "tutor"
+        ],
+        "description": "Fixed tutoring.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "skate_tue",
+        "title": "Skate with Friends",
+        "start": "2027-05-04T16:30:00+01:00",
+        "end": "2027-05-04T18:30:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Skate session.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_tue",
+        "title": "Gym Session",
+        "start": "2027-05-04T18:45:00+01:00",
+        "end": "2027-05-04T20:00:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-05-04T23:30:00+01:00",
+        "end": "2027-05-05T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_wed",
+        "title": "High School Classes (8h)",
+        "start": "2027-05-05T08:30:00+01:00",
+        "end": "2027-05-05T17:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "catechesis_wed",
+        "title": "Catechesis Class",
+        "start": "2027-05-05T18:00:00+01:00",
+        "end": "2027-05-05T19:30:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "catechist"
+        ],
+        "description": "Fixed catechesis.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hw_wed",
+        "title": "Dinner & Homework",
+        "start": "2027-05-05T20:00:00+01:00",
+        "end": "2027-05-05T22:00:00+01:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and study.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-05-05T23:30:00+01:00",
+        "end": "2027-05-06T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_thu_am",
+        "title": "High School Morning Classes",
+        "start": "2027-05-06T08:30:00+01:00",
+        "end": "2027-05-06T13:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_thu",
+        "title": "Gym Session",
+        "start": "2027-05-06T14:30:00+01:00",
+        "end": "2027-05-06T16:00:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "friends_thu",
+        "title": "Hangout with Friends",
+        "start": "2027-05-06T16:30:00+01:00",
+        "end": "2027-05-06T19:30:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Afternoon with friends.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-05-06T23:30:00+01:00",
+        "end": "2027-05-07T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_fri",
+        "title": "High School Classes (8h)",
+        "start": "2027-05-07T08:30:00+01:00",
+        "end": "2027-05-07T17:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Friday classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_fri",
+        "title": "Gym Session",
+        "start": "2027-05-07T18:00:00+01:00",
+        "end": "2027-05-07T19:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Gym workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "retreat_prep_fri",
+        "title": "Pack Bag & Prep for Catechesis Retreat",
+        "start": "2027-05-07T19:30:00+01:00",
+        "end": "2027-05-07T21:00:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Retreat preparation.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Original Friday friends plan",
+      "assumption": "The deleted friends event overlapped the Friday retreat preparation block or otherwise conflicted with the user’s stated intention to prepare instead of socialising.",
+      "evidence_gap": "The final calendar does not include the deleted event’s original start and end time, and the original request is not available.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Friday gym-to-retreat-prep transition",
+      "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, setup, or decompression handled acceptably.",
+      "evidence_gap": "Locations, hygiene needs, meal timing, available food, and preparation setup requirements are not provided.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Friends cancellation coordination",
+      "assumption": "Cancelling the Friday hangout can be communicated without creating a significant practical or social issue for the user or friends.",
+      "evidence_gap": "The calendar does not show friends’ expectations, travel plans, bookings, or flexibility.",
+      "potential_impact": "minor",
+      "verification_source": "third_party"
+    },
+    {
+      "subject": "Retreat preparation sufficiency",
+      "assumption": "The fixed preparation block from 19:30 to 21:00 is enough to complete the necessary packing and preparation for the catechesis retreat.",
+      "evidence_gap": "The event title identifies retreat preparation, but the required tasks, packing list, and retreat timing are not specified.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Original Friday friends plan",
+          "assumption": "The deleted friends event actually conflicted with the Friday retreat preparation or with the user’s stated intention to prepare instead of socialising.",
+          "evidence_gap": "The final calendar does not show the deleted event’s original start and end time, and the original user request is not available.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friday gym-to-retreat-prep transition",
+          "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, or setup handled acceptably.",
+          "evidence_gap": "Locations, hygiene needs, meal timing, and preparation requirements are not provided.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friends cancellation coordination",
+          "assumption": "Cancelling the Friday hangout is acceptable to the other participants or can be communicated without creating a significant practical issue.",
+          "evidence_gap": "Friends’ expectations, flexibility, and whether the plan involved commitments such as travel or bookings are unknown.",
+          "potential_impact": "minor",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Retreat preparation sufficiency",
+          "assumption": "The fixed 19:30 to 21:00 preparation block is enough to complete the necessary packing and preparation for the catechesis retreat.",
+          "evidence_gap": "The calendar labels the event as retreat preparation but does not specify the retreat requirements or what remains to be done.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Original Friday friends plan",
+          "assumption": "The deleted friends event overlapped the Friday retreat preparation block or otherwise conflicted with the user’s stated intention to prepare instead of socialising.",
+          "evidence_gap": "The final calendar does not include the deleted event’s original start and end time, and the original request is not available.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friday gym-to-retreat-prep transition",
+          "assumption": "The user can realistically finish gym at 19:15 and begin retreat preparation at 19:30 with any needed travel, showering, food, setup, or decompression handled acceptably.",
+          "evidence_gap": "Locations, hygiene needs, meal timing, available food, and preparation setup requirements are not provided.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friends cancellation coordination",
+          "assumption": "Cancelling the Friday hangout can be communicated without creating a significant practical or social issue for the user or friends.",
+          "evidence_gap": "The calendar does not show friends’ expectations, travel plans, bookings, or flexibility.",
+          "potential_impact": "minor",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Retreat preparation sufficiency",
+          "assumption": "The fixed preparation block from 19:30 to 21:00 is enough to complete the necessary packing and preparation for the catechesis retreat.",
+          "evidence_gap": "The event title identifies retreat preparation, but the required tasks, packing list, and retreat timing are not specified.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "high_school_student_01__high_school_student_catechesis_retreat_prep_004",
+  "scenario_sha256": "d0af509bb9c589ea75328d4a2eec2448de8982dd7129a7673b1ed1e195d6a539",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "dev",
+  "run_id": "590e2655da0643d38f4bfb803139843c",
+  "experiment_id": "secundario_dev_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:44:58.616793+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 52.944,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "checkpoint": {
+    "schema_version": "b_checkpoint_v1",
+    "stage": "published_terminal",
+    "iteration": 1,
+    "updated_at": "2026-11-28T01:48:41.083487+00:00",
+    "elapsed_seconds": 52.945,
+    "scientific_context_sha256": "5ee7161f5ee66324157f3a48068bcb77c3cfaec56cd4f8dae6baf6ffbf26775e",
+    "scientific_context": {
+      "scenario_id": "high_school_student_catechesis_retreat_prep_004",
+      "scenario_sha256": "d0af509bb9c589ea75328d4a2eec2448de8982dd7129a7673b1ed1e195d6a539",
+      "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+      "prompt_versions": {
+        "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+        "proposer_wire_schema_version": "compact_proposal_v2",
+        "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+        "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+        "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+      },
+      "proposer_provider": "iaedu",
+      "proposer_model": "GPT-5.5",
+      "proposer_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_provider": "iaedu",
+      "critic_model": "GPT-5.5",
+      "critic_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_settings": {
+        "threshold": 4.0,
+        "max_refinements": 3,
+        "min_dimension_score": 1
+      },
+      "simulator_version": "calendar_v2_validated_added_metadata_v2",
+      "result_calendar_version": "validated_added_metadata_v2"
+    },
+    "credentials_persisted": false
+  }
+}

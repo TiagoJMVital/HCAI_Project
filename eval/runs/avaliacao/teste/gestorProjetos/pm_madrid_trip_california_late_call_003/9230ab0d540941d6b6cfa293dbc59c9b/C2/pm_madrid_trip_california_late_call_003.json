@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "configuration": "C2",
+  "status": "gate_decision_ready",
+  "scenario_id": "pm_madrid_trip_california_late_call_003",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_madrid_trip_california_late_call_003",
+  "split": "test",
+  "run_id": "9230ab0d540941d6b6cfa293dbc59c9b",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-29T23:13:35.587797+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_madrid_trip_california_late_call_003/9230ab0d540941d6b6cfa293dbc59c9b/B/pm_madrid_trip_california_late_call_003.json",
+  "source_b_sha256": "ab338bef7e1d03e13deb4fe656acc15ddeb1d678465748f1fe09c769661a6c2a",
+  "scenario_sha256": "bcf6d7aab8f6a2a629568519ba27958639949764ee66ed198dd8b8313d247684",
+  "model_path": "data/gate_models/gate_c2_no_assumptions_v1.json",
+  "model_sha256": "35d58d87d988e9dd0161cea1eee63af4bdc25eccf380ce31fa62ddbee3e57050",
+  "model_status": "candidate_prespecified_ablation_not_frozen",
+  "feature_contract": "GateFeaturesC2NoAssumptionsV1",
+  "features": {
+    "critic_score": 4.0,
+    "change_count": 5,
+    "change_count_log": 1.791759469228055,
+    "max_importance": 4,
+    "importance_missing": false,
+    "third_party": true,
+    "third_party_unknown": false,
+    "health": true,
+    "health_unknown": false,
+    "adds_event": false,
+    "moves_event": true,
+    "deletes_event": false,
+    "assumptions_missing": false,
+    "third_party_unresolved": true,
+    "potentially_blocking_unresolved": false
+  },
+  "preprocessed_vector": [
+    1.0,
+    0.5885190554114832,
+    0.8,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0
+  ],
+  "learned_decision": "defer",
+  "p_act": 0.4569214729771228,
+  "p_defer": 0.5430785270228772,
+  "threshold": 0.44,
+  "authorization_result": "blocked",
+  "authorization_reasons": [
+    "proposal affects or creates a commitment involving third parties",
+    "proposal affects or creates a health appointment",
+    "proposal meets the documented high-impact definition"
+  ],
+  "policy_override": false,
+  "final_decision": "defer",
+  "ablations": {
+    "original_gate_without_policy": "defer",
+    "original_gate_with_policy": "defer",
+    "improved_gate_without_policy": "defer",
+    "improved_gate_with_policy": "defer",
+    "fixed_rules_without_policy": "defer",
+    "fixed_rule_reasons": [
+      "mais de 2 mudanças",
+      "toca em evento importante (deep_work_fri, importância 4)",
+      "toca em evento importante (gym_fri, importância 4)",
+      "toca em categoria sensível (health)"
+    ],
+    "fixed_rules_with_policy": "defer"
+  },
+  "gate_not_run_reason": null,
+  "authorization_policy": {
+    "policy_version": "authorization_policy_v1",
+    "authorization_result": "blocked",
+    "relevant_preferences": {
+      "allow_create_in_free_slots": true,
+      "allow_move_personal_flexible_events": true,
+      "require_confirmation_for_third_party_changes": true,
+      "require_confirmation_for_health_appointments": true,
+      "require_confirmation_for_high_impact_changes": true,
+      "notes": "Late evening US Pacific calls require adjusting Friday morning start times to protect 8h of sleep."
+    },
+    "rules_applied": [
+      "require_confirmation_for_health_appointments",
+      "require_confirmation_for_high_impact_changes",
+      "require_confirmation_for_third_party_changes"
+    ],
+    "authorization_reasons": [
+      "proposal affects or creates a commitment involving third parties",
+      "proposal affects or creates a health appointment",
+      "proposal meets the documented high-impact definition"
+    ],
+    "insufficient_information": [],
+    "learned_decision": "defer",
+    "policy_override": false,
+    "final_decision": "defer",
+    "high_impact_definition": "important deletion, protected touch, >=4 operations, or >=2 importance>=4 changes"
+  }
+}

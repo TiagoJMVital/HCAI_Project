@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_new_client_school_conflict_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_new_client_school_conflict_001",
+  "split": "test",
+  "run_id": "2f0e059418be4dac96cfcec49c29d827",
+  "generated_at": "2026-11-29T23:13:23.139545+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_new_client_school_conflict_001/2f0e059418be4dac96cfcec49c29d827/B/cleaning_lady_new_client_school_conflict_001.json",
+  "source_b_sha256": "867e32d879dcac98716551c86f2f07d3331230237e620f51e17c877a1dc2fb97",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "clean_wed_pm",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-17T13:30:00+00:00",
+        "to_end": "2027-02-17T15:00:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "lunch_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-17T18:30:00+00:00",
+        "to_end": "2027-02-17T19:30:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Deep Cleaning: New Client",
+        "from_start": null,
+        "to_start": "2027-02-17T15:00:00+00:00",
+        "to_end": "2027-02-17T18:00:00+00:00",
+        "category": "work",
+        "importance": 4,
+        "participants": [
+          "user",
+          "new cleaning client"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Carpool Pickup and Childcare",
+        "from_start": null,
+        "to_start": "2027-02-17T16:30:00+00:00",
+        "to_end": "2027-02-17T18:30:00+00:00",
+        "category": "family",
+        "importance": 5,
+        "participants": [
+          "child",
+          "classmate's mother"
+        ]
+      },
+      {
+        "type": "delete",
+        "event_id": "school_pick_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected pickup is replaced only because a specific Wednesday carpool option was supplied.",
+        "Client F is flexible, so it is moved earlier to clear the requested client slot.",
+        "Lunch and marketing is flexible and moved after the new work block.",
+        "No travel or venue buffers are known, so back-to-back cleaning slots may be tight.",
+        "The carpool must be finally confirmed with the classmate's mother before relying on it."
+      ],
+      "priorities": [
+        "Accepting the new client supports the income priority.",
+        "Family priority is preserved through pickup and care coverage until 18:30."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep the school pickup unchanged",
+          "rejected_because": "This would block accepting the new client from 15:00 to 18:00."
+        },
+        {
+          "option": "Ask the new client for another time",
+          "rejected_because": "This avoids relying on carpool but risks losing the booking."
+        },
+        {
+          "option": "Move Client F to the evening",
+          "rejected_because": "This preserves lunch time but adds uncertainty around Client F's availability."
+        }
+      ],
+      "summary": "Accept the new client by using the offered carpool, with the main trade-off being reliance on third-party confirmation and a tight work handoff."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [
+      "change 5: protected event cannot be changed: school_pick_wed"
+    ],
+    "warnings": [],
+    "valid": false
+  },
+  "decision": null,
+  "reasons": [],
+  "status": "invalid_proposal"
+}

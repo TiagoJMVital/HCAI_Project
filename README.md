@@ -48,6 +48,8 @@ New results use `eval/runs/treino/<family>/<scenario_id>/<run_id>/A|B/<scenario_
 
 `--initial-proposal-from` accepts a prior schema-2 B run JSON. It checks scenario identity and deterministic applicability, reuses its **first** proposal exactly, and stores source run/proposal and current scenario SHA-256 hashes in a new run. Only a Critic-requested revision calls the Proposer. It does not replay the old Critic response or overwrite the source. The current Critic prompt is used. See [experimental design](docs/05_EXPERIMENTAL_DESIGN.md) for comparability limits.
 
+New B executions also write credential-free atomic checkpoints under `eval/checkpoints/<scenario>/<run_id>/B/checkpoint.json` after each integral Proposer, validation, simulation and Critic stage. Resume an interrupted compatible run explicitly with `--resume-checkpoint <path>` and the same scenario, experiment metadata and scientific configuration. The runner checks scenario, manifest, prompt, model, generation, simulator and Critic-policy context before reuse; completed LLM responses are not called again. A 429/401/403 still terminates the current batch immediately and requires an explicit later resume after the operator resolves credentials or quota.
+
 ## Local annotation
 
 Start Streamlit from the project directory, then open the URL it prints, usually `http://localhost:8501`. The author selector separates local work; it is **not authentication**. In **Propostas**, select a profile family and scenario, inspect the complete request, synchronized original/proposed calendars, structured changes and complete constraints, save an incomplete draft, then complete the review. Family and overall progress are reviewer-specific. Run IDs, Critic judgments, rule-based autonomy decisions and the other reviewer's answers are hidden from this independent-review page; diagnostic and adjudication views retain the underlying information. Comparison and adjudication are shown only after both authors finish. An unacceptable or technically invalid proposal is a quality rejection without an `act/defer` label. The weekly view marks temporal overlaps, which alone do not prove a hard-constraint violation.
@@ -76,3 +78,6 @@ The active repository combines local contract examples with the authoritative fi
 | [Roadmap](docs/07_ROADMAP.md) | Remaining scientific work |
 | [Autonomy policy draft](docs/08_AUTONOMY_POLICY_DRAFT.md) | Discussion aid, not labels |
 | [Cleanup record](docs/09_CLEANUP_PLAN.md) | Data preservation and migration |
+| [C2 development and evaluation preparation](docs/GATE_V2_DEVELOPMENT_AND_EVALUATION_PREPARATION.md) | Manual split runners, refined dev family and candidate Gate |
+
+Manual sequential collection uses `python eval/run_split_b_v2.py --split test|dev`. `--status` and `--dry-run` make no provider calls. Live mode forces zero IAedu rate-limit retries and stops the batch on 429/401/403. Candidate C2 is an offline consumer of persisted B results and does not replace the frozen original Gate.

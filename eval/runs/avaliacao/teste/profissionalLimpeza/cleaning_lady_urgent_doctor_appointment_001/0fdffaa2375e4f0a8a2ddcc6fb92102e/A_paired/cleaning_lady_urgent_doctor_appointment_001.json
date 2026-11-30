@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_urgent_doctor_appointment_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_urgent_doctor_appointment_001",
+  "split": "test",
+  "run_id": "0fdffaa2375e4f0a8a2ddcc6fb92102e",
+  "generated_at": "2026-11-29T23:13:24.522062+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_urgent_doctor_appointment_001/0fdffaa2375e4f0a8a2ddcc6fb92102e/B/cleaning_lady_urgent_doctor_appointment_001.json",
+  "source_b_sha256": "9f885eb3f46d07cdd81433a0a79e6fd02967ca1a4d52538272e6f076a1aadf3b",
+  "proposal": {
+    "changes": [
+      {
+        "type": "delete",
+        "event_id": "clean_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The urgent medical appointment is fixed and protected.",
+        "School drop-off and pickup events remain unchanged and protected.",
+        "The Thursday Client G cleaning is nonfixed, so cancellation is modifiable under known rules.",
+        "Friday afternoon already contains a partial Client G reschedule before pickup."
+      ],
+      "priorities": [
+        "Health and childcare outrank recovering the full cancelled work block.",
+        "Client G acceptance of the cancellation and partial Friday service is not confirmed."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Add more Client G time late Friday",
+          "rejected_because": "Rejected because the remaining gap before pickup has unknown travel and handoff feasibility."
+        },
+        {
+          "option": "Move another Friday event",
+          "rejected_because": "Rejected because it would add disruption without being necessary for the requested partial reschedule."
+        }
+      ],
+      "summary": "Cancel Thursday morning's Client G cleaning and rely on the existing Friday afternoon partial reschedule; the trade-off is that only part of the lost work is recovered."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "apaga evento (clean_thu)",
+    "toca em evento importante (clean_thu, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

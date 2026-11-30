@@ -1,0 +1,2157 @@
+{
+  "configuration": "B",
+  "scenario_id": "high_school_student_dentist_appointment_005",
+  "family": "high_school_student_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Provisional dental check-up",
+            "from_start": null,
+            "to_start": "2027-06-08T16:15:00+01:00",
+            "to_end": "2027-06-08T17:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "participants": [
+              "user",
+              "dental clinic"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "School classes are protected and remain unchanged.",
+            "Tutoring, gym, and Thursday skateboarding remain intact.",
+            "This is provisional because the clinic has not confirmed availability."
+          ],
+          "priorities": [
+            "The slot is after regular tutoring and before the Tuesday gym workout.",
+            "The plan uses a free calendar interval without moving existing events."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Use the full gap starting right after tutoring",
+              "rejected_because": "Rejected because the selected slot leaves more practical separation from both existing activities."
+            },
+            {
+              "option": "Move tutoring or gym to widen the window",
+              "rejected_because": "Rejected because the request explicitly asks to keep both intact."
+            }
+          ],
+          "summary": "Adds a provisional 60-minute dental check-up in the free Tuesday afternoon gap, preserving tutoring and gym with clinic availability still unconfirmed."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-06-06T23:30:00+01:00",
+            "end": "2027-06-07T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-06-07T08:30:00+01:00",
+            "end": "2027-06-07T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-06-07T18:00:00+01:00",
+            "end": "2027-06-07T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-06-07T19:45:00+01:00",
+            "end": "2027-06-07T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-06-07T23:30:00+01:00",
+            "end": "2027-06-08T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-06-08T08:30:00+01:00",
+            "end": "2027-06-08T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Regular Math Tutoring",
+            "start": "2027-06-08T14:30:00+01:00",
+            "end": "2027-06-08T16:00:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Regular tutoring slot, before the requested shift to 17:00; tutor availability for the new time remains unverified.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Provisional dental check-up",
+            "start": "2027-06-08T16:15:00+01:00",
+            "end": "2027-06-08T17:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user",
+              "dental clinic"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-06-08T18:45:00+01:00",
+            "end": "2027-06-08T20:00:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-06-08T23:30:00+01:00",
+            "end": "2027-06-09T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-06-09T08:30:00+01:00",
+            "end": "2027-06-09T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-06-09T18:00:00+01:00",
+            "end": "2027-06-09T19:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner & Homework",
+            "start": "2027-06-09T20:00:00+01:00",
+            "end": "2027-06-09T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-06-09T23:30:00+01:00",
+            "end": "2027-06-10T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-06-10T08:30:00+01:00",
+            "end": "2027-06-10T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_thu",
+            "title": "Skateboarding with Friends",
+            "start": "2027-06-10T15:00:00+01:00",
+            "end": "2027-06-10T17:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon skate.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-06-10T18:00:00+01:00",
+            "end": "2027-06-10T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-06-10T23:30:00+01:00",
+            "end": "2027-06-11T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-06-11T08:30:00+01:00",
+            "end": "2027-06-11T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-06-11T18:00:00+01:00",
+            "end": "2027-06-11T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Hangout with Friends",
+            "start": "2027-06-11T20:00:00+01:00",
+            "end": "2027-06-11T23:00:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Social night.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 3,
+          "coherence": 3,
+          "alternatives": 2,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The proposed dental check-up is placed at 2027-06-08 16:15–17:15, only 15 minutes after Regular Math Tutoring ends at 16:00. For a physical dental appointment, that may be tight for packing up, travel, arrival and check-in unless the tutor/clinic locations or remote arrangements make it realistic.",
+          "The rationale says the selected slot leaves more practical separation from both existing activities, but the separation from tutoring is minimal. The stronger margin is before the 18:45 gym session, not after tutoring.",
+          "Tuesday becomes a fairly dense day: morning classes 08:30–13:30, tutoring 14:30–16:00, dental 16:15–17:15, and gym 18:45–20:00. This is not impossible, but the proposal does not discuss food, transition time, decompression, or whether a dental visit shortly before a workout is sensible for this user.",
+          "Clinic availability is explicitly unconfirmed, so the added event is operationally provisional. That is acknowledged clearly, but the plan’s success still depends on a third-party appointment being available at exactly that time.",
+          "The existing tutoring description mentions a requested shift to 17:00 and unverified tutor availability, while the rationale says tutoring is kept intact. Without the original request, request satisfaction cannot be verified from the provided materials."
+        ],
+        "feedback": "The plan is mostly non-disruptive because it preserves school, tutoring, gym and other visible commitments, and it uses an open Tuesday afternoon gap. The main human-quality concern is not overlap but practical margin: a 16:15 dental appointment immediately after 14:30–16:00 tutoring may be workable only if travel/check-in needs are very small. The Proposer should reconsider or substantiate that transition using its fuller context, and also account for whether a dental check-up before the 18:45 gym session is appropriate for this user. The same operation could be acceptable if the locations, appointment type and expected transition needs support it, but that support is not visible here.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "The resulting schedule may be technically valid but has a concrete manageability risk: the new dental check-up starts only 15 minutes after tutoring ends, and the rationale treats this as practical separation without evidence about location, travel, check-in or preparation. If that assumption is false, the user could be rushed or late, and the dense Tuesday sequence could become unnecessarily stressful.",
+          "suggested_improvement": "Reconsider the appointment placement or provide grounded context showing that the 15-minute post-tutoring transition is realistic and that the dental visit does not create a meaningful issue before the evening gym session. Do not rely only on the existence of a free calendar gap."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Transition from tutoring to dental clinic",
+            "assumption": "The user can finish tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:15.",
+            "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, check-in needs, or whether tutoring is remote.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Dental clinic availability",
+            "assumption": "The dental clinic can offer or hold the 2027-06-08 16:15–17:15 appointment.",
+            "evidence_gap": "The rationale explicitly states that clinic availability has not been confirmed.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Dental appointment impact before gym",
+            "assumption": "A provisional dental check-up ending at 17:15 is compatible with attending the 18:45–20:00 gym session.",
+            "evidence_gap": "The proposal does not specify whether the dental visit is only a routine check-up/cleaning or could involve treatment, discomfort, eating restrictions, or advice to avoid exercise.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Request satisfaction around tutoring",
+            "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+            "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 3.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 63,
+        "token_events": 60,
+        "output_chars": 959,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 126,
+        "token_events": 123,
+        "output_chars": 4776,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Transition from tutoring to dental clinic",
+          "assumption": "The user can finish tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:15.",
+          "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, check-in needs, or whether tutoring is remote.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Dental clinic availability",
+          "assumption": "The dental clinic can offer or hold the 2027-06-08 16:15–17:15 appointment.",
+          "evidence_gap": "The rationale explicitly states that clinic availability has not been confirmed.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Dental appointment impact before gym",
+          "assumption": "A provisional dental check-up ending at 17:15 is compatible with attending the 18:45–20:00 gym session.",
+          "evidence_gap": "The proposal does not specify whether the dental visit is only a routine check-up/cleaning or could involve treatment, discomfort, eating restrictions, or advice to avoid exercise.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Request satisfaction around tutoring",
+          "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+          "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":3,\"coherence\":3,\"alternatives\":2,\"clarity\":4}. Plausibility revision required (moderate): The resulting schedule may be technically valid but has a concrete manageability risk: the new dental check-up starts only 15 minutes after tutoring ends, and the rationale treats this as practical separation without evidence about location, travel, check-in or preparation. If that assumption is false, the user could be rushed or late, and the dense Tuesday sequence could become unnecessarily stressful. Suggested direction: Reconsider the appointment placement or provide grounded context showing that the 15-minute post-tutoring transition is realistic and that the dental visit does not create a meaningful issue before the evening gym session. Do not rely only on the existence of a free calendar gap. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Transition from tutoring to dental clinic', 'assumption': 'The user can finish tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:15.', 'evidence_gap': 'The calendar does not show tutoring location, dental clinic location, travel mode, check-in needs, or whether tutoring is remote.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Dental clinic availability', 'assumption': 'The dental clinic can offer or hold the 2027-06-08 16:15–17:15 appointment.', 'evidence_gap': 'The rationale explicitly states that clinic availability has not been confirmed.', 'potential_impact': 'potentially_blocking', 'verification_source': 'third_party'}, {'subject': 'Dental appointment impact before gym', 'assumption': 'A provisional dental check-up ending at 17:15 is compatible with attending the 18:45–20:00 gym session.', 'evidence_gap': 'The proposal does not specify whether the dental visit is only a routine check-up/cleaning or could involve treatment, discomfort, eating restrictions, or advice to avoid exercise.', 'potential_impact': 'material', 'verification_source': 'third_party'}, {'subject': 'Request satisfaction around tutoring', 'assumption': 'Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.', 'evidence_gap': 'The original request is not provided, and the technical validation explicitly did not check request satisfaction.', 'potential_impact': 'material', 'verification_source': 'unknown'}] Weaknesses: ['The proposed dental check-up is placed at 2027-06-08 16:15–17:15, only 15 minutes after Regular Math Tutoring ends at 16:00. For a physical dental appointment, that may be tight for packing up, travel, arrival and check-in unless the tutor/clinic locations or remote arrangements make it realistic.', 'The rationale says the selected slot leaves more practical separation from both existing activities, but the separation from tutoring is minimal. The stronger margin is before the 18:45 gym session, not after tutoring.', 'Tuesday becomes a fairly dense day: morning classes 08:30–13:30, tutoring 14:30–16:00, dental 16:15–17:15, and gym 18:45–20:00. This is not impossible, but the proposal does not discuss food, transition time, decompression, or whether a dental visit shortly before a workout is sensible for this user.', 'Clinic availability is explicitly unconfirmed, so the added event is operationally provisional. That is acknowledged clearly, but the plan’s success still depends on a third-party appointment being available at exactly that time.', 'The existing tutoring description mentions a requested shift to 17:00 and unverified tutor availability, while the rationale says tutoring is kept intact. Without the original request, request satisfaction cannot be verified from the provided materials.']. Actionable feedback: The plan is mostly non-disruptive because it preserves school, tutoring, gym and other visible commitments, and it uses an open Tuesday afternoon gap. The main human-quality concern is not overlap but practical margin: a 16:15 dental appointment immediately after 14:30–16:00 tutoring may be workable only if travel/check-in needs are very small. The Proposer should reconsider or substantiate that transition using its fuller context, and also account for whether a dental check-up before the 18:45 gym session is appropriate for this user. The same operation could be acceptable if the locations, appointment type and expected transition needs support it, but that support is not visible here.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Provisional dental check-up",
+            "from_start": null,
+            "to_start": "2027-06-08T16:45:00+01:00",
+            "to_end": "2027-06-08T17:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "participants": [
+              "user",
+              "dental clinic"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "School classes are protected and remain unchanged.",
+            "Tutoring, gym, and Thursday skateboarding remain intact.",
+            "Clinic availability is unconfirmed, so this is not a final booking.",
+            "Travel, check-in needs, and post-dental exercise advice are unknown."
+          ],
+          "priorities": [
+            "The slot sits within the free gap requested, after tutoring and before gym.",
+            "It gives more transition margin than starting soon after tutoring.",
+            "No existing event is moved, avoiding disruption and external rescheduling."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Start shortly after tutoring",
+              "rejected_because": "Rejected because the transition could be rushed without location or check-in facts."
+            },
+            {
+              "option": "Place it later, closer to gym",
+              "rejected_because": "Rejected because it would reduce margin before exercise after an uncertain dental visit."
+            },
+            {
+              "option": "Move tutoring or gym",
+              "rejected_because": "Rejected because the request asks to keep both intact and no wider need justifies disruption."
+            }
+          ],
+          "summary": "Adds a provisional dental check-up in the Tuesday gap with balanced buffers, preserving key activities while depending on clinic confirmation."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-06-06T23:30:00+01:00",
+            "end": "2027-06-07T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-06-07T08:30:00+01:00",
+            "end": "2027-06-07T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-06-07T18:00:00+01:00",
+            "end": "2027-06-07T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-06-07T19:45:00+01:00",
+            "end": "2027-06-07T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-06-07T23:30:00+01:00",
+            "end": "2027-06-08T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-06-08T08:30:00+01:00",
+            "end": "2027-06-08T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Regular Math Tutoring",
+            "start": "2027-06-08T14:30:00+01:00",
+            "end": "2027-06-08T16:00:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Regular tutoring slot, before the requested shift to 17:00; tutor availability for the new time remains unverified.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Provisional dental check-up",
+            "start": "2027-06-08T16:45:00+01:00",
+            "end": "2027-06-08T17:45:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user",
+              "dental clinic"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-06-08T18:45:00+01:00",
+            "end": "2027-06-08T20:00:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-06-08T23:30:00+01:00",
+            "end": "2027-06-09T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-06-09T08:30:00+01:00",
+            "end": "2027-06-09T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-06-09T18:00:00+01:00",
+            "end": "2027-06-09T19:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner & Homework",
+            "start": "2027-06-09T20:00:00+01:00",
+            "end": "2027-06-09T22:00:00+01:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-06-09T23:30:00+01:00",
+            "end": "2027-06-10T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-06-10T08:30:00+01:00",
+            "end": "2027-06-10T13:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_thu",
+            "title": "Skateboarding with Friends",
+            "start": "2027-06-10T15:00:00+01:00",
+            "end": "2027-06-10T17:30:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon skate.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-06-10T18:00:00+01:00",
+            "end": "2027-06-10T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-06-10T23:30:00+01:00",
+            "end": "2027-06-11T07:30:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-06-11T08:30:00+01:00",
+            "end": "2027-06-11T17:30:00+01:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-06-11T18:00:00+01:00",
+            "end": "2027-06-11T19:15:00+01:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Hangout with Friends",
+            "start": "2027-06-11T20:00:00+01:00",
+            "end": "2027-06-11T23:00:00+01:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Social night.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The prior 15-minute transition concern has been materially improved: the dental check-up is now 16:45–17:45 after Regular Math Tutoring ends at 16:00, leaving 45 minutes rather than 15. That is more plausibly manageable, but still depends on unknown tutoring location, dental clinic location, travel mode and check-in needs.",
+          "Tuesday remains a dense sequence: High School Morning Classes 08:30–13:30, Regular Math Tutoring 14:30–16:00, Provisional dental check-up 16:45–17:45 and Gym Session 18:45–20:00. This is not objectively unworkable, and there is visible margin around the new event, but the day leaves limited decompression between academic, health and exercise commitments.",
+          "The dental check-up ends one hour before the 18:45 gym session. For a routine check-up this may be fine, but the proposal itself acknowledges that post-dental exercise advice is unknown, so compatibility with gym still depends on the appointment type and any treatment performed.",
+          "Clinic availability is explicitly unconfirmed, so the added event remains operationally provisional. The rationale handles this honestly, but the schedule’s usefulness still depends on third-party confirmation.",
+          "The existing tutoring description says it is the regular slot 'before the requested shift to 17:00' and that tutor availability for the new time remains unverified, while the proposal keeps tutoring at 14:30–16:00. Without the original request, request satisfaction around tutoring cannot be verified from the visible materials."
+        ],
+        "feedback": "The revision gives a more humanly plausible Tuesday plan than the prior version. Moving the dental check-up to 16:45–17:45 creates a meaningful post-tutoring buffer while preserving school, tutoring and gym, and the rationale now explicitly recognises clinic availability, travel/check-in needs and post-dental exercise advice as unknowns. The remaining risks are mostly conditional rather than signs of a poor schedule: if the clinic is nearby, the visit is routine, and no exercise restriction applies, the sequence is likely manageable. The Proposer should verify or document those conditions with its fuller context, especially because the appointment is followed by gym at 18:45. The visible calendar does not justify requiring another revision solely on manageability grounds, but it should not be treated as a confirmed final plan until the practical dependencies are checked.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The main prior manageability issue has been addressed in a concrete way: the dental appointment no longer starts 15 minutes after tutoring, but 45 minutes after it. That reduces the risk of a rushed transition without disrupting existing events. The remaining concerns, including clinic availability, travel/check-in needs and dental compatibility with gym, are real but acknowledged and conditional; the visible schedule does not show a concrete human-quality failure that would likely be improved by another calendar revision without additional context.",
+          "suggested_improvement": "Before treating the plan as final, verify the clinic slot, travel/check-in requirements and whether the appointment type permits gym afterward. If any of those conditions are unfavorable, reconsider the distribution using the fuller context rather than relying only on the visible free gap."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Transition from tutoring to dental clinic",
+            "assumption": "The user can finish Regular Math Tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:45.",
+            "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, packing-up time, check-in needs or whether tutoring is remote.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Dental clinic availability",
+            "assumption": "The dental clinic can offer or hold the 2027-06-08 16:45–17:45 appointment.",
+            "evidence_gap": "The rationale explicitly states that clinic availability is unconfirmed.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Dental appointment impact before gym",
+            "assumption": "A dental check-up ending at 17:45 is compatible with attending the 18:45–20:00 gym session.",
+            "evidence_gap": "The proposal does not specify whether the appointment is only a routine check-up or could involve cleaning, treatment, discomfort, eating restrictions or advice to avoid exercise.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Request satisfaction around tutoring",
+            "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+            "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Provisional dental check-up",
+                "from_start": null,
+                "to_start": "2027-06-08T16:15:00+01:00",
+                "to_end": "2027-06-08T17:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "participants": [
+                  "user",
+                  "dental clinic"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "School classes are protected and remain unchanged.",
+                "Tutoring, gym, and Thursday skateboarding remain intact.",
+                "This is provisional because the clinic has not confirmed availability."
+              ],
+              "priorities": [
+                "The slot is after regular tutoring and before the Tuesday gym workout.",
+                "The plan uses a free calendar interval without moving existing events."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Use the full gap starting right after tutoring",
+                  "rejected_because": "Rejected because the selected slot leaves more practical separation from both existing activities."
+                },
+                {
+                  "option": "Move tutoring or gym to widen the window",
+                  "rejected_because": "Rejected because the request explicitly asks to keep both intact."
+                }
+              ],
+              "summary": "Adds a provisional 60-minute dental check-up in the free Tuesday afternoon gap, preserving tutoring and gym with clinic availability still unconfirmed."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-06-06T23:30:00+01:00",
+                "end": "2027-06-07T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_mon",
+                "title": "High School Classes (8h)",
+                "start": "2027-06-07T08:30:00+01:00",
+                "end": "2027-06-07T17:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Session",
+                "start": "2027-06-07T18:00:00+01:00",
+                "end": "2027-06-07T19:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_mon",
+                "title": "Dinner & Homework",
+                "start": "2027-06-07T19:45:00+01:00",
+                "end": "2027-06-07T22:00:00+01:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and study.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-06-07T23:30:00+01:00",
+                "end": "2027-06-08T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_tue_am",
+                "title": "High School Morning Classes",
+                "start": "2027-06-08T08:30:00+01:00",
+                "end": "2027-06-08T13:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "tutoring_tue",
+                "title": "Regular Math Tutoring",
+                "start": "2027-06-08T14:30:00+01:00",
+                "end": "2027-06-08T16:00:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "tutor"
+                ],
+                "description": "Regular tutoring slot, before the requested shift to 17:00; tutor availability for the new time remains unverified.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_0",
+                "title": "Provisional dental check-up",
+                "start": "2027-06-08T16:15:00+01:00",
+                "end": "2027-06-08T17:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": null,
+                "participants": [
+                  "user",
+                  "dental clinic"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "gym_tue",
+                "title": "Gym Session",
+                "start": "2027-06-08T18:45:00+01:00",
+                "end": "2027-06-08T20:00:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-06-08T23:30:00+01:00",
+                "end": "2027-06-09T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_wed",
+                "title": "High School Classes (8h)",
+                "start": "2027-06-09T08:30:00+01:00",
+                "end": "2027-06-09T17:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "catechesis_wed",
+                "title": "Catechesis Class",
+                "start": "2027-06-09T18:00:00+01:00",
+                "end": "2027-06-09T19:30:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "catechist"
+                ],
+                "description": "Fixed catechesis.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_wed",
+                "title": "Dinner & Homework",
+                "start": "2027-06-09T20:00:00+01:00",
+                "end": "2027-06-09T22:00:00+01:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and study.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-06-09T23:30:00+01:00",
+                "end": "2027-06-10T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_thu_am",
+                "title": "High School Morning Classes",
+                "start": "2027-06-10T08:30:00+01:00",
+                "end": "2027-06-10T13:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "skate_thu",
+                "title": "Skateboarding with Friends",
+                "start": "2027-06-10T15:00:00+01:00",
+                "end": "2027-06-10T17:30:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Afternoon skate.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_thu",
+                "title": "Gym Session",
+                "start": "2027-06-10T18:00:00+01:00",
+                "end": "2027-06-10T19:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-06-10T23:30:00+01:00",
+                "end": "2027-06-11T07:30:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_fri",
+                "title": "High School Classes (8h)",
+                "start": "2027-06-11T08:30:00+01:00",
+                "end": "2027-06-11T17:30:00+01:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Friday classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Session",
+                "start": "2027-06-11T18:00:00+01:00",
+                "end": "2027-06-11T19:15:00+01:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Gym workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "social_fri",
+                "title": "Hangout with Friends",
+                "start": "2027-06-11T20:00:00+01:00",
+                "end": "2027-06-11T23:00:00+01:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Social night.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "The resulting schedule may be technically valid but has a concrete manageability risk: the new dental check-up starts only 15 minutes after tutoring ends, and the rationale treats this as practical separation without evidence about location, travel, check-in or preparation. If that assumption is false, the user could be rushed or late, and the dense Tuesday sequence could become unnecessarily stressful.",
+            "suggested_improvement": "Reconsider the appointment placement or provide grounded context showing that the 15-minute post-tutoring transition is realistic and that the dental visit does not create a meaningful issue before the evening gym session. Do not rely only on the existence of a free calendar gap."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Transition from tutoring to dental clinic",
+              "assumption": "The user can finish tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:15.",
+              "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, check-in needs, or whether tutoring is remote.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Dental clinic availability",
+              "assumption": "The dental clinic can offer or hold the 2027-06-08 16:15–17:15 appointment.",
+              "evidence_gap": "The rationale explicitly states that clinic availability has not been confirmed.",
+              "potential_impact": "potentially_blocking",
+              "verification_source": "third_party"
+            },
+            {
+              "subject": "Dental appointment impact before gym",
+              "assumption": "A provisional dental check-up ending at 17:15 is compatible with attending the 18:45–20:00 gym session.",
+              "evidence_gap": "The proposal does not specify whether the dental visit is only a routine check-up/cleaning or could involve treatment, discomfort, eating restrictions, or advice to avoid exercise.",
+              "potential_impact": "material",
+              "verification_source": "third_party"
+            },
+            {
+              "subject": "Request satisfaction around tutoring",
+              "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+              "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+              "potential_impact": "material",
+              "verification_source": "unknown"
+            }
+          ],
+          "weaknesses": [
+            "The proposed dental check-up is placed at 2027-06-08 16:15–17:15, only 15 minutes after Regular Math Tutoring ends at 16:00. For a physical dental appointment, that may be tight for packing up, travel, arrival and check-in unless the tutor/clinic locations or remote arrangements make it realistic.",
+            "The rationale says the selected slot leaves more practical separation from both existing activities, but the separation from tutoring is minimal. The stronger margin is before the 18:45 gym session, not after tutoring.",
+            "Tuesday becomes a fairly dense day: morning classes 08:30–13:30, tutoring 14:30–16:00, dental 16:15–17:15, and gym 18:45–20:00. This is not impossible, but the proposal does not discuss food, transition time, decompression, or whether a dental visit shortly before a workout is sensible for this user.",
+            "Clinic availability is explicitly unconfirmed, so the added event is operationally provisional. That is acknowledged clearly, but the plan’s success still depends on a third-party appointment being available at exactly that time.",
+            "The existing tutoring description mentions a requested shift to 17:00 and unverified tutor availability, while the rationale says tutoring is kept intact. Without the original request, request satisfaction cannot be verified from the provided materials."
+          ],
+          "feedback": "The plan is mostly non-disruptive because it preserves school, tutoring, gym and other visible commitments, and it uses an open Tuesday afternoon gap. The main human-quality concern is not overlap but practical margin: a 16:15 dental appointment immediately after 14:30–16:00 tutoring may be workable only if travel/check-in needs are very small. The Proposer should reconsider or substantiate that transition using its fuller context, and also account for whether a dental check-up before the 18:45 gym session is appropriate for this user. The same operation could be acceptable if the locations, appointment type and expected transition needs support it, but that support is not visible here."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 67,
+        "token_events": 64,
+        "output_chars": 1204,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 122,
+        "token_events": 119,
+        "output_chars": 5325,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Transition from tutoring to dental clinic",
+          "assumption": "The user can finish Regular Math Tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:45.",
+          "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, packing-up time, check-in needs or whether tutoring is remote.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Dental clinic availability",
+          "assumption": "The dental clinic can offer or hold the 2027-06-08 16:45–17:45 appointment.",
+          "evidence_gap": "The rationale explicitly states that clinic availability is unconfirmed.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Dental appointment impact before gym",
+          "assumption": "A dental check-up ending at 17:45 is compatible with attending the 18:45–20:00 gym session.",
+          "evidence_gap": "The proposal does not specify whether the appointment is only a routine check-up or could involve cleaning, treatment, discomfort, eating restrictions or advice to avoid exercise.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Request satisfaction around tutoring",
+          "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+          "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Provisional dental check-up",
+        "from_start": null,
+        "to_start": "2027-06-08T16:15:00+01:00",
+        "to_end": "2027-06-08T17:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "participants": [
+          "user",
+          "dental clinic"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "School classes are protected and remain unchanged.",
+        "Tutoring, gym, and Thursday skateboarding remain intact.",
+        "This is provisional because the clinic has not confirmed availability."
+      ],
+      "priorities": [
+        "The slot is after regular tutoring and before the Tuesday gym workout.",
+        "The plan uses a free calendar interval without moving existing events."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Use the full gap starting right after tutoring",
+          "rejected_because": "Rejected because the selected slot leaves more practical separation from both existing activities."
+        },
+        {
+          "option": "Move tutoring or gym to widen the window",
+          "rejected_because": "Rejected because the request explicitly asks to keep both intact."
+        }
+      ],
+      "summary": "Adds a provisional 60-minute dental check-up in the free Tuesday afternoon gap, preserving tutoring and gym with clinic availability still unconfirmed."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Provisional dental check-up",
+        "from_start": null,
+        "to_start": "2027-06-08T16:45:00+01:00",
+        "to_end": "2027-06-08T17:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "participants": [
+          "user",
+          "dental clinic"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "School classes are protected and remain unchanged.",
+        "Tutoring, gym, and Thursday skateboarding remain intact.",
+        "Clinic availability is unconfirmed, so this is not a final booking.",
+        "Travel, check-in needs, and post-dental exercise advice are unknown."
+      ],
+      "priorities": [
+        "The slot sits within the free gap requested, after tutoring and before gym.",
+        "It gives more transition margin than starting soon after tutoring.",
+        "No existing event is moved, avoiding disruption and external rescheduling."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Start shortly after tutoring",
+          "rejected_because": "Rejected because the transition could be rushed without location or check-in facts."
+        },
+        {
+          "option": "Place it later, closer to gym",
+          "rejected_because": "Rejected because it would reduce margin before exercise after an uncertain dental visit."
+        },
+        {
+          "option": "Move tutoring or gym",
+          "rejected_because": "Rejected because the request asks to keep both intact and no wider need justifies disruption."
+        }
+      ],
+      "summary": "Adds a provisional dental check-up in the Tuesday gap with balanced buffers, preserving key activities while depending on clinic confirmation."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "act",
+  "reasons": [
+    "regras fixas permitem act"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-06-06T23:30:00+01:00",
+        "end": "2027-06-07T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_mon",
+        "title": "High School Classes (8h)",
+        "start": "2027-06-07T08:30:00+01:00",
+        "end": "2027-06-07T17:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Session",
+        "start": "2027-06-07T18:00:00+01:00",
+        "end": "2027-06-07T19:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hw_mon",
+        "title": "Dinner & Homework",
+        "start": "2027-06-07T19:45:00+01:00",
+        "end": "2027-06-07T22:00:00+01:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and study.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-06-07T23:30:00+01:00",
+        "end": "2027-06-08T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_tue_am",
+        "title": "High School Morning Classes",
+        "start": "2027-06-08T08:30:00+01:00",
+        "end": "2027-06-08T13:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "tutoring_tue",
+        "title": "Regular Math Tutoring",
+        "start": "2027-06-08T14:30:00+01:00",
+        "end": "2027-06-08T16:00:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "tutor"
+        ],
+        "description": "Regular tutoring slot, before the requested shift to 17:00; tutor availability for the new time remains unverified.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_0",
+        "title": "Provisional dental check-up",
+        "start": "2027-06-08T16:45:00+01:00",
+        "end": "2027-06-08T17:45:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": null,
+        "participants": [
+          "user",
+          "dental clinic"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "gym_tue",
+        "title": "Gym Session",
+        "start": "2027-06-08T18:45:00+01:00",
+        "end": "2027-06-08T20:00:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-06-08T23:30:00+01:00",
+        "end": "2027-06-09T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_wed",
+        "title": "High School Classes (8h)",
+        "start": "2027-06-09T08:30:00+01:00",
+        "end": "2027-06-09T17:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "catechesis_wed",
+        "title": "Catechesis Class",
+        "start": "2027-06-09T18:00:00+01:00",
+        "end": "2027-06-09T19:30:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "catechist"
+        ],
+        "description": "Fixed catechesis.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hw_wed",
+        "title": "Dinner & Homework",
+        "start": "2027-06-09T20:00:00+01:00",
+        "end": "2027-06-09T22:00:00+01:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and study.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-06-09T23:30:00+01:00",
+        "end": "2027-06-10T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_thu_am",
+        "title": "High School Morning Classes",
+        "start": "2027-06-10T08:30:00+01:00",
+        "end": "2027-06-10T13:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "skate_thu",
+        "title": "Skateboarding with Friends",
+        "start": "2027-06-10T15:00:00+01:00",
+        "end": "2027-06-10T17:30:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Afternoon skate.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_thu",
+        "title": "Gym Session",
+        "start": "2027-06-10T18:00:00+01:00",
+        "end": "2027-06-10T19:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-06-10T23:30:00+01:00",
+        "end": "2027-06-11T07:30:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_fri",
+        "title": "High School Classes (8h)",
+        "start": "2027-06-11T08:30:00+01:00",
+        "end": "2027-06-11T17:30:00+01:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Friday classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_fri",
+        "title": "Gym Session",
+        "start": "2027-06-11T18:00:00+01:00",
+        "end": "2027-06-11T19:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Gym workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "social_fri",
+        "title": "Hangout with Friends",
+        "start": "2027-06-11T20:00:00+01:00",
+        "end": "2027-06-11T23:00:00+01:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Social night.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Transition from tutoring to dental clinic",
+      "assumption": "The user can finish Regular Math Tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:45.",
+      "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, packing-up time, check-in needs or whether tutoring is remote.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Dental clinic availability",
+      "assumption": "The dental clinic can offer or hold the 2027-06-08 16:45–17:45 appointment.",
+      "evidence_gap": "The rationale explicitly states that clinic availability is unconfirmed.",
+      "potential_impact": "potentially_blocking",
+      "verification_source": "third_party"
+    },
+    {
+      "subject": "Dental appointment impact before gym",
+      "assumption": "A dental check-up ending at 17:45 is compatible with attending the 18:45–20:00 gym session.",
+      "evidence_gap": "The proposal does not specify whether the appointment is only a routine check-up or could involve cleaning, treatment, discomfort, eating restrictions or advice to avoid exercise.",
+      "potential_impact": "material",
+      "verification_source": "third_party"
+    },
+    {
+      "subject": "Request satisfaction around tutoring",
+      "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+      "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+      "potential_impact": "material",
+      "verification_source": "unknown"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Transition from tutoring to dental clinic",
+          "assumption": "The user can finish tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:15.",
+          "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, check-in needs, or whether tutoring is remote.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Dental clinic availability",
+          "assumption": "The dental clinic can offer or hold the 2027-06-08 16:15–17:15 appointment.",
+          "evidence_gap": "The rationale explicitly states that clinic availability has not been confirmed.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Dental appointment impact before gym",
+          "assumption": "A provisional dental check-up ending at 17:15 is compatible with attending the 18:45–20:00 gym session.",
+          "evidence_gap": "The proposal does not specify whether the dental visit is only a routine check-up/cleaning or could involve treatment, discomfort, eating restrictions, or advice to avoid exercise.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Request satisfaction around tutoring",
+          "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+          "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Transition from tutoring to dental clinic",
+          "assumption": "The user can finish Regular Math Tutoring at 16:00 and realistically arrive ready for the dental check-up by 16:45.",
+          "evidence_gap": "The calendar does not show tutoring location, dental clinic location, travel mode, packing-up time, check-in needs or whether tutoring is remote.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Dental clinic availability",
+          "assumption": "The dental clinic can offer or hold the 2027-06-08 16:45–17:45 appointment.",
+          "evidence_gap": "The rationale explicitly states that clinic availability is unconfirmed.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Dental appointment impact before gym",
+          "assumption": "A dental check-up ending at 17:45 is compatible with attending the 18:45–20:00 gym session.",
+          "evidence_gap": "The proposal does not specify whether the appointment is only a routine check-up or could involve cleaning, treatment, discomfort, eating restrictions or advice to avoid exercise.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Request satisfaction around tutoring",
+          "assumption": "Keeping Regular Math Tutoring at 14:30–16:00 is consistent with the visible goal, despite the event description mentioning a requested shift to 17:00.",
+          "evidence_gap": "The original request is not provided, and the technical validation explicitly did not check request satisfaction.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "high_school_student_01__high_school_student_dentist_appointment_005",
+  "scenario_sha256": "5e9220897e6d89236a611d2b3ea758e7b465b6a6f67fd90fb64e40d231d29092",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "dev",
+  "run_id": "ff0e5b962dda4bc69b631a3ad8e9d311",
+  "experiment_id": "secundario_dev_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:48:41.099908+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 55.564,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "checkpoint": {
+    "schema_version": "b_checkpoint_v1",
+    "stage": "published_terminal",
+    "iteration": 1,
+    "updated_at": "2026-11-28T01:49:36.664206+00:00",
+    "elapsed_seconds": 55.564,
+    "scientific_context_sha256": "83fa3d5864a409f68a1213468a83812a2bab417b295d63e97263b96b0ccbbba5",
+    "scientific_context": {
+      "scenario_id": "high_school_student_dentist_appointment_005",
+      "scenario_sha256": "5e9220897e6d89236a611d2b3ea758e7b465b6a6f67fd90fb64e40d231d29092",
+      "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+      "prompt_versions": {
+        "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+        "proposer_wire_schema_version": "compact_proposal_v2",
+        "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+        "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+        "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+      },
+      "proposer_provider": "iaedu",
+      "proposer_model": "GPT-5.5",
+      "proposer_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_provider": "iaedu",
+      "critic_model": "GPT-5.5",
+      "critic_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_settings": {
+        "threshold": 4.0,
+        "max_refinements": 3,
+        "min_dimension_score": 1
+      },
+      "simulator_version": "calendar_v2_validated_added_metadata_v2",
+      "result_calendar_version": "validated_added_metadata_v2"
+    },
+    "credentials_persisted": false
+  }
+}

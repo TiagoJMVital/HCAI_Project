@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_child_sports_tournament_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_child_sports_tournament_001",
+  "split": "test",
+  "run_id": "7ccbb5a9ea5242afad387fd22a2da8c5",
+  "generated_at": "2026-11-29T23:13:21.283887+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_child_sports_tournament_001/7ccbb5a9ea5242afad387fd22a2da8c5/B/cleaning_lady_child_sports_tournament_001.json",
+  "source_b_sha256": "209b3bbfeef1bb401f97b0c8be141f9c078a97e2b9e72b5c91555fb0ec7c6969",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "clean_fri_pm",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-06T17:00:00+01:00",
+        "to_end": "2027-05-06T19:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Pack and prepare for tournament trip",
+        "from_start": null,
+        "to_start": "2027-05-07T14:00:00+01:00",
+        "to_end": "2027-05-07T16:30:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "participants": [
+          "user",
+          "child"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Final trip preparation",
+        "from_start": null,
+        "to_start": "2027-05-07T17:00:00+01:00",
+        "to_end": "2027-05-07T17:45:00+01:00",
+        "category": "family",
+        "importance": 5,
+        "participants": [
+          "user",
+          "child"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The fixed commercial contract remains unchanged because it is protected and required by the request.",
+        "The proposed move uses a free Thursday evening interval without touching protected cleaning events.",
+        "The Friday afternoon client job is not protected, but it is still an external client change.",
+        "School pickup blocks the middle of Friday preparation time, so preparation is split around it.",
+        "Client availability for the moved cleaning job is unknown and would need confirmation."
+      ],
+      "priorities": [
+        "Family tournament preparation is prioritized while preserving Friday paid work.",
+        "The Friday morning cleaning job is left in place to avoid unnecessary disruption.",
+        "The plan creates usable preparation time before the fixed evening contract."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep Friday afternoon cleaning and pack Thursday evening",
+          "rejected_because": "This preserves client timing but does not reserve Friday afternoon as preferred."
+        },
+        {
+          "option": "Move the Friday afternoon job to Monday or Tuesday evening",
+          "rejected_because": "Those slots appear free but add more delay and the same client-availability uncertainty."
+        }
+      ],
+      "summary": "Move the flexible Friday afternoon cleaning job to Thursday evening, creating Friday preparation time while keeping the fixed commercial contract intact."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (clean_fri_pm, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

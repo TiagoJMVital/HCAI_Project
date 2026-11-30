@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_international_conference_exam_creation_002",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_international_conference_exam_creation_002",
+  "split": "test",
+  "run_id": "9f8591820afa48babfa3894f654e1411",
+  "generated_at": "2026-11-29T23:13:32.894087+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_international_conference_exam_creation_002/9f8591820afa48babfa3894f654e1411/B/university_professor_international_conference_exam_creation_002.json",
+  "source_b_sha256": "bd01696daff38fc04e2bebcbc4d9cfc7e28456d76c185e390ff97b18ada45292",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "exam_finish_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-02T13:15:00+00:00",
+        "to_end": "2027-03-02T15:15:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Finalize Linear Algebra Final Exam Draft",
+        "from_start": null,
+        "to_start": "2027-03-02T15:15:00+00:00",
+        "to_end": "2027-03-02T16:00:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected Monday exam block and all Thursday-Friday conference/travel events are unchanged.",
+        "The exam must be complete by Tuesday afternoon, before Thursday travel.",
+        "Monday-Wednesday workouts remain on their original days with supplied commute events preserved.",
+        "Tuesday afternoon is free enough for exam work before the run commute.",
+        "Monday gym inbound commute duration is not supplied, so no new exact commute is invented.",
+        "No fixed sleep, lecture, travel, or conference event is moved."
+      ],
+      "priorities": [
+        "Front-load exam completion using free Tuesday time rather than moving team research.",
+        "Keep the health routine and known commute blocks intact.",
+        "Avoid adding external dependencies before conference travel."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move research_tue for a longer exam block",
+          "rejected_because": "Rejected because the available afternoon slot avoids disrupting the research team."
+        },
+        {
+          "option": "Keep exam_finish_wed on Wednesday",
+          "rejected_because": "Rejected because it misses the requested Tuesday-afternoon completion target."
+        },
+        {
+          "option": "Use Thursday travel gaps for exam work",
+          "rejected_because": "Rejected because the paper must be ready before conference travel."
+        }
+      ],
+      "summary": "Move the existing final exam work to Tuesday afternoon and add a short finalization block, meeting the deadline while preserving conference events and workouts."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "toca em evento importante (exam_finish_wed, importância 5)"
+  ],
+  "status": "proposal_ready"
+}

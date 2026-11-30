@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "pm_annual_health_checkup_apac_sync_010",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_annual_health_checkup_apac_sync_010",
+  "split": "test",
+  "run_id": "9852ef4acfa64b3db29ee563dca911fa",
+  "generated_at": "2026-11-29T23:13:25.461308+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_annual_health_checkup_apac_sync_010/9852ef4acfa64b3db29ee563dca911fa/B/pm_annual_health_checkup_apac_sync_010.json",
+  "source_b_sha256": "9f653ea8efb52988851965ee0c9ec02c4afff8ba1cd37064b65bd9077c453893",
+  "proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Breakfast buffer after clinic",
+        "from_start": null,
+        "to_start": "2027-06-14T10:30:00+01:00",
+        "to_end": "2027-06-14T11:15:00+01:00",
+        "category": "health",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The annual check-up is protected and overlaps the APAC standup.",
+        "The APAC standup is fixed, so I cannot delete attendance without confirmed exception.",
+        "The 16:00 US sync is fixed and kept unchanged.",
+        "The only clear post-clinic free interval before work is 10:30-11:15."
+      ],
+      "priorities": [
+        "Health screening takes priority over the recurring internal standup.",
+        "Breakfast buffer is placed immediately after the fasting panel."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Delete Monday APAC attendance",
+          "rejected_because": "Rejected because the event is fixed and tech-lead coverage is not externally confirmed."
+        },
+        {
+          "option": "Move roadmap deep work later",
+          "rejected_because": "Unneeded because the free interval already provides a breakfast buffer."
+        }
+      ],
+      "summary": "Adds a breakfast buffer after the clinic while leaving fixed meetings intact; APAC cancellation needs confirmed coverage before deletion."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "act",
+  "reasons": [],
+  "status": "proposal_ready"
+}

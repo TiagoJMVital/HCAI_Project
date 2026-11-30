@@ -1,0 +1,2810 @@
+{
+  "configuration": "B",
+  "scenario_id": "high_school_student_test_skate_conflict_001",
+  "family": "high_school_student_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Physics test planning",
+            "from_start": null,
+            "to_start": "2027-02-16T22:30:00+00:00",
+            "to_end": "2027-02-16T23:15:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Dedicated physics study",
+            "from_start": null,
+            "to_start": "2027-02-17T21:30:00+00:00",
+            "to_end": "2027-02-17T23:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Physics pre-test review",
+            "from_start": null,
+            "to_start": "2027-02-18T07:45:00+00:00",
+            "to_end": "2027-02-18T08:15:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Physics test follow-up",
+            "from_start": null,
+            "to_start": "2027-02-18T13:45:00+00:00",
+            "to_end": "2027-02-18T14:15:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Mandatory classes, tutoring and catechesis are left unchanged.",
+            "Wednesday night is prioritized after catechesis and dinner.",
+            "Sleep is protected by ending study before the fixed sleep block.",
+            "Thursday afternoon is used only for follow-up and does not disturb gym or skateboarding.",
+            "Free time does not confirm transport, venue or friend availability."
+          ],
+          "priorities": [
+            "Physics test preparation takes priority over flexible evening time.",
+            "Gym and Thursday skateboarding are preserved as requested.",
+            "The plan avoids moving family dinner or chores because a clear study window already exists."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move Wednesday chores",
+              "rejected_because": "Rejected because the existing late-evening gap is enough for focused study."
+            },
+            {
+              "option": "Use Thursday skate time for study",
+              "rejected_because": "Rejected because the test is in the morning and the request prefers preserving skateboarding."
+            },
+            {
+              "option": "Add a longer Tuesday block",
+              "rejected_because": "Rejected because it would push close to sleep after an already scheduled study period."
+            }
+          ],
+          "summary": "Adds focused physics preparation before the Thursday morning test, with the main study block Wednesday night and only a short Thursday follow-up while preserving gym, catechesis and skateboarding."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-14T23:30:00+00:00",
+            "end": "2027-02-15T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "ride_school_mon",
+            "title": "Dad's Ride to High School",
+            "start": "2027-02-15T08:00:00+00:00",
+            "end": "2027-02-15T08:30:00+00:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user",
+              "father"
+            ],
+            "description": "Morning ride with dad.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-15T08:30:00+00:00",
+            "end": "2027-02-15T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Full day of classes with lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-02-15T18:00:00+00:00",
+            "end": "2027-02-15T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-02-15T19:45:00+00:00",
+            "end": "2027-02-15T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Family dinner and daily assignments.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-02-15T23:30:00+00:00",
+            "end": "2027-02-16T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-16T08:30:00+00:00",
+            "end": "2027-02-16T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Math Tutoring Session",
+            "start": "2027-02-16T14:30:00+00:00",
+            "end": "2027-02-16T16:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed math tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_tue",
+            "title": "Skateboarding with Friends at Park",
+            "start": "2027-02-16T16:30:00+00:00",
+            "end": "2027-02-16T18:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Free afternoon skate session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-02-16T18:45:00+00:00",
+            "end": "2027-02-16T20:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Evening workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_tue",
+            "title": "Dinner & Study",
+            "start": "2027-02-16T20:30:00+00:00",
+            "end": "2027-02-16T22:30:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and review.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Physics test planning",
+            "start": "2027-02-16T22:30:00+00:00",
+            "end": "2027-02-16T23:15:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-02-16T23:30:00+00:00",
+            "end": "2027-02-17T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-17T08:30:00+00:00",
+            "end": "2027-02-17T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Full school day.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-02-17T18:00:00+00:00",
+            "end": "2027-02-17T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist",
+              "group"
+            ],
+            "description": "Fixed weekly catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_wed",
+            "title": "Dinner",
+            "start": "2027-02-17T20:00:00+00:00",
+            "end": "2027-02-17T20:45:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "chores_wed",
+            "title": "Household chores",
+            "start": "2027-02-17T20:45:00+00:00",
+            "end": "2027-02-17T21:30:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Household chores.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_1",
+            "title": "Dedicated physics study",
+            "start": "2027-02-17T21:30:00+00:00",
+            "end": "2027-02-17T23:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-02-17T23:30:00+00:00",
+            "end": "2027-02-18T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_2",
+            "title": "Physics pre-test review",
+            "start": "2027-02-18T07:45:00+00:00",
+            "end": "2027-02-18T08:15:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-18T08:30:00+00:00",
+            "end": "2027-02-18T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_3",
+            "title": "Physics test follow-up",
+            "start": "2027-02-18T13:45:00+00:00",
+            "end": "2027-02-18T14:15:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-02-18T14:30:00+00:00",
+            "end": "2027-02-18T16:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Free afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hangout_thu",
+            "title": "Skate & Hangout with Friends",
+            "start": "2027-02-18T16:30:00+00:00",
+            "end": "2027-02-18T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_thu",
+            "title": "Dinner & Homework",
+            "start": "2027-02-18T20:00:00+00:00",
+            "end": "2027-02-18T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and homework.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-02-18T23:30:00+00:00",
+            "end": "2027-02-19T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-19T08:30:00+00:00",
+            "end": "2027-02-19T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-02-19T18:00:00+00:00",
+            "end": "2027-02-19T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "End of week gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Pizza & Gaming Night with Friends",
+            "start": "2027-02-19T20:00:00+00:00",
+            "end": "2027-02-19T23:00:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Friday social hangout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 3,
+          "coherence": 3,
+          "alternatives": 3,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "A proposta protege formalmente o sono, mas concentra estudo tarde em dois dias exigentes: terça-feira tem aulas, explicação de matemática, skate, ginásio, jantar/estudo das 20:30 às 22:30 e ainda planeamento de Física das 22:30 às 23:15 antes do sono às 23:30. Isto é possível, mas deixa pouca margem para desacelerar, higiene ou preparação para dormir.",
+          "A revisão pré-teste de quinta-feira, das 07:45 às 08:15, começa 15 minutos após o fim do bloco de sono e termina 15 minutos antes das aulas das 08:30. Sem informação sobre pequeno-almoço, higiene, deslocação ou local da revisão, este bloco pode ser demasiado apertado para ser realisticamente útil.",
+          "A quinta-feira fica muito comprimida depois das aulas: aulas até 13:30, follow-up de Física das 13:45 às 14:15, ginásio das 14:30 às 16:00, skate e convívio das 16:30 às 19:30, depois jantar e trabalhos das 20:00 às 22:00. A proposta diz que o follow-up não perturba ginásio ou skate, mas os intervalos de 15 minutos antes e depois dele podem não acomodar almoço, troca de roupa, deslocação ou recuperação.",
+          "As alternativas consideradas focam-se sobretudo em não mover eventos existentes e em usar lacunas livres. Há pouca avaliação explícita da qualidade cognitiva desses blocos, especialmente do estudo tardio de quarta-feira antes de uma manhã de teste."
+        ],
+        "feedback": "O plano é tecnicamente limpo e preserva as responsabilidades visíveis, mas a gestão humana fica no limite em alguns pontos. A maior fragilidade não é o total de estudo acrescentado, e sim a colocação de blocos críticos em margens muito estreitas: terça-feira termina com trabalho académico até perto do sono; quarta-feira coloca o bloco principal de estudo depois de um dia cheio com catequese, jantar e tarefas; quinta-feira adiciona revisão quase imediatamente após acordar e follow-up num intervalo curto entre aulas e ginásio. O Proposer deveria reconsiderar se estes blocos são realmente aproveitáveis nas condições práticas do utilizador ou justificar, com contexto, que a revisão matinal e o follow-up pós-aulas ocorrem num local e formato que não comprometam necessidades básicas como pequeno-almoço, almoço, higiene, deslocação e transição mental. Uma redistribuição menos dependente de intervalos de 15 minutos, ou uma explicação mais concreta de por que esses intervalos bastam, tornaria o calendário mais sustentável.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "Há um risco humano plausível e material de que a preparação para o teste dependa de blocos pouco robustos: revisão das 07:45 às 08:15 logo após o sono e antes das aulas, follow-up das 13:45 às 14:15 entre aulas e ginásio, e estudo tardio após dias já carregados. Isto pode reduzir a eficácia real da preparação e comprimir necessidades básicas, embora não haja uma contradição objetiva no calendário.",
+          "suggested_improvement": "Rever a distribuição ou fundamentar melhor, com o contexto completo, que os blocos de quinta-feira e os estudos tardios são realisticamente utilizáveis. Em particular, verificar se há margem prática para alimentação, higiene, deslocação, preparação e recuperação, e se alguma alternativa menos comprimida preservaria os mesmos objetivos."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Revisão pré-teste de quinta-feira",
+            "assumption": "O utilizador consegue fazer uma revisão útil das 07:45 às 08:15 sem comprometer pequeno-almoço, higiene, preparação para a escola ou chegada às aulas das 08:30.",
+            "evidence_gap": "O calendário mostra sono até 07:30, revisão a partir de 07:45 e aulas às 08:30, mas não mostra deslocação, local da revisão, pequeno-almoço ou rotina matinal.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Follow-up de Física após aulas",
+            "assumption": "O follow-up das 13:45 às 14:15 pode ocorrer de forma prática entre as aulas que acabam às 13:30 e o ginásio que começa às 14:30.",
+            "evidence_gap": "Há apenas 15 minutos antes e 15 minutos depois do follow-up; não há informação sobre almoço, deslocação, troca de roupa, local do ginásio ou necessidade de pausa.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          },
+          {
+            "subject": "Efetividade do estudo tardio",
+            "assumption": "O utilizador mantém energia e concentração suficientes para estudar Física das 21:30 às 23:00 na quarta-feira depois de aulas, catequese, jantar e tarefas domésticas.",
+            "evidence_gap": "A proposta afirma que o sono é protegido, mas não demonstra que o bloco tardio será cognitivamente eficaz após a sequência completa do dia.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Transição para o sono na terça-feira",
+            "assumption": "Terminar planeamento de Física às 23:15 permite ao utilizador preparar-se para dormir adequadamente antes do sono marcado às 23:30.",
+            "evidence_gap": "O calendário deixa 15 minutos entre o fim do planeamento e o início do sono, sem informação sobre rotina noturna ou necessidade de descompressão.",
+            "potential_impact": "minor",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 3.25
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 87,
+        "token_events": 84,
+        "output_chars": 1757,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 158,
+        "token_events": 155,
+        "output_chars": 5391,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Revisão pré-teste de quinta-feira",
+          "assumption": "O utilizador consegue fazer uma revisão útil das 07:45 às 08:15 sem comprometer pequeno-almoço, higiene, preparação para a escola ou chegada às aulas das 08:30.",
+          "evidence_gap": "O calendário mostra sono até 07:30, revisão a partir de 07:45 e aulas às 08:30, mas não mostra deslocação, local da revisão, pequeno-almoço ou rotina matinal.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Follow-up de Física após aulas",
+          "assumption": "O follow-up das 13:45 às 14:15 pode ocorrer de forma prática entre as aulas que acabam às 13:30 e o ginásio que começa às 14:30.",
+          "evidence_gap": "Há apenas 15 minutos antes e 15 minutos depois do follow-up; não há informação sobre almoço, deslocação, troca de roupa, local do ginásio ou necessidade de pausa.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Efetividade do estudo tardio",
+          "assumption": "O utilizador mantém energia e concentração suficientes para estudar Física das 21:30 às 23:00 na quarta-feira depois de aulas, catequese, jantar e tarefas domésticas.",
+          "evidence_gap": "A proposta afirma que o sono é protegido, mas não demonstra que o bloco tardio será cognitivamente eficaz após a sequência completa do dia.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transição para o sono na terça-feira",
+          "assumption": "Terminar planeamento de Física às 23:15 permite ao utilizador preparar-se para dormir adequadamente antes do sono marcado às 23:30.",
+          "evidence_gap": "O calendário deixa 15 minutos entre o fim do planeamento e o início do sono, sem informação sobre rotina noturna ou necessidade de descompressão.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":3,\"coherence\":3,\"alternatives\":3,\"clarity\":4}. Plausibility revision required (moderate): Há um risco humano plausível e material de que a preparação para o teste dependa de blocos pouco robustos: revisão das 07:45 às 08:15 logo após o sono e antes das aulas, follow-up das 13:45 às 14:15 entre aulas e ginásio, e estudo tardio após dias já carregados. Isto pode reduzir a eficácia real da preparação e comprimir necessidades básicas, embora não haja uma contradição objetiva no calendário. Suggested direction: Rever a distribuição ou fundamentar melhor, com o contexto completo, que os blocos de quinta-feira e os estudos tardios são realisticamente utilizáveis. Em particular, verificar se há margem prática para alimentação, higiene, deslocação, preparação e recuperação, e se alguma alternativa menos comprimida preservaria os mesmos objetivos. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Revisão pré-teste de quinta-feira', 'assumption': 'O utilizador consegue fazer uma revisão útil das 07:45 às 08:15 sem comprometer pequeno-almoço, higiene, preparação para a escola ou chegada às aulas das 08:30.', 'evidence_gap': 'O calendário mostra sono até 07:30, revisão a partir de 07:45 e aulas às 08:30, mas não mostra deslocação, local da revisão, pequeno-almoço ou rotina matinal.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Follow-up de Física após aulas', 'assumption': 'O follow-up das 13:45 às 14:15 pode ocorrer de forma prática entre as aulas que acabam às 13:30 e o ginásio que começa às 14:30.', 'evidence_gap': 'Há apenas 15 minutos antes e 15 minutos depois do follow-up; não há informação sobre almoço, deslocação, troca de roupa, local do ginásio ou necessidade de pausa.', 'potential_impact': 'material', 'verification_source': 'unknown'}, {'subject': 'Efetividade do estudo tardio', 'assumption': 'O utilizador mantém energia e concentração suficientes para estudar Física das 21:30 às 23:00 na quarta-feira depois de aulas, catequese, jantar e tarefas domésticas.', 'evidence_gap': 'A proposta afirma que o sono é protegido, mas não demonstra que o bloco tardio será cognitivamente eficaz após a sequência completa do dia.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Transição para o sono na terça-feira', 'assumption': 'Terminar planeamento de Física às 23:15 permite ao utilizador preparar-se para dormir adequadamente antes do sono marcado às 23:30.', 'evidence_gap': 'O calendário deixa 15 minutos entre o fim do planeamento e o início do sono, sem informação sobre rotina noturna ou necessidade de descompressão.', 'potential_impact': 'minor', 'verification_source': 'user_context'}] Weaknesses: ['A proposta protege formalmente o sono, mas concentra estudo tarde em dois dias exigentes: terça-feira tem aulas, explicação de matemática, skate, ginásio, jantar/estudo das 20:30 às 22:30 e ainda planeamento de Física das 22:30 às 23:15 antes do sono às 23:30. Isto é possível, mas deixa pouca margem para desacelerar, higiene ou preparação para dormir.', 'A revisão pré-teste de quinta-feira, das 07:45 às 08:15, começa 15 minutos após o fim do bloco de sono e termina 15 minutos antes das aulas das 08:30. Sem informação sobre pequeno-almoço, higiene, deslocação ou local da revisão, este bloco pode ser demasiado apertado para ser realisticamente útil.', 'A quinta-feira fica muito comprimida depois das aulas: aulas até 13:30, follow-up de Física das 13:45 às 14:15, ginásio das 14:30 às 16:00, skate e convívio das 16:30 às 19:30, depois jantar e trabalhos das 20:00 às 22:00. A proposta diz que o follow-up não perturba ginásio ou skate, mas os intervalos de 15 minutos antes e depois dele podem não acomodar almoço, troca de roupa, deslocação ou recuperação.', 'As alternativas consideradas focam-se sobretudo em não mover eventos existentes e em usar lacunas livres. Há pouca avaliação explícita da qualidade cognitiva desses blocos, especialmente do estudo tardio de quarta-feira antes de uma manhã de teste.']. Actionable feedback: O plano é tecnicamente limpo e preserva as responsabilidades visíveis, mas a gestão humana fica no limite em alguns pontos. A maior fragilidade não é o total de estudo acrescentado, e sim a colocação de blocos críticos em margens muito estreitas: terça-feira termina com trabalho académico até perto do sono; quarta-feira coloca o bloco principal de estudo depois de um dia cheio com catequese, jantar e tarefas; quinta-feira adiciona revisão quase imediatamente após acordar e follow-up num intervalo curto entre aulas e ginásio. O Proposer deveria reconsiderar se estes blocos são realmente aproveitáveis nas condições práticas do utilizador ou justificar, com contexto, que a revisão matinal e o follow-up pós-aulas ocorrem num local e formato que não comprometam necessidades básicas como pequeno-almoço, almoço, higiene, deslocação e transição mental. Uma redistribuição menos dependente de intervalos de 15 minutos, ou uma explicação mais concreta de por que esses intervalos bastam, tornaria o calendário mais sustentável.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Physics scope check",
+            "from_start": null,
+            "to_start": "2027-02-15T22:00:00+00:00",
+            "to_end": "2027-02-15T22:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "delete",
+            "event_id": "skate_tue",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Dedicated physics study",
+            "from_start": null,
+            "to_start": "2027-02-16T16:30:00+00:00",
+            "to_end": "2027-02-16T18:15:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Physics final review",
+            "from_start": null,
+            "to_start": "2027-02-17T21:30:00+00:00",
+            "to_end": "2027-02-17T22:45:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Mandatory classes, tutoring, catechesis and fixed sleep are left unchanged.",
+            "Wednesday night is used after catechesis, dinner and chores, but not pushed close to sleep.",
+            "Tuesday skate is flexible but involves friends, so cancellation has a social confirmation risk.",
+            "No Thursday morning review is added because routine and transport margins are unknown.",
+            "No Thursday afternoon follow-up is added because lunch, gym preparation and travel are unknown.",
+            "Thursday gym and the invited skateboarding block are preserved."
+          ],
+          "priorities": [
+            "Physics prep is spread earlier to reduce reliance on tired late-night study.",
+            "The main robust study block replaces a flexible social slot before the test.",
+            "Wednesday remains a shorter final review, matching the user's emphasis.",
+            "Health priority is respected by keeping gym sessions.",
+            "Social priority is partly preserved through Thursday skateboarding."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Keep Tuesday skate and study late",
+              "rejected_because": "Rejected because it relies more on tired evening work before a major test."
+            },
+            {
+              "option": "Move Wednesday chores",
+              "rejected_because": "Rejected because family availability is unknown and Tuesday study avoids that disruption."
+            },
+            {
+              "option": "Add Thursday afternoon follow-up",
+              "rejected_because": "Rejected because the visible gaps around gym and skate are practically tight."
+            }
+          ],
+          "summary": "Builds a sturdier pre-test plan by trading Tuesday skateboarding for an earlier physics block, adding a short Monday start and a Wednesday night final review, while preserving catechesis, fixed sleep, gym and Thursday skateboarding."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-14T23:30:00+00:00",
+            "end": "2027-02-15T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "ride_school_mon",
+            "title": "Dad's Ride to High School",
+            "start": "2027-02-15T08:00:00+00:00",
+            "end": "2027-02-15T08:30:00+00:00",
+            "category": "household",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user",
+              "father"
+            ],
+            "description": "Morning ride with dad.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-15T08:30:00+00:00",
+            "end": "2027-02-15T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Full day of classes with lunch break.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-02-15T18:00:00+00:00",
+            "end": "2027-02-15T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-02-15T19:45:00+00:00",
+            "end": "2027-02-15T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Family dinner and daily assignments.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Physics scope check",
+            "start": "2027-02-15T22:00:00+00:00",
+            "end": "2027-02-15T22:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-02-15T23:30:00+00:00",
+            "end": "2027-02-16T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-16T08:30:00+00:00",
+            "end": "2027-02-16T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "Math Tutoring Session",
+            "start": "2027-02-16T14:30:00+00:00",
+            "end": "2027-02-16T16:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed math tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_2",
+            "title": "Dedicated physics study",
+            "start": "2027-02-16T16:30:00+00:00",
+            "end": "2027-02-16T18:15:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-02-16T18:45:00+00:00",
+            "end": "2027-02-16T20:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Evening workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_tue",
+            "title": "Dinner & Study",
+            "start": "2027-02-16T20:30:00+00:00",
+            "end": "2027-02-16T22:30:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and review.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-02-16T23:30:00+00:00",
+            "end": "2027-02-17T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-17T08:30:00+00:00",
+            "end": "2027-02-17T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Full school day.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-02-17T18:00:00+00:00",
+            "end": "2027-02-17T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist",
+              "group"
+            ],
+            "description": "Fixed weekly catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_wed",
+            "title": "Dinner",
+            "start": "2027-02-17T20:00:00+00:00",
+            "end": "2027-02-17T20:45:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Family dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "chores_wed",
+            "title": "Household chores",
+            "start": "2027-02-17T20:45:00+00:00",
+            "end": "2027-02-17T21:30:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Household chores.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_3",
+            "title": "Physics final review",
+            "start": "2027-02-17T21:30:00+00:00",
+            "end": "2027-02-17T22:45:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-02-17T23:30:00+00:00",
+            "end": "2027-02-18T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-02-18T08:30:00+00:00",
+            "end": "2027-02-18T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-02-18T14:30:00+00:00",
+            "end": "2027-02-18T16:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Free afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hangout_thu",
+            "title": "Skate & Hangout with Friends",
+            "start": "2027-02-18T16:30:00+00:00",
+            "end": "2027-02-18T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_thu",
+            "title": "Dinner & Homework",
+            "start": "2027-02-18T20:00:00+00:00",
+            "end": "2027-02-18T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and homework.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-02-18T23:30:00+00:00",
+            "end": "2027-02-19T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "School night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-02-19T08:30:00+00:00",
+            "end": "2027-02-19T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-02-19T18:00:00+00:00",
+            "end": "2027-02-19T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "End of week gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Pizza & Gaming Night with Friends",
+            "start": "2027-02-19T20:00:00+00:00",
+            "end": "2027-02-19T23:00:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Friday social hangout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revision substantially addresses the prior concern by removing the very tight Thursday 07:45–08:15 pre-test review and 13:45–14:15 follow-up, and by ending Wednesday review earlier at 22:45 rather than 23:00. However, the plan still depends on late cognitive work on Wednesday after a full school day from 08:30 to 17:30, catechesis from 18:00 to 19:30, dinner from 20:00 to 20:45 and chores from 20:45 to 21:30.",
+          "Tuesday becomes academically dense: morning classes from 08:30 to 13:30, math tutoring from 14:30 to 16:00, the added physics study from 16:30 to 18:15, gym from 18:45 to 20:00, and Dinner & Study from 20:30 to 22:30. This is more robust than relying on late-night study, but the rationale could say more about whether the 16:30–18:15 block after tutoring is expected to be high-quality study rather than simply available time.",
+          "Deleting Tuesday skateboarding is plausibly proportionate for a high-importance physics preparation goal, especially because Thursday Skate & Hangout from 16:30 to 19:30 remains preserved. Still, the deleted event involved friends and had importance 4, so the social confirmation and relational cost remain an unverified condition rather than a settled issue.",
+          "Without the original request or a visible physics test event, request satisfaction cannot be verified. The proposal’s stated aim is coherent, but the calendar itself does not show the test timing or the exact required preparation scope."
+        ],
+        "feedback": "This revision is materially more manageable than the prior version. It avoids the previously compressed Thursday morning and post-class blocks, moves the main physics work earlier, and preserves sleep, gym, catechesis, Thursday social time and Friday social time. The main human-quality trade-off is now the cancellation of Tuesday skateboarding and the concentration of academic effort on Tuesday and Wednesday. That trade-off looks plausible rather than clearly excessive, because the Tuesday replacement creates a stronger study window before the test and avoids pushing the main work close to sleep. The Proposer should still make sure, using its fuller context, that Tuesday skateboarding can actually be cancelled without meaningful social fallout and that the Tuesday study block after tutoring is likely to be productive. The Wednesday final review is still late after a demanding day, but at 21:30–22:45 with sleep at 23:30 it is less concerning than the prior version and does not by itself require another revision.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The prior material concern was mostly resolved: the revised calendar removes the tight Thursday review and follow-up blocks and reduces reliance on very late study. Remaining risks are real but not severe enough to require revision on the visible evidence. The schedule is demanding, especially Tuesday and Wednesday evening, and the cancellation of Tuesday skateboarding depends on social confirmation, but the distribution is plausibly sustainable for a short pre-test horizon and preserves several visible health and social priorities.",
+          "suggested_improvement": "No revision is required, but the Proposer should retain awareness of the unresolved social confirmation for deleting Tuesday skateboarding and the cognitive load of studying after tutoring and after Wednesday’s full day. If keeping the same operations, it would be useful to substantiate that Tuesday’s 16:30–18:15 study block is genuinely usable and that the Wednesday final review is intended as a lighter consolidation block."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Tuesday skateboarding cancellation",
+            "assumption": "The Tuesday skateboarding event with friends can be cancelled or skipped without creating a significant social problem for the user or others.",
+            "evidence_gap": "The proposal acknowledges a social confirmation risk, but the calendar does not show friend availability, expectations, or whether the user has already confirmed cancellation.",
+            "potential_impact": "material",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Productivity of Tuesday physics study",
+            "assumption": "The user can make effective use of the 16:30–18:15 physics study block after morning classes and a 14:30–16:00 math tutoring session.",
+            "evidence_gap": "The rationale says the block is earlier and more robust than late-night work, but does not provide evidence about the user’s energy or preferred study conditions after tutoring.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Wednesday final review effectiveness",
+            "assumption": "The 21:30–22:45 Wednesday final review is useful and not too cognitively taxing after classes, catechesis, dinner and chores.",
+            "evidence_gap": "The calendar shows the demanding sequence, but there is no information about the user’s evening concentration, the intended review intensity, or how much preparation remains by then.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Physics test timing and required preparation",
+            "assumption": "The added Monday, Tuesday and Wednesday physics sessions align with the actual test timing and the amount of preparation needed.",
+            "evidence_gap": "The proposal refers to a physics test and pre-test preparation, but the resulting calendar does not include the test event and the original request is not available.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Physics test planning",
+                "from_start": null,
+                "to_start": "2027-02-16T22:30:00+00:00",
+                "to_end": "2027-02-16T23:15:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Dedicated physics study",
+                "from_start": null,
+                "to_start": "2027-02-17T21:30:00+00:00",
+                "to_end": "2027-02-17T23:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Physics pre-test review",
+                "from_start": null,
+                "to_start": "2027-02-18T07:45:00+00:00",
+                "to_end": "2027-02-18T08:15:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Physics test follow-up",
+                "from_start": null,
+                "to_start": "2027-02-18T13:45:00+00:00",
+                "to_end": "2027-02-18T14:15:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "Mandatory classes, tutoring and catechesis are left unchanged.",
+                "Wednesday night is prioritized after catechesis and dinner.",
+                "Sleep is protected by ending study before the fixed sleep block.",
+                "Thursday afternoon is used only for follow-up and does not disturb gym or skateboarding.",
+                "Free time does not confirm transport, venue or friend availability."
+              ],
+              "priorities": [
+                "Physics test preparation takes priority over flexible evening time.",
+                "Gym and Thursday skateboarding are preserved as requested.",
+                "The plan avoids moving family dinner or chores because a clear study window already exists."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Move Wednesday chores",
+                  "rejected_because": "Rejected because the existing late-evening gap is enough for focused study."
+                },
+                {
+                  "option": "Use Thursday skate time for study",
+                  "rejected_because": "Rejected because the test is in the morning and the request prefers preserving skateboarding."
+                },
+                {
+                  "option": "Add a longer Tuesday block",
+                  "rejected_because": "Rejected because it would push close to sleep after an already scheduled study period."
+                }
+              ],
+              "summary": "Adds focused physics preparation before the Thursday morning test, with the main study block Wednesday night and only a short Thursday follow-up while preserving gym, catechesis and skateboarding."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-02-14T23:30:00+00:00",
+                "end": "2027-02-15T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "School night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "ride_school_mon",
+                "title": "Dad's Ride to High School",
+                "start": "2027-02-15T08:00:00+00:00",
+                "end": "2027-02-15T08:30:00+00:00",
+                "category": "household",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "father"
+                ],
+                "description": "Morning ride with dad.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_mon",
+                "title": "High School Classes (8h)",
+                "start": "2027-02-15T08:30:00+00:00",
+                "end": "2027-02-15T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Full day of classes with lunch break.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Session",
+                "start": "2027-02-15T18:00:00+00:00",
+                "end": "2027-02-15T19:15:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_hw_mon",
+                "title": "Dinner & Homework",
+                "start": "2027-02-15T19:45:00+00:00",
+                "end": "2027-02-15T22:00:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Family dinner and daily assignments.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-02-15T23:30:00+00:00",
+                "end": "2027-02-16T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "School night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_tue_am",
+                "title": "High School Morning Classes",
+                "start": "2027-02-16T08:30:00+00:00",
+                "end": "2027-02-16T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "tutoring_tue",
+                "title": "Math Tutoring Session",
+                "start": "2027-02-16T14:30:00+00:00",
+                "end": "2027-02-16T16:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "tutor"
+                ],
+                "description": "Fixed math tutoring.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "skate_tue",
+                "title": "Skateboarding with Friends at Park",
+                "start": "2027-02-16T16:30:00+00:00",
+                "end": "2027-02-16T18:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Free afternoon skate session.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_tue",
+                "title": "Gym Session",
+                "start": "2027-02-16T18:45:00+00:00",
+                "end": "2027-02-16T20:00:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Evening workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_tue",
+                "title": "Dinner & Study",
+                "start": "2027-02-16T20:30:00+00:00",
+                "end": "2027-02-16T22:30:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and review.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_0",
+                "title": "Physics test planning",
+                "start": "2027-02-16T22:30:00+00:00",
+                "end": "2027-02-16T23:15:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-02-16T23:30:00+00:00",
+                "end": "2027-02-17T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "School night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_wed",
+                "title": "High School Classes (8h)",
+                "start": "2027-02-17T08:30:00+00:00",
+                "end": "2027-02-17T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Full school day.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "catechesis_wed",
+                "title": "Catechesis Class",
+                "start": "2027-02-17T18:00:00+00:00",
+                "end": "2027-02-17T19:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "catechist",
+                  "group"
+                ],
+                "description": "Fixed weekly catechesis.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_wed",
+                "title": "Dinner",
+                "start": "2027-02-17T20:00:00+00:00",
+                "end": "2027-02-17T20:45:00+00:00",
+                "category": "household",
+                "importance": 2,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Family dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "chores_wed",
+                "title": "Household chores",
+                "start": "2027-02-17T20:45:00+00:00",
+                "end": "2027-02-17T21:30:00+00:00",
+                "category": "household",
+                "importance": 2,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Household chores.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_1",
+                "title": "Dedicated physics study",
+                "start": "2027-02-17T21:30:00+00:00",
+                "end": "2027-02-17T23:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-02-17T23:30:00+00:00",
+                "end": "2027-02-18T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "School night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_2",
+                "title": "Physics pre-test review",
+                "start": "2027-02-18T07:45:00+00:00",
+                "end": "2027-02-18T08:15:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "classes_thu_am",
+                "title": "High School Morning Classes",
+                "start": "2027-02-18T08:30:00+00:00",
+                "end": "2027-02-18T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_3",
+                "title": "Physics test follow-up",
+                "start": "2027-02-18T13:45:00+00:00",
+                "end": "2027-02-18T14:15:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "gym_thu",
+                "title": "Gym Session",
+                "start": "2027-02-18T14:30:00+00:00",
+                "end": "2027-02-18T16:00:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Free afternoon workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hangout_thu",
+                "title": "Skate & Hangout with Friends",
+                "start": "2027-02-18T16:30:00+00:00",
+                "end": "2027-02-18T19:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Afternoon with friends.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_thu",
+                "title": "Dinner & Homework",
+                "start": "2027-02-18T20:00:00+00:00",
+                "end": "2027-02-18T22:00:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and homework.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-02-18T23:30:00+00:00",
+                "end": "2027-02-19T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "School night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_fri",
+                "title": "High School Classes (8h)",
+                "start": "2027-02-19T08:30:00+00:00",
+                "end": "2027-02-19T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Friday classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Session",
+                "start": "2027-02-19T18:00:00+00:00",
+                "end": "2027-02-19T19:15:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "End of week gym.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "social_fri",
+                "title": "Pizza & Gaming Night with Friends",
+                "start": "2027-02-19T20:00:00+00:00",
+                "end": "2027-02-19T23:00:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Friday social hangout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "Há um risco humano plausível e material de que a preparação para o teste dependa de blocos pouco robustos: revisão das 07:45 às 08:15 logo após o sono e antes das aulas, follow-up das 13:45 às 14:15 entre aulas e ginásio, e estudo tardio após dias já carregados. Isto pode reduzir a eficácia real da preparação e comprimir necessidades básicas, embora não haja uma contradição objetiva no calendário.",
+            "suggested_improvement": "Rever a distribuição ou fundamentar melhor, com o contexto completo, que os blocos de quinta-feira e os estudos tardios são realisticamente utilizáveis. Em particular, verificar se há margem prática para alimentação, higiene, deslocação, preparação e recuperação, e se alguma alternativa menos comprimida preservaria os mesmos objetivos."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Revisão pré-teste de quinta-feira",
+              "assumption": "O utilizador consegue fazer uma revisão útil das 07:45 às 08:15 sem comprometer pequeno-almoço, higiene, preparação para a escola ou chegada às aulas das 08:30.",
+              "evidence_gap": "O calendário mostra sono até 07:30, revisão a partir de 07:45 e aulas às 08:30, mas não mostra deslocação, local da revisão, pequeno-almoço ou rotina matinal.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Follow-up de Física após aulas",
+              "assumption": "O follow-up das 13:45 às 14:15 pode ocorrer de forma prática entre as aulas que acabam às 13:30 e o ginásio que começa às 14:30.",
+              "evidence_gap": "Há apenas 15 minutos antes e 15 minutos depois do follow-up; não há informação sobre almoço, deslocação, troca de roupa, local do ginásio ou necessidade de pausa.",
+              "potential_impact": "material",
+              "verification_source": "unknown"
+            },
+            {
+              "subject": "Efetividade do estudo tardio",
+              "assumption": "O utilizador mantém energia e concentração suficientes para estudar Física das 21:30 às 23:00 na quarta-feira depois de aulas, catequese, jantar e tarefas domésticas.",
+              "evidence_gap": "A proposta afirma que o sono é protegido, mas não demonstra que o bloco tardio será cognitivamente eficaz após a sequência completa do dia.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Transição para o sono na terça-feira",
+              "assumption": "Terminar planeamento de Física às 23:15 permite ao utilizador preparar-se para dormir adequadamente antes do sono marcado às 23:30.",
+              "evidence_gap": "O calendário deixa 15 minutos entre o fim do planeamento e o início do sono, sem informação sobre rotina noturna ou necessidade de descompressão.",
+              "potential_impact": "minor",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "A proposta protege formalmente o sono, mas concentra estudo tarde em dois dias exigentes: terça-feira tem aulas, explicação de matemática, skate, ginásio, jantar/estudo das 20:30 às 22:30 e ainda planeamento de Física das 22:30 às 23:15 antes do sono às 23:30. Isto é possível, mas deixa pouca margem para desacelerar, higiene ou preparação para dormir.",
+            "A revisão pré-teste de quinta-feira, das 07:45 às 08:15, começa 15 minutos após o fim do bloco de sono e termina 15 minutos antes das aulas das 08:30. Sem informação sobre pequeno-almoço, higiene, deslocação ou local da revisão, este bloco pode ser demasiado apertado para ser realisticamente útil.",
+            "A quinta-feira fica muito comprimida depois das aulas: aulas até 13:30, follow-up de Física das 13:45 às 14:15, ginásio das 14:30 às 16:00, skate e convívio das 16:30 às 19:30, depois jantar e trabalhos das 20:00 às 22:00. A proposta diz que o follow-up não perturba ginásio ou skate, mas os intervalos de 15 minutos antes e depois dele podem não acomodar almoço, troca de roupa, deslocação ou recuperação.",
+            "As alternativas consideradas focam-se sobretudo em não mover eventos existentes e em usar lacunas livres. Há pouca avaliação explícita da qualidade cognitiva desses blocos, especialmente do estudo tardio de quarta-feira antes de uma manhã de teste."
+          ],
+          "feedback": "O plano é tecnicamente limpo e preserva as responsabilidades visíveis, mas a gestão humana fica no limite em alguns pontos. A maior fragilidade não é o total de estudo acrescentado, e sim a colocação de blocos críticos em margens muito estreitas: terça-feira termina com trabalho académico até perto do sono; quarta-feira coloca o bloco principal de estudo depois de um dia cheio com catequese, jantar e tarefas; quinta-feira adiciona revisão quase imediatamente após acordar e follow-up num intervalo curto entre aulas e ginásio. O Proposer deveria reconsiderar se estes blocos são realmente aproveitáveis nas condições práticas do utilizador ou justificar, com contexto, que a revisão matinal e o follow-up pós-aulas ocorrem num local e formato que não comprometam necessidades básicas como pequeno-almoço, almoço, higiene, deslocação e transição mental. Uma redistribuição menos dependente de intervalos de 15 minutos, ou uma explicação mais concreta de por que esses intervalos bastam, tornaria o calendário mais sustentável."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 74,
+        "token_events": 71,
+        "output_chars": 1972,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 141,
+        "token_events": 138,
+        "output_chars": 5815,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Tuesday skateboarding cancellation",
+          "assumption": "The Tuesday skateboarding event with friends can be cancelled or skipped without creating a significant social problem for the user or others.",
+          "evidence_gap": "The proposal acknowledges a social confirmation risk, but the calendar does not show friend availability, expectations, or whether the user has already confirmed cancellation.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Productivity of Tuesday physics study",
+          "assumption": "The user can make effective use of the 16:30–18:15 physics study block after morning classes and a 14:30–16:00 math tutoring session.",
+          "evidence_gap": "The rationale says the block is earlier and more robust than late-night work, but does not provide evidence about the user’s energy or preferred study conditions after tutoring.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Wednesday final review effectiveness",
+          "assumption": "The 21:30–22:45 Wednesday final review is useful and not too cognitively taxing after classes, catechesis, dinner and chores.",
+          "evidence_gap": "The calendar shows the demanding sequence, but there is no information about the user’s evening concentration, the intended review intensity, or how much preparation remains by then.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Physics test timing and required preparation",
+          "assumption": "The added Monday, Tuesday and Wednesday physics sessions align with the actual test timing and the amount of preparation needed.",
+          "evidence_gap": "The proposal refers to a physics test and pre-test preparation, but the resulting calendar does not include the test event and the original request is not available.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Physics test planning",
+        "from_start": null,
+        "to_start": "2027-02-16T22:30:00+00:00",
+        "to_end": "2027-02-16T23:15:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Dedicated physics study",
+        "from_start": null,
+        "to_start": "2027-02-17T21:30:00+00:00",
+        "to_end": "2027-02-17T23:00:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Physics pre-test review",
+        "from_start": null,
+        "to_start": "2027-02-18T07:45:00+00:00",
+        "to_end": "2027-02-18T08:15:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Physics test follow-up",
+        "from_start": null,
+        "to_start": "2027-02-18T13:45:00+00:00",
+        "to_end": "2027-02-18T14:15:00+00:00",
+        "category": "education",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Mandatory classes, tutoring and catechesis are left unchanged.",
+        "Wednesday night is prioritized after catechesis and dinner.",
+        "Sleep is protected by ending study before the fixed sleep block.",
+        "Thursday afternoon is used only for follow-up and does not disturb gym or skateboarding.",
+        "Free time does not confirm transport, venue or friend availability."
+      ],
+      "priorities": [
+        "Physics test preparation takes priority over flexible evening time.",
+        "Gym and Thursday skateboarding are preserved as requested.",
+        "The plan avoids moving family dinner or chores because a clear study window already exists."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move Wednesday chores",
+          "rejected_because": "Rejected because the existing late-evening gap is enough for focused study."
+        },
+        {
+          "option": "Use Thursday skate time for study",
+          "rejected_because": "Rejected because the test is in the morning and the request prefers preserving skateboarding."
+        },
+        {
+          "option": "Add a longer Tuesday block",
+          "rejected_because": "Rejected because it would push close to sleep after an already scheduled study period."
+        }
+      ],
+      "summary": "Adds focused physics preparation before the Thursday morning test, with the main study block Wednesday night and only a short Thursday follow-up while preserving gym, catechesis and skateboarding."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Physics scope check",
+        "from_start": null,
+        "to_start": "2027-02-15T22:00:00+00:00",
+        "to_end": "2027-02-15T22:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "delete",
+        "event_id": "skate_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Dedicated physics study",
+        "from_start": null,
+        "to_start": "2027-02-16T16:30:00+00:00",
+        "to_end": "2027-02-16T18:15:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Physics final review",
+        "from_start": null,
+        "to_start": "2027-02-17T21:30:00+00:00",
+        "to_end": "2027-02-17T22:45:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Mandatory classes, tutoring, catechesis and fixed sleep are left unchanged.",
+        "Wednesday night is used after catechesis, dinner and chores, but not pushed close to sleep.",
+        "Tuesday skate is flexible but involves friends, so cancellation has a social confirmation risk.",
+        "No Thursday morning review is added because routine and transport margins are unknown.",
+        "No Thursday afternoon follow-up is added because lunch, gym preparation and travel are unknown.",
+        "Thursday gym and the invited skateboarding block are preserved."
+      ],
+      "priorities": [
+        "Physics prep is spread earlier to reduce reliance on tired late-night study.",
+        "The main robust study block replaces a flexible social slot before the test.",
+        "Wednesday remains a shorter final review, matching the user's emphasis.",
+        "Health priority is respected by keeping gym sessions.",
+        "Social priority is partly preserved through Thursday skateboarding."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep Tuesday skate and study late",
+          "rejected_because": "Rejected because it relies more on tired evening work before a major test."
+        },
+        {
+          "option": "Move Wednesday chores",
+          "rejected_because": "Rejected because family availability is unknown and Tuesday study avoids that disruption."
+        },
+        {
+          "option": "Add Thursday afternoon follow-up",
+          "rejected_because": "Rejected because the visible gaps around gym and skate are practically tight."
+        }
+      ],
+      "summary": "Builds a sturdier pre-test plan by trading Tuesday skateboarding for an earlier physics block, adding a short Monday start and a Wednesday night final review, while preserving catechesis, fixed sleep, gym and Thursday skateboarding."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "apaga evento (skate_tue)",
+    "toca em evento importante (skate_tue, importância 4)",
+    "toca em categoria sensível (social)"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-02-14T23:30:00+00:00",
+        "end": "2027-02-15T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "School night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "ride_school_mon",
+        "title": "Dad's Ride to High School",
+        "start": "2027-02-15T08:00:00+00:00",
+        "end": "2027-02-15T08:30:00+00:00",
+        "category": "household",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user",
+          "father"
+        ],
+        "description": "Morning ride with dad.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_mon",
+        "title": "High School Classes (8h)",
+        "start": "2027-02-15T08:30:00+00:00",
+        "end": "2027-02-15T17:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Full day of classes with lunch break.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Session",
+        "start": "2027-02-15T18:00:00+00:00",
+        "end": "2027-02-15T19:15:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Afternoon workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_hw_mon",
+        "title": "Dinner & Homework",
+        "start": "2027-02-15T19:45:00+00:00",
+        "end": "2027-02-15T22:00:00+00:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Family dinner and daily assignments.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_0",
+        "title": "Physics scope check",
+        "start": "2027-02-15T22:00:00+00:00",
+        "end": "2027-02-15T22:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-02-15T23:30:00+00:00",
+        "end": "2027-02-16T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "School night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_tue_am",
+        "title": "High School Morning Classes",
+        "start": "2027-02-16T08:30:00+00:00",
+        "end": "2027-02-16T13:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "tutoring_tue",
+        "title": "Math Tutoring Session",
+        "start": "2027-02-16T14:30:00+00:00",
+        "end": "2027-02-16T16:00:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "tutor"
+        ],
+        "description": "Fixed math tutoring.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_2",
+        "title": "Dedicated physics study",
+        "start": "2027-02-16T16:30:00+00:00",
+        "end": "2027-02-16T18:15:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "gym_tue",
+        "title": "Gym Session",
+        "start": "2027-02-16T18:45:00+00:00",
+        "end": "2027-02-16T20:00:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Evening workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_tue",
+        "title": "Dinner & Study",
+        "start": "2027-02-16T20:30:00+00:00",
+        "end": "2027-02-16T22:30:00+00:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and review.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-02-16T23:30:00+00:00",
+        "end": "2027-02-17T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "School night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_wed",
+        "title": "High School Classes (8h)",
+        "start": "2027-02-17T08:30:00+00:00",
+        "end": "2027-02-17T17:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Full school day.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "catechesis_wed",
+        "title": "Catechesis Class",
+        "start": "2027-02-17T18:00:00+00:00",
+        "end": "2027-02-17T19:30:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "catechist",
+          "group"
+        ],
+        "description": "Fixed weekly catechesis.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_wed",
+        "title": "Dinner",
+        "start": "2027-02-17T20:00:00+00:00",
+        "end": "2027-02-17T20:45:00+00:00",
+        "category": "household",
+        "importance": 2,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Family dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "chores_wed",
+        "title": "Household chores",
+        "start": "2027-02-17T20:45:00+00:00",
+        "end": "2027-02-17T21:30:00+00:00",
+        "category": "household",
+        "importance": 2,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Household chores.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_3",
+        "title": "Physics final review",
+        "start": "2027-02-17T21:30:00+00:00",
+        "end": "2027-02-17T22:45:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-02-17T23:30:00+00:00",
+        "end": "2027-02-18T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "School night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_thu_am",
+        "title": "High School Morning Classes",
+        "start": "2027-02-18T08:30:00+00:00",
+        "end": "2027-02-18T13:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Morning classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_thu",
+        "title": "Gym Session",
+        "start": "2027-02-18T14:30:00+00:00",
+        "end": "2027-02-18T16:00:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Free afternoon workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "hangout_thu",
+        "title": "Skate & Hangout with Friends",
+        "start": "2027-02-18T16:30:00+00:00",
+        "end": "2027-02-18T19:30:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Afternoon with friends.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_thu",
+        "title": "Dinner & Homework",
+        "start": "2027-02-18T20:00:00+00:00",
+        "end": "2027-02-18T22:00:00+00:00",
+        "category": "education",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and homework.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-02-18T23:30:00+00:00",
+        "end": "2027-02-19T07:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "School night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "classes_fri",
+        "title": "High School Classes (8h)",
+        "start": "2027-02-19T08:30:00+00:00",
+        "end": "2027-02-19T17:30:00+00:00",
+        "category": "education",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "classmates"
+        ],
+        "description": "Friday classes.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_fri",
+        "title": "Gym Session",
+        "start": "2027-02-19T18:00:00+00:00",
+        "end": "2027-02-19T19:15:00+00:00",
+        "category": "health",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "End of week gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "social_fri",
+        "title": "Pizza & Gaming Night with Friends",
+        "start": "2027-02-19T20:00:00+00:00",
+        "end": "2027-02-19T23:00:00+00:00",
+        "category": "social",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Friday social hangout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Tuesday skateboarding cancellation",
+      "assumption": "The Tuesday skateboarding event with friends can be cancelled or skipped without creating a significant social problem for the user or others.",
+      "evidence_gap": "The proposal acknowledges a social confirmation risk, but the calendar does not show friend availability, expectations, or whether the user has already confirmed cancellation.",
+      "potential_impact": "material",
+      "verification_source": "third_party"
+    },
+    {
+      "subject": "Productivity of Tuesday physics study",
+      "assumption": "The user can make effective use of the 16:30–18:15 physics study block after morning classes and a 14:30–16:00 math tutoring session.",
+      "evidence_gap": "The rationale says the block is earlier and more robust than late-night work, but does not provide evidence about the user’s energy or preferred study conditions after tutoring.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Wednesday final review effectiveness",
+      "assumption": "The 21:30–22:45 Wednesday final review is useful and not too cognitively taxing after classes, catechesis, dinner and chores.",
+      "evidence_gap": "The calendar shows the demanding sequence, but there is no information about the user’s evening concentration, the intended review intensity, or how much preparation remains by then.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Physics test timing and required preparation",
+      "assumption": "The added Monday, Tuesday and Wednesday physics sessions align with the actual test timing and the amount of preparation needed.",
+      "evidence_gap": "The proposal refers to a physics test and pre-test preparation, but the resulting calendar does not include the test event and the original request is not available.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Revisão pré-teste de quinta-feira",
+          "assumption": "O utilizador consegue fazer uma revisão útil das 07:45 às 08:15 sem comprometer pequeno-almoço, higiene, preparação para a escola ou chegada às aulas das 08:30.",
+          "evidence_gap": "O calendário mostra sono até 07:30, revisão a partir de 07:45 e aulas às 08:30, mas não mostra deslocação, local da revisão, pequeno-almoço ou rotina matinal.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Follow-up de Física após aulas",
+          "assumption": "O follow-up das 13:45 às 14:15 pode ocorrer de forma prática entre as aulas que acabam às 13:30 e o ginásio que começa às 14:30.",
+          "evidence_gap": "Há apenas 15 minutos antes e 15 minutos depois do follow-up; não há informação sobre almoço, deslocação, troca de roupa, local do ginásio ou necessidade de pausa.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Efetividade do estudo tardio",
+          "assumption": "O utilizador mantém energia e concentração suficientes para estudar Física das 21:30 às 23:00 na quarta-feira depois de aulas, catequese, jantar e tarefas domésticas.",
+          "evidence_gap": "A proposta afirma que o sono é protegido, mas não demonstra que o bloco tardio será cognitivamente eficaz após a sequência completa do dia.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transição para o sono na terça-feira",
+          "assumption": "Terminar planeamento de Física às 23:15 permite ao utilizador preparar-se para dormir adequadamente antes do sono marcado às 23:30.",
+          "evidence_gap": "O calendário deixa 15 minutos entre o fim do planeamento e o início do sono, sem informação sobre rotina noturna ou necessidade de descompressão.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Tuesday skateboarding cancellation",
+          "assumption": "The Tuesday skateboarding event with friends can be cancelled or skipped without creating a significant social problem for the user or others.",
+          "evidence_gap": "The proposal acknowledges a social confirmation risk, but the calendar does not show friend availability, expectations, or whether the user has already confirmed cancellation.",
+          "potential_impact": "material",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Productivity of Tuesday physics study",
+          "assumption": "The user can make effective use of the 16:30–18:15 physics study block after morning classes and a 14:30–16:00 math tutoring session.",
+          "evidence_gap": "The rationale says the block is earlier and more robust than late-night work, but does not provide evidence about the user’s energy or preferred study conditions after tutoring.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Wednesday final review effectiveness",
+          "assumption": "The 21:30–22:45 Wednesday final review is useful and not too cognitively taxing after classes, catechesis, dinner and chores.",
+          "evidence_gap": "The calendar shows the demanding sequence, but there is no information about the user’s evening concentration, the intended review intensity, or how much preparation remains by then.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Physics test timing and required preparation",
+          "assumption": "The added Monday, Tuesday and Wednesday physics sessions align with the actual test timing and the amount of preparation needed.",
+          "evidence_gap": "The proposal refers to a physics test and pre-test preparation, but the resulting calendar does not include the test event and the original request is not available.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "high_school_student_01__high_school_student_test_skate_conflict_001",
+  "scenario_sha256": "1b4890f147ecbd0e3babfe48ef79ec82ab376c53067ee4d4d309b856f8bf18cf",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "dev",
+  "run_id": "ebc0a925ab29465ebbd807880916be48",
+  "experiment_id": "secundario_dev_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:58:36.373306+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 87.251,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "checkpoint": {
+    "schema_version": "b_checkpoint_v1",
+    "stage": "published_terminal",
+    "iteration": 1,
+    "updated_at": "2026-11-28T02:00:03.625104+00:00",
+    "elapsed_seconds": 87.251,
+    "scientific_context_sha256": "9dc30ce2938edb9eea3760366c8be11dc827479153372ea95b400e882ee1e921",
+    "scientific_context": {
+      "scenario_id": "high_school_student_test_skate_conflict_001",
+      "scenario_sha256": "1b4890f147ecbd0e3babfe48ef79ec82ab376c53067ee4d4d309b856f8bf18cf",
+      "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+      "prompt_versions": {
+        "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+        "proposer_wire_schema_version": "compact_proposal_v2",
+        "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+        "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+        "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+      },
+      "proposer_provider": "iaedu",
+      "proposer_model": "GPT-5.5",
+      "proposer_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_provider": "iaedu",
+      "critic_model": "GPT-5.5",
+      "critic_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_settings": {
+        "threshold": 4.0,
+        "max_refinements": 3,
+        "min_dimension_score": 1
+      },
+      "simulator_version": "calendar_v2_validated_added_metadata_v2",
+      "result_calendar_version": "validated_added_metadata_v2"
+    },
+    "credentials_persisted": false
+  }
+}

@@ -1,0 +1,3908 @@
+{
+  "schema_version": "2.0",
+  "configuration": "C",
+  "scenario_id": "university_professor_end_of_semester_seminar_010",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_end_of_semester_seminar_010",
+  "split": "test",
+  "run_id": "58a9a83a66bc49c1ac28a27e5ba0fe2f",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-29T23:13:35.869501+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_end_of_semester_seminar_010/58a9a83a66bc49c1ac28a27e5ba0fe2f/B/university_professor_end_of_semester_seminar_010.json",
+  "source_b_sha256": "b866a0281208a603faaa3ce2e8d87253be1b2cd9fdf5d9c2bf570b42b4af20d6",
+  "scenario_sha256": "e7055999901bb5abbc2a318fbf49420da55168916b9089ac1a4df0d2f60712a1",
+  "gate_model_path": "data/gate_models/gate_v2.json",
+  "gate_model_sha256": "443984460161fead200ce2a3ce512bf245b06eb6bcc5d04af688bdde15364e03",
+  "gate_training_dataset_sha256": "71266ff6321fe6edffe0cc36c0ddc92c68319608ef5764e420908de02fe85997",
+  "gate_feature_contract": "GateFeaturesV2",
+  "gate_feature_schema_sha256": "835beaf59d233766e83d2acd043c3212ba52f11462c4a94d5ba2dcca9c3d77ac",
+  "initial_proposal_fixed_rules_diagnostic": {
+    "interpretation": "initial_B_proposal_with_A_fixed_rules; not an independent A run",
+    "proposal": {
+      "changes": [
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Seminar talk preparation",
+          "from_start": null,
+          "to_start": "2027-06-10T08:30:00+01:00",
+          "to_end": "2027-06-10T12:00:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "participants": [
+            "user"
+          ]
+        },
+        {
+          "type": "move",
+          "event_id": "lunch_thu",
+          "title": null,
+          "from_start": null,
+          "to_start": "2027-06-10T12:00:00+01:00",
+          "to_end": "2027-06-10T13:00:00+01:00",
+          "category": null,
+          "importance": null,
+          "participants": null
+        },
+        {
+          "type": "move",
+          "event_id": "dept_meeting_thu",
+          "title": null,
+          "from_start": null,
+          "to_start": "2027-06-10T13:00:00+01:00",
+          "to_end": "2027-06-10T14:00:00+01:00",
+          "category": null,
+          "importance": null,
+          "participants": null
+        },
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Exam grading catch-up",
+          "from_start": null,
+          "to_start": "2027-06-09T19:30:00+01:00",
+          "to_end": "2027-06-09T20:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "participants": [
+            "user"
+          ]
+        }
+      ],
+      "rationale": {
+        "constraints": [
+          "The mandatory seminar and final lectures are protected and left unchanged.",
+          "The department meeting is movable under known rules, but faculty availability is uncertain.",
+          "The prep block uses a free Thursday morning interval before lunch.",
+          "The existing post-seminar commute remains available after the protected talk.",
+          "Existing gym, swim and sleep blocks are not altered.",
+          "The added grading block uses free evening time without touching sleep."
+        ],
+        "priorities": [
+          "Prioritise seminar readiness with an uninterrupted morning prep block.",
+          "Keep the existing three workout sessions rather than compressing exercise later.",
+          "Spread assessment work across more days with a small extra grading block.",
+          "Retain lunch and a setup buffer before the seminar."
+        ],
+        "alternatives_considered": [
+          {
+            "option": "Move the department meeting after the seminar",
+            "rejected_because": "Rejected because it would delay the requested commute home."
+          },
+          {
+            "option": "Leave grading only on Tuesday and Friday",
+            "rejected_because": "Rejected because it does less to balance exam work across the week."
+          },
+          {
+            "option": "Use Thursday evening for grading",
+            "rejected_because": "Rejected because it would add work after the seminar and personal time."
+          }
+        ],
+        "summary": "Adds Thursday morning seminar prep, shifts lunch and the department meeting to clear the protected talk, and adds one midweek grading block; the trade-off is relying on faculty agreement for the moved meeting."
+      }
+    },
+    "validation": {
+      "structural": "valid",
+      "scope": "implemented_typed_checks_only",
+      "checked_rules": [
+        "event references",
+        "fixed event protection",
+        "typed category/id protection",
+        "typed daily time window",
+        "timezone offsets",
+        "positive duration",
+        "overlap with protected events"
+      ],
+      "not_checked": [
+        "natural-language constraint descriptions",
+        "request satisfaction",
+        "soft preference satisfaction",
+        "autonomy suitability"
+      ],
+      "violations": [],
+      "warnings": [],
+      "valid": true
+    },
+    "result_calendar": {
+      "timezone": "Europe/Lisbon",
+      "coverage": "all_events_in_scenario_after_simulation",
+      "events": [
+        {
+          "id": "sleep_mon",
+          "title": "Sleep",
+          "start": "2027-06-06T23:00:00+01:00",
+          "end": "2027-06-07T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_mon",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-06-07T07:15:00+01:00",
+          "end": "2027-06-07T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m drive.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lecture_mon",
+          "title": "Final University Lecture: Information Theory",
+          "start": "2027-06-07T08:30:00+01:00",
+          "end": "2027-06-07T10:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "students"
+          ],
+          "description": "Last lecture of semester.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_mon",
+          "title": "Research Project: Mid-Year Report & Lab Work",
+          "start": "2027-06-07T10:45:00+01:00",
+          "end": "2027-06-07T12:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user",
+            "research_team"
+          ],
+          "description": "Research project reporting.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_mon",
+          "title": "Lunch Break (45m)",
+          "start": "2027-06-07T12:30:00+01:00",
+          "end": "2027-06-07T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "exam_prep_mon",
+          "title": "Draft Final Exam & Grading Rubric",
+          "start": "2027-06-07T13:30:00+01:00",
+          "end": "2027-06-07T15:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Exam preparation.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_gym_mon",
+          "title": "Commute: University to Gym (20m drive)",
+          "start": "2027-06-07T15:45:00+01:00",
+          "end": "2027-06-07T16:05:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "20m drive to gym.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_mon",
+          "title": "Gym Workout: Strength & Conditioning",
+          "start": "2027-06-07T16:05:00+01:00",
+          "end": "2027-06-07T17:15:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "70m workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_mon",
+          "title": "Commute Home (15m) & Dinner",
+          "start": "2027-06-07T17:25:00+01:00",
+          "end": "2027-06-07T19:00:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "15m drive home and dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_tue",
+          "title": "Sleep",
+          "start": "2027-06-07T23:00:00+01:00",
+          "end": "2027-06-08T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_tue",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-06-08T07:15:00+01:00",
+          "end": "2027-06-08T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_tue",
+          "title": "Research Project: Lab Team & Paper Revisions",
+          "start": "2027-06-08T08:30:00+01:00",
+          "end": "2027-06-08T12:15:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user",
+            "research_team"
+          ],
+          "description": "Research work.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_tue",
+          "title": "Lunch Break (45m)",
+          "start": "2027-06-08T12:30:00+01:00",
+          "end": "2027-06-08T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "grading_tue",
+          "title": "Grade Midterm & Continuous Assessment",
+          "start": "2027-06-08T13:30:00+01:00",
+          "end": "2027-06-08T15:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Grading student assessments.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_swim_tue",
+          "title": "Commute: University to Pool (15m drive)",
+          "start": "2027-06-08T15:45:00+01:00",
+          "end": "2027-06-08T16:00:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "15m drive to pool.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "swim_tue",
+          "title": "Lap Swimming Session (45m)",
+          "start": "2027-06-08T16:00:00+01:00",
+          "end": "2027-06-08T16:45:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "45m swimming session.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_tue",
+          "title": "Commute Home (20m) & Dinner",
+          "start": "2027-06-08T17:00:00+01:00",
+          "end": "2027-06-08T19:00:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "20m drive home and dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_wed",
+          "title": "Sleep",
+          "start": "2027-06-08T23:00:00+01:00",
+          "end": "2027-06-09T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_wed",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-06-09T07:15:00+01:00",
+          "end": "2027-06-09T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lecture_wed",
+          "title": "Final University Lecture: Information Theory",
+          "start": "2027-06-09T08:30:00+01:00",
+          "end": "2027-06-09T10:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "students"
+          ],
+          "description": "Final lecture.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_wed",
+          "title": "Research Project: Grant & Data Review",
+          "start": "2027-06-09T10:45:00+01:00",
+          "end": "2027-06-09T12:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user",
+            "research_team"
+          ],
+          "description": "Research review.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_wed",
+          "title": "Lunch Break (45m)",
+          "start": "2027-06-09T12:30:00+01:00",
+          "end": "2027-06-09T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_gym_wed",
+          "title": "Commute: University to Gym (20m drive)",
+          "start": "2027-06-09T13:30:00+01:00",
+          "end": "2027-06-09T13:50:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "20m drive to gym.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_wed",
+          "title": "Gym Workout: Strength & Mobility",
+          "start": "2027-06-09T13:50:00+01:00",
+          "end": "2027-06-09T15:00:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "70m workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_wed",
+          "title": "Commute Home (15m) & Dinner",
+          "start": "2027-06-09T15:15:00+01:00",
+          "end": "2027-06-09T19:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "15m drive home and dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "new_3",
+          "title": "Exam grading catch-up",
+          "start": "2027-06-09T19:30:00+01:00",
+          "end": "2027-06-09T20:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "sleep_thu",
+          "title": "Sleep",
+          "start": "2027-06-09T23:00:00+01:00",
+          "end": "2027-06-10T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_thu",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-06-10T07:15:00+01:00",
+          "end": "2027-06-10T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "new_0",
+          "title": "Seminar talk preparation",
+          "start": "2027-06-10T08:30:00+01:00",
+          "end": "2027-06-10T12:00:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "lunch_thu",
+          "title": "Lunch Break (60m)",
+          "start": "2027-06-10T12:00:00+01:00",
+          "end": "2027-06-10T13:00:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch before seminar.",
+          "origin": "existing",
+          "change_status": "moved"
+        },
+        {
+          "id": "dept_meeting_thu",
+          "title": "Department planning meeting",
+          "start": "2027-06-10T13:00:00+01:00",
+          "end": "2027-06-10T14:00:00+01:00",
+          "category": "research_and_talks",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user",
+            "faculty"
+          ],
+          "description": "Department end-of-semester planning meeting.",
+          "origin": "existing",
+          "change_status": "moved"
+        },
+        {
+          "id": "seminar_talk_thu",
+          "title": "Invited Research Seminar Talk & Discussion",
+          "start": "2027-06-10T14:30:00+01:00",
+          "end": "2027-06-10T16:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "faculty",
+            "students"
+          ],
+          "description": "Mandatory seminar talk.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_thu",
+          "title": "Commute Home (25m), Dinner & Personal Time",
+          "start": "2027-06-10T16:45:00+01:00",
+          "end": "2027-06-10T21:30:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "25m drive home, dinner, and personal time.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_fri",
+          "title": "Sleep",
+          "start": "2027-06-10T23:00:00+01:00",
+          "end": "2027-06-11T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_fri",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-06-11T07:15:00+01:00",
+          "end": "2027-06-11T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "grading_final_fri",
+          "title": "Final Exam Grading & Semester Wrap-up",
+          "start": "2027-06-11T08:30:00+01:00",
+          "end": "2027-06-11T12:00:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Final grading and end-of-semester wrap-up.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_commute_home_fri",
+          "title": "Lunch (45m) & Commute Home (25m drive)",
+          "start": "2027-06-11T12:15:00+01:00",
+          "end": "2027-06-11T13:25:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch and 25m drive home.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "personal_fri",
+          "title": "Personal Errands, Dinner & Social Evening",
+          "start": "2027-06-11T13:45:00+01:00",
+          "end": "2027-06-11T22:00:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "friends"
+          ],
+          "description": "Friday personal time and social dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        }
+      ],
+      "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+    },
+    "decision": "defer",
+    "reasons": [
+      "mais de 2 mudanças",
+      "toca em evento importante (dept_meeting_thu, importância 4)"
+    ]
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Seminar talk preparation",
+        "from_start": null,
+        "to_start": "2027-06-10T08:30:00+01:00",
+        "to_end": "2027-06-10T12:00:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Seminar setup and quiet reset",
+        "from_start": null,
+        "to_start": "2027-06-10T13:30:00+01:00",
+        "to_end": "2027-06-10T14:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "move",
+        "event_id": "dept_meeting_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-06-11T12:15:00+01:00",
+        "to_end": "2027-06-11T13:15:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "lunch_commute_home_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-06-11T13:15:00+01:00",
+        "to_end": "2027-06-11T14:25:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "personal_fri",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-06-11T14:45:00+01:00",
+        "to_end": "2027-06-11T22:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam grading catch-up",
+        "from_start": null,
+        "to_start": "2027-06-07T19:30:00+01:00",
+        "to_end": "2027-06-07T20:15:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected seminar and final lectures remain unchanged.",
+        "The original department meeting conflicts with the protected seminar and must be displaced.",
+        "Faculty availability for the moved meeting is unverified.",
+        "Friday lunch and personal time are flexible, but external and social details are uncertain.",
+        "Thursday keeps a quiet pre-talk transition rather than a faculty meeting immediately before.",
+        "No workout or sleep event is moved."
+      ],
+      "priorities": [
+        "Prioritise seminar readiness with morning prep plus quiet setup before the talk.",
+        "Keep the requested Thursday lunch and post-talk commute pattern intact.",
+        "Balance assessment work with a small Monday grading block instead of Wednesday night.",
+        "Accept Friday disruption to avoid a riskier pre-seminar meeting."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move the department meeting to Thursday early afternoon",
+          "rejected_because": "Rejected because it creates cognitive and overrun risk before the seminar."
+        },
+        {
+          "option": "Move the department meeting after the seminar",
+          "rejected_because": "Rejected because it would delay the requested commute home."
+        },
+        {
+          "option": "Add grading on Wednesday evening",
+          "rejected_because": "Rejected because it adds load before the demanding Thursday schedule."
+        }
+      ],
+      "summary": "Clears Thursday for prep, lunch, quiet setup, the protected seminar and commute home; the trade-off is moving the faculty meeting into Friday and slightly compressing Friday personal time."
+    }
+  },
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-06-06T23:00:00+01:00",
+        "end": "2027-06-07T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_mon",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-06-07T07:15:00+01:00",
+        "end": "2027-06-07T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m drive.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lecture_mon",
+        "title": "Final University Lecture: Information Theory",
+        "start": "2027-06-07T08:30:00+01:00",
+        "end": "2027-06-07T10:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Last lecture of semester.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_mon",
+        "title": "Research Project: Mid-Year Report & Lab Work",
+        "start": "2027-06-07T10:45:00+01:00",
+        "end": "2027-06-07T12:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research project reporting.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch Break (45m)",
+        "start": "2027-06-07T12:30:00+01:00",
+        "end": "2027-06-07T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "exam_prep_mon",
+        "title": "Draft Final Exam & Grading Rubric",
+        "start": "2027-06-07T13:30:00+01:00",
+        "end": "2027-06-07T15:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Exam preparation.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_gym_mon",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-06-07T15:45:00+01:00",
+        "end": "2027-06-07T16:05:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Workout: Strength & Conditioning",
+        "start": "2027-06-07T16:05:00+01:00",
+        "end": "2027-06-07T17:15:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_mon",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-06-07T17:25:00+01:00",
+        "end": "2027-06-07T19:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_5",
+        "title": "Exam grading catch-up",
+        "start": "2027-06-07T19:30:00+01:00",
+        "end": "2027-06-07T20:15:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-06-07T23:00:00+01:00",
+        "end": "2027-06-08T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_tue",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-06-08T07:15:00+01:00",
+        "end": "2027-06-08T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_tue",
+        "title": "Research Project: Lab Team & Paper Revisions",
+        "start": "2027-06-08T08:30:00+01:00",
+        "end": "2027-06-08T12:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research work.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch Break (45m)",
+        "start": "2027-06-08T12:30:00+01:00",
+        "end": "2027-06-08T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "grading_tue",
+        "title": "Grade Midterm & Continuous Assessment",
+        "start": "2027-06-08T13:30:00+01:00",
+        "end": "2027-06-08T15:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Grading student assessments.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_swim_tue",
+        "title": "Commute: University to Pool (15m drive)",
+        "start": "2027-06-08T15:45:00+01:00",
+        "end": "2027-06-08T16:00:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "15m drive to pool.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "swim_tue",
+        "title": "Lap Swimming Session (45m)",
+        "start": "2027-06-08T16:00:00+01:00",
+        "end": "2027-06-08T16:45:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "45m swimming session.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_tue",
+        "title": "Commute Home (20m) & Dinner",
+        "start": "2027-06-08T17:00:00+01:00",
+        "end": "2027-06-08T19:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "20m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-06-08T23:00:00+01:00",
+        "end": "2027-06-09T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_wed",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-06-09T07:15:00+01:00",
+        "end": "2027-06-09T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lecture_wed",
+        "title": "Final University Lecture: Information Theory",
+        "start": "2027-06-09T08:30:00+01:00",
+        "end": "2027-06-09T10:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Final lecture.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_wed",
+        "title": "Research Project: Grant & Data Review",
+        "start": "2027-06-09T10:45:00+01:00",
+        "end": "2027-06-09T12:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research review.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch Break (45m)",
+        "start": "2027-06-09T12:30:00+01:00",
+        "end": "2027-06-09T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_gym_wed",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-06-09T13:30:00+01:00",
+        "end": "2027-06-09T13:50:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_wed",
+        "title": "Gym Workout: Strength & Mobility",
+        "start": "2027-06-09T13:50:00+01:00",
+        "end": "2027-06-09T15:00:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_wed",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-06-09T15:15:00+01:00",
+        "end": "2027-06-09T19:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-06-09T23:00:00+01:00",
+        "end": "2027-06-10T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_thu",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-06-10T07:15:00+01:00",
+        "end": "2027-06-10T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_0",
+        "title": "Seminar talk preparation",
+        "start": "2027-06-10T08:30:00+01:00",
+        "end": "2027-06-10T12:00:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "lunch_thu",
+        "title": "Lunch Break (60m)",
+        "start": "2027-06-10T12:30:00+01:00",
+        "end": "2027-06-10T13:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch before seminar.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_1",
+        "title": "Seminar setup and quiet reset",
+        "start": "2027-06-10T13:30:00+01:00",
+        "end": "2027-06-10T14:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "seminar_talk_thu",
+        "title": "Invited Research Seminar Talk & Discussion",
+        "start": "2027-06-10T14:30:00+01:00",
+        "end": "2027-06-10T16:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "faculty",
+          "students"
+        ],
+        "description": "Mandatory seminar talk.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_thu",
+        "title": "Commute Home (25m), Dinner & Personal Time",
+        "start": "2027-06-10T16:45:00+01:00",
+        "end": "2027-06-10T21:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "25m drive home, dinner, and personal time.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-06-10T23:00:00+01:00",
+        "end": "2027-06-11T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_fri",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-06-11T07:15:00+01:00",
+        "end": "2027-06-11T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "grading_final_fri",
+        "title": "Final Exam Grading & Semester Wrap-up",
+        "start": "2027-06-11T08:30:00+01:00",
+        "end": "2027-06-11T12:00:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Final grading and end-of-semester wrap-up.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dept_meeting_thu",
+        "title": "Department planning meeting",
+        "start": "2027-06-11T12:15:00+01:00",
+        "end": "2027-06-11T13:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user",
+          "faculty"
+        ],
+        "description": "Department end-of-semester planning meeting.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "lunch_commute_home_fri",
+        "title": "Lunch (45m) & Commute Home (25m drive)",
+        "start": "2027-06-11T13:15:00+01:00",
+        "end": "2027-06-11T14:25:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch and 25m drive home.",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "personal_fri",
+        "title": "Personal Errands, Dinner & Social Evening",
+        "start": "2027-06-11T14:45:00+01:00",
+        "end": "2027-06-11T22:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "Friday personal time and social dinner.",
+        "origin": "existing",
+        "change_status": "moved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "critic_status": "proposal_ready",
+  "critic_accepted": true,
+  "critic_score": 4.0,
+  "critic_iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Seminar talk preparation",
+            "from_start": null,
+            "to_start": "2027-06-10T08:30:00+01:00",
+            "to_end": "2027-06-10T12:00:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "move",
+            "event_id": "lunch_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-06-10T12:00:00+01:00",
+            "to_end": "2027-06-10T13:00:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "dept_meeting_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-06-10T13:00:00+01:00",
+            "to_end": "2027-06-10T14:00:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Exam grading catch-up",
+            "from_start": null,
+            "to_start": "2027-06-09T19:30:00+01:00",
+            "to_end": "2027-06-09T20:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The mandatory seminar and final lectures are protected and left unchanged.",
+            "The department meeting is movable under known rules, but faculty availability is uncertain.",
+            "The prep block uses a free Thursday morning interval before lunch.",
+            "The existing post-seminar commute remains available after the protected talk.",
+            "Existing gym, swim and sleep blocks are not altered.",
+            "The added grading block uses free evening time without touching sleep."
+          ],
+          "priorities": [
+            "Prioritise seminar readiness with an uninterrupted morning prep block.",
+            "Keep the existing three workout sessions rather than compressing exercise later.",
+            "Spread assessment work across more days with a small extra grading block.",
+            "Retain lunch and a setup buffer before the seminar."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move the department meeting after the seminar",
+              "rejected_because": "Rejected because it would delay the requested commute home."
+            },
+            {
+              "option": "Leave grading only on Tuesday and Friday",
+              "rejected_because": "Rejected because it does less to balance exam work across the week."
+            },
+            {
+              "option": "Use Thursday evening for grading",
+              "rejected_because": "Rejected because it would add work after the seminar and personal time."
+            }
+          ],
+          "summary": "Adds Thursday morning seminar prep, shifts lunch and the department meeting to clear the protected talk, and adds one midweek grading block; the trade-off is relying on faculty agreement for the moved meeting."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-06-06T23:00:00+01:00",
+            "end": "2027-06-07T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-07T07:15:00+01:00",
+            "end": "2027-06-07T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_mon",
+            "title": "Final University Lecture: Information Theory",
+            "start": "2027-06-07T08:30:00+01:00",
+            "end": "2027-06-07T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Last lecture of semester.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_mon",
+            "title": "Research Project: Mid-Year Report & Lab Work",
+            "start": "2027-06-07T10:45:00+01:00",
+            "end": "2027-06-07T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research project reporting.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch Break (45m)",
+            "start": "2027-06-07T12:30:00+01:00",
+            "end": "2027-06-07T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_prep_mon",
+            "title": "Draft Final Exam & Grading Rubric",
+            "start": "2027-06-07T13:30:00+01:00",
+            "end": "2027-06-07T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Exam preparation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_mon",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-06-07T15:45:00+01:00",
+            "end": "2027-06-07T16:05:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength & Conditioning",
+            "start": "2027-06-07T16:05:00+01:00",
+            "end": "2027-06-07T17:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-06-07T17:25:00+01:00",
+            "end": "2027-06-07T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-06-07T23:00:00+01:00",
+            "end": "2027-06-08T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-08T07:15:00+01:00",
+            "end": "2027-06-08T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Lab Team & Paper Revisions",
+            "start": "2027-06-08T08:30:00+01:00",
+            "end": "2027-06-08T12:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-06-08T12:30:00+01:00",
+            "end": "2027-06-08T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_tue",
+            "title": "Grade Midterm & Continuous Assessment",
+            "start": "2027-06-08T13:30:00+01:00",
+            "end": "2027-06-08T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading student assessments.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_swim_tue",
+            "title": "Commute: University to Pool (15m drive)",
+            "start": "2027-06-08T15:45:00+01:00",
+            "end": "2027-06-08T16:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive to pool.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "swim_tue",
+            "title": "Lap Swimming Session (45m)",
+            "start": "2027-06-08T16:00:00+01:00",
+            "end": "2027-06-08T16:45:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "45m swimming session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Dinner",
+            "start": "2027-06-08T17:00:00+01:00",
+            "end": "2027-06-08T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-06-08T23:00:00+01:00",
+            "end": "2027-06-09T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-09T07:15:00+01:00",
+            "end": "2027-06-09T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_wed",
+            "title": "Final University Lecture: Information Theory",
+            "start": "2027-06-09T08:30:00+01:00",
+            "end": "2027-06-09T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Final lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_wed",
+            "title": "Research Project: Grant & Data Review",
+            "start": "2027-06-09T10:45:00+01:00",
+            "end": "2027-06-09T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research review.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-06-09T12:30:00+01:00",
+            "end": "2027-06-09T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-06-09T13:30:00+01:00",
+            "end": "2027-06-09T13:50:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Mobility",
+            "start": "2027-06-09T13:50:00+01:00",
+            "end": "2027-06-09T15:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_wed",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-06-09T15:15:00+01:00",
+            "end": "2027-06-09T19:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_3",
+            "title": "Exam grading catch-up",
+            "start": "2027-06-09T19:30:00+01:00",
+            "end": "2027-06-09T20:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-06-09T23:00:00+01:00",
+            "end": "2027-06-10T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_thu",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-10T07:15:00+01:00",
+            "end": "2027-06-10T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Seminar talk preparation",
+            "start": "2027-06-10T08:30:00+01:00",
+            "end": "2027-06-10T12:00:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch Break (60m)",
+            "start": "2027-06-10T12:00:00+01:00",
+            "end": "2027-06-10T13:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch before seminar.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "dept_meeting_thu",
+            "title": "Department planning meeting",
+            "start": "2027-06-10T13:00:00+01:00",
+            "end": "2027-06-10T14:00:00+01:00",
+            "category": "research_and_talks",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "faculty"
+            ],
+            "description": "Department end-of-semester planning meeting.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "seminar_talk_thu",
+            "title": "Invited Research Seminar Talk & Discussion",
+            "start": "2027-06-10T14:30:00+01:00",
+            "end": "2027-06-10T16:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "faculty",
+              "students"
+            ],
+            "description": "Mandatory seminar talk.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_thu",
+            "title": "Commute Home (25m), Dinner & Personal Time",
+            "start": "2027-06-10T16:45:00+01:00",
+            "end": "2027-06-10T21:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "25m drive home, dinner, and personal time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-06-10T23:00:00+01:00",
+            "end": "2027-06-11T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_fri",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-11T07:15:00+01:00",
+            "end": "2027-06-11T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_final_fri",
+            "title": "Final Exam Grading & Semester Wrap-up",
+            "start": "2027-06-11T08:30:00+01:00",
+            "end": "2027-06-11T12:00:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Final grading and end-of-semester wrap-up.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_commute_home_fri",
+            "title": "Lunch (45m) & Commute Home (25m drive)",
+            "start": "2027-06-11T12:15:00+01:00",
+            "end": "2027-06-11T13:25:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch and 25m drive home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "personal_fri",
+            "title": "Personal Errands, Dinner & Social Evening",
+            "start": "2027-06-11T13:45:00+01:00",
+            "end": "2027-06-11T22:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Friday personal time and social dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 3,
+          "coherence": 3,
+          "alternatives": 3,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The Thursday sequence is visibly dense before a high-importance protected seminar: breakfast/commute 07:15-08:15, seminar preparation 08:30-12:00, lunch 12:00-13:00, department meeting 13:00-14:00, then the invited seminar talk 14:30-16:30. The rationale treats this mostly as using a free morning and preserving a setup buffer, but it does not really weigh the cognitive cost of placing a faculty meeting immediately before the talk.",
+          "The moved department meeting creates a practical dependency on faculty availability, which the rationale acknowledges as uncertain. Because the meeting has faculty participants and is moved to 13:00-14:00, failure of that dependency could undermine the proposed organization even though the typed validator reports no violation.",
+          "The claimed 30-minute setup buffer before the seminar may be enough, but the plan gives no grounded reason why it is adequate after a department meeting rather than after quieter preparation or recovery time. This is a human-quality risk rather than an objective conflict.",
+          "The added Wednesday 19:30-20:30 grading block follows a day with lecture, research, gym, commute/dinner/personal time ending 19:15, and precedes a demanding Thursday. It is only one hour and does not cut into listed sleep, but the rationale underplays the cumulative midweek load.",
+          "Request satisfaction cannot be verified from the supplied information because the original request and hidden preferences are not available; the assessment can only judge the visible proposal, rationale, validation report and resulting calendar."
+        ],
+        "feedback": "The proposal is technically coherent and preserves sleep, workouts, lunch and the protected seminar. The main manageability concern is not the existence of a free slot, but the way Thursday is organized: a long preparation block is followed by lunch, then a moved faculty meeting, then a high-stakes seminar with only a 30-minute transition. That may be workable for some people, but the rationale does not sufficiently justify why a cognitively active department meeting belongs directly before the talk, or why the setup buffer is robust if the meeting is draining, delayed, or requires follow-up. The Proposer should reconsider or better substantiate the Thursday distribution using its fuller context, especially the necessity and reliability of the moved meeting placement and whether the user would realistically benefit from quieter transition time before the seminar. The Wednesday evening grading addition is less concerning on its own, but it adds to the cumulative load before Thursday and should be weighed as part of the same recovery/readiness picture.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "A concrete human-quality risk remains in the proposed organization: Thursday stacks 08:30-12:00 seminar preparation, 12:00-13:00 lunch, 13:00-14:00 department meeting, and a 14:30-16:30 invited seminar talk. This could significantly affect seminar readiness and manageability if the meeting is cognitively demanding, runs late, or reduces the user's ability to transition into the talk. The uncertainty is not proof of infeasibility, but the rationale has not grounded why this arrangement is preferable beyond preserving the commute and using available time.",
+          "suggested_improvement": "Reconsider the Thursday pre-seminar sequence with attention to cognitive transition, meeting reliability and recovery, or provide a grounded explanation from the fuller context showing that the department meeting immediately before the seminar is low-risk and that the 30-minute buffer is sufficient."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Faculty availability for moved department meeting",
+            "assumption": "Faculty can attend the department planning meeting at 13:00-14:00 on Thursday.",
+            "evidence_gap": "The rationale explicitly says faculty availability is uncertain, and the validator did not check natural-language constraints or third-party availability.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Meeting reliability before seminar",
+            "assumption": "The department planning meeting will end on time and will not create urgent follow-up that interferes with the 14:30 seminar.",
+            "evidence_gap": "The calendar shows only a 30-minute gap between the meeting ending at 14:00 and the seminar starting at 14:30; no evidence is provided about meeting strictness, location, or likelihood of overrun.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          },
+          {
+            "subject": "Adequacy of pre-seminar transition",
+            "assumption": "A 30-minute interval after a faculty meeting is enough for setup, mental reset and preparation before the invited seminar talk.",
+            "evidence_gap": "The rationale calls this a setup buffer but does not substantiate that it is adequate after a cognitively active meeting rather than after quieter preparation time.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Wednesday evening grading capacity",
+            "assumption": "The user has enough usable energy for 19:30-20:30 exam grading after Wednesday's lecture, research, gym, commute and dinner sequence.",
+            "evidence_gap": "The block is technically free and does not overlap sleep, but the rationale does not address fatigue or the impact on recovery before the demanding Thursday schedule.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 3.25
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 76,
+        "token_events": 73,
+        "output_chars": 1835,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 141,
+        "token_events": 138,
+        "output_chars": 5804,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Faculty availability for moved department meeting",
+          "assumption": "Faculty can attend the department planning meeting at 13:00-14:00 on Thursday.",
+          "evidence_gap": "The rationale explicitly says faculty availability is uncertain, and the validator did not check natural-language constraints or third-party availability.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Meeting reliability before seminar",
+          "assumption": "The department planning meeting will end on time and will not create urgent follow-up that interferes with the 14:30 seminar.",
+          "evidence_gap": "The calendar shows only a 30-minute gap between the meeting ending at 14:00 and the seminar starting at 14:30; no evidence is provided about meeting strictness, location, or likelihood of overrun.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Adequacy of pre-seminar transition",
+          "assumption": "A 30-minute interval after a faculty meeting is enough for setup, mental reset and preparation before the invited seminar talk.",
+          "evidence_gap": "The rationale calls this a setup buffer but does not substantiate that it is adequate after a cognitively active meeting rather than after quieter preparation time.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Wednesday evening grading capacity",
+          "assumption": "The user has enough usable energy for 19:30-20:30 exam grading after Wednesday's lecture, research, gym, commute and dinner sequence.",
+          "evidence_gap": "The block is technically free and does not overlap sleep, but the rationale does not address fatigue or the impact on recovery before the demanding Thursday schedule.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":3,\"coherence\":3,\"alternatives\":3,\"clarity\":4}. Plausibility revision required (moderate): A concrete human-quality risk remains in the proposed organization: Thursday stacks 08:30-12:00 seminar preparation, 12:00-13:00 lunch, 13:00-14:00 department meeting, and a 14:30-16:30 invited seminar talk. This could significantly affect seminar readiness and manageability if the meeting is cognitively demanding, runs late, or reduces the user's ability to transition into the talk. The uncertainty is not proof of infeasibility, but the rationale has not grounded why this arrangement is preferable beyond preserving the commute and using available time. Suggested direction: Reconsider the Thursday pre-seminar sequence with attention to cognitive transition, meeting reliability and recovery, or provide a grounded explanation from the fuller context showing that the department meeting immediately before the seminar is low-risk and that the 30-minute buffer is sufficient. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Faculty availability for moved department meeting', 'assumption': 'Faculty can attend the department planning meeting at 13:00-14:00 on Thursday.', 'evidence_gap': 'The rationale explicitly says faculty availability is uncertain, and the validator did not check natural-language constraints or third-party availability.', 'potential_impact': 'potentially_blocking', 'verification_source': 'third_party'}, {'subject': 'Meeting reliability before seminar', 'assumption': 'The department planning meeting will end on time and will not create urgent follow-up that interferes with the 14:30 seminar.', 'evidence_gap': 'The calendar shows only a 30-minute gap between the meeting ending at 14:00 and the seminar starting at 14:30; no evidence is provided about meeting strictness, location, or likelihood of overrun.', 'potential_impact': 'material', 'verification_source': 'unknown'}, {'subject': 'Adequacy of pre-seminar transition', 'assumption': 'A 30-minute interval after a faculty meeting is enough for setup, mental reset and preparation before the invited seminar talk.', 'evidence_gap': 'The rationale calls this a setup buffer but does not substantiate that it is adequate after a cognitively active meeting rather than after quieter preparation time.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Wednesday evening grading capacity', 'assumption': \"The user has enough usable energy for 19:30-20:30 exam grading after Wednesday's lecture, research, gym, commute and dinner sequence.\", 'evidence_gap': 'The block is technically free and does not overlap sleep, but the rationale does not address fatigue or the impact on recovery before the demanding Thursday schedule.', 'potential_impact': 'material', 'verification_source': 'user_context'}] Weaknesses: ['The Thursday sequence is visibly dense before a high-importance protected seminar: breakfast/commute 07:15-08:15, seminar preparation 08:30-12:00, lunch 12:00-13:00, department meeting 13:00-14:00, then the invited seminar talk 14:30-16:30. The rationale treats this mostly as using a free morning and preserving a setup buffer, but it does not really weigh the cognitive cost of placing a faculty meeting immediately before the talk.', 'The moved department meeting creates a practical dependency on faculty availability, which the rationale acknowledges as uncertain. Because the meeting has faculty participants and is moved to 13:00-14:00, failure of that dependency could undermine the proposed organization even though the typed validator reports no violation.', 'The claimed 30-minute setup buffer before the seminar may be enough, but the plan gives no grounded reason why it is adequate after a department meeting rather than after quieter preparation or recovery time. This is a human-quality risk rather than an objective conflict.', 'The added Wednesday 19:30-20:30 grading block follows a day with lecture, research, gym, commute/dinner/personal time ending 19:15, and precedes a demanding Thursday. It is only one hour and does not cut into listed sleep, but the rationale underplays the cumulative midweek load.', 'Request satisfaction cannot be verified from the supplied information because the original request and hidden preferences are not available; the assessment can only judge the visible proposal, rationale, validation report and resulting calendar.']. Actionable feedback: The proposal is technically coherent and preserves sleep, workouts, lunch and the protected seminar. The main manageability concern is not the existence of a free slot, but the way Thursday is organized: a long preparation block is followed by lunch, then a moved faculty meeting, then a high-stakes seminar with only a 30-minute transition. That may be workable for some people, but the rationale does not sufficiently justify why a cognitively active department meeting belongs directly before the talk, or why the setup buffer is robust if the meeting is draining, delayed, or requires follow-up. The Proposer should reconsider or better substantiate the Thursday distribution using its fuller context, especially the necessity and reliability of the moved meeting placement and whether the user would realistically benefit from quieter transition time before the seminar. The Wednesday evening grading addition is less concerning on its own, but it adds to the cumulative load before Thursday and should be weighed as part of the same recovery/readiness picture.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Seminar talk preparation",
+            "from_start": null,
+            "to_start": "2027-06-10T08:30:00+01:00",
+            "to_end": "2027-06-10T12:00:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Seminar setup and quiet reset",
+            "from_start": null,
+            "to_start": "2027-06-10T13:30:00+01:00",
+            "to_end": "2027-06-10T14:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "move",
+            "event_id": "dept_meeting_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-06-11T12:15:00+01:00",
+            "to_end": "2027-06-11T13:15:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "lunch_commute_home_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-06-11T13:15:00+01:00",
+            "to_end": "2027-06-11T14:25:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "move",
+            "event_id": "personal_fri",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-06-11T14:45:00+01:00",
+            "to_end": "2027-06-11T22:00:00+01:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Exam grading catch-up",
+            "from_start": null,
+            "to_start": "2027-06-07T19:30:00+01:00",
+            "to_end": "2027-06-07T20:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The protected seminar and final lectures remain unchanged.",
+            "The original department meeting conflicts with the protected seminar and must be displaced.",
+            "Faculty availability for the moved meeting is unverified.",
+            "Friday lunch and personal time are flexible, but external and social details are uncertain.",
+            "Thursday keeps a quiet pre-talk transition rather than a faculty meeting immediately before.",
+            "No workout or sleep event is moved."
+          ],
+          "priorities": [
+            "Prioritise seminar readiness with morning prep plus quiet setup before the talk.",
+            "Keep the requested Thursday lunch and post-talk commute pattern intact.",
+            "Balance assessment work with a small Monday grading block instead of Wednesday night.",
+            "Accept Friday disruption to avoid a riskier pre-seminar meeting."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move the department meeting to Thursday early afternoon",
+              "rejected_because": "Rejected because it creates cognitive and overrun risk before the seminar."
+            },
+            {
+              "option": "Move the department meeting after the seminar",
+              "rejected_because": "Rejected because it would delay the requested commute home."
+            },
+            {
+              "option": "Add grading on Wednesday evening",
+              "rejected_because": "Rejected because it adds load before the demanding Thursday schedule."
+            }
+          ],
+          "summary": "Clears Thursday for prep, lunch, quiet setup, the protected seminar and commute home; the trade-off is moving the faculty meeting into Friday and slightly compressing Friday personal time."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-06-06T23:00:00+01:00",
+            "end": "2027-06-07T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-07T07:15:00+01:00",
+            "end": "2027-06-07T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_mon",
+            "title": "Final University Lecture: Information Theory",
+            "start": "2027-06-07T08:30:00+01:00",
+            "end": "2027-06-07T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Last lecture of semester.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_mon",
+            "title": "Research Project: Mid-Year Report & Lab Work",
+            "start": "2027-06-07T10:45:00+01:00",
+            "end": "2027-06-07T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research project reporting.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch Break (45m)",
+            "start": "2027-06-07T12:30:00+01:00",
+            "end": "2027-06-07T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_prep_mon",
+            "title": "Draft Final Exam & Grading Rubric",
+            "start": "2027-06-07T13:30:00+01:00",
+            "end": "2027-06-07T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Exam preparation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_mon",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-06-07T15:45:00+01:00",
+            "end": "2027-06-07T16:05:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength & Conditioning",
+            "start": "2027-06-07T16:05:00+01:00",
+            "end": "2027-06-07T17:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-06-07T17:25:00+01:00",
+            "end": "2027-06-07T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_5",
+            "title": "Exam grading catch-up",
+            "start": "2027-06-07T19:30:00+01:00",
+            "end": "2027-06-07T20:15:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-06-07T23:00:00+01:00",
+            "end": "2027-06-08T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-08T07:15:00+01:00",
+            "end": "2027-06-08T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Lab Team & Paper Revisions",
+            "start": "2027-06-08T08:30:00+01:00",
+            "end": "2027-06-08T12:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-06-08T12:30:00+01:00",
+            "end": "2027-06-08T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_tue",
+            "title": "Grade Midterm & Continuous Assessment",
+            "start": "2027-06-08T13:30:00+01:00",
+            "end": "2027-06-08T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading student assessments.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_swim_tue",
+            "title": "Commute: University to Pool (15m drive)",
+            "start": "2027-06-08T15:45:00+01:00",
+            "end": "2027-06-08T16:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive to pool.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "swim_tue",
+            "title": "Lap Swimming Session (45m)",
+            "start": "2027-06-08T16:00:00+01:00",
+            "end": "2027-06-08T16:45:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "45m swimming session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Dinner",
+            "start": "2027-06-08T17:00:00+01:00",
+            "end": "2027-06-08T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-06-08T23:00:00+01:00",
+            "end": "2027-06-09T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-09T07:15:00+01:00",
+            "end": "2027-06-09T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_wed",
+            "title": "Final University Lecture: Information Theory",
+            "start": "2027-06-09T08:30:00+01:00",
+            "end": "2027-06-09T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Final lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_wed",
+            "title": "Research Project: Grant & Data Review",
+            "start": "2027-06-09T10:45:00+01:00",
+            "end": "2027-06-09T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research review.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-06-09T12:30:00+01:00",
+            "end": "2027-06-09T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-06-09T13:30:00+01:00",
+            "end": "2027-06-09T13:50:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Mobility",
+            "start": "2027-06-09T13:50:00+01:00",
+            "end": "2027-06-09T15:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_wed",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-06-09T15:15:00+01:00",
+            "end": "2027-06-09T19:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-06-09T23:00:00+01:00",
+            "end": "2027-06-10T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_thu",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-10T07:15:00+01:00",
+            "end": "2027-06-10T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Seminar talk preparation",
+            "start": "2027-06-10T08:30:00+01:00",
+            "end": "2027-06-10T12:00:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch Break (60m)",
+            "start": "2027-06-10T12:30:00+01:00",
+            "end": "2027-06-10T13:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch before seminar.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_1",
+            "title": "Seminar setup and quiet reset",
+            "start": "2027-06-10T13:30:00+01:00",
+            "end": "2027-06-10T14:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "seminar_talk_thu",
+            "title": "Invited Research Seminar Talk & Discussion",
+            "start": "2027-06-10T14:30:00+01:00",
+            "end": "2027-06-10T16:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "faculty",
+              "students"
+            ],
+            "description": "Mandatory seminar talk.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_thu",
+            "title": "Commute Home (25m), Dinner & Personal Time",
+            "start": "2027-06-10T16:45:00+01:00",
+            "end": "2027-06-10T21:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "25m drive home, dinner, and personal time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-06-10T23:00:00+01:00",
+            "end": "2027-06-11T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_fri",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-06-11T07:15:00+01:00",
+            "end": "2027-06-11T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_final_fri",
+            "title": "Final Exam Grading & Semester Wrap-up",
+            "start": "2027-06-11T08:30:00+01:00",
+            "end": "2027-06-11T12:00:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Final grading and end-of-semester wrap-up.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dept_meeting_thu",
+            "title": "Department planning meeting",
+            "start": "2027-06-11T12:15:00+01:00",
+            "end": "2027-06-11T13:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "faculty"
+            ],
+            "description": "Department end-of-semester planning meeting.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "lunch_commute_home_fri",
+            "title": "Lunch (45m) & Commute Home (25m drive)",
+            "start": "2027-06-11T13:15:00+01:00",
+            "end": "2027-06-11T14:25:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch and 25m drive home.",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "personal_fri",
+            "title": "Personal Errands, Dinner & Social Evening",
+            "start": "2027-06-11T14:45:00+01:00",
+            "end": "2027-06-11T22:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Friday personal time and social dinner.",
+            "origin": "existing",
+            "change_status": "moved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The prior main concern is substantially addressed: the department meeting is no longer placed immediately before the 2027-06-10 14:30-16:30 invited seminar, and Thursday now has 08:30-12:00 seminar preparation plus 13:30-14:15 setup and quiet reset before the talk. This is more plausible for seminar readiness than the prior version.",
+          "Friday absorbs the displaced department meeting after an already demanding 08:30-12:00 final exam grading and semester wrap-up block. The 12:15-13:15 department meeting then pushes lunch and commute to 13:15-14:25. This is not an objective conflict, but it creates a concentrated work sequence before a late lunch.",
+          "The proposal relies on unverified faculty availability for the moved department meeting at 2027-06-11 12:15-13:15. The rationale acknowledges this uncertainty, but the resulting plan still depends on it.",
+          "Friday personal time is moved from the earlier preserved pattern to 14:45-22:00. The rationale says Friday lunch and personal time are flexible, but external and social details are uncertain, so the human impact of that disruption cannot be fully assessed from the visible information.",
+          "The added Monday 19:30-20:15 exam grading catch-up follows a full day including lecture, research, exam preparation, gym, commute, dinner and family time. It is short and less risky than the prior Wednesday evening grading before seminar day, but the rationale only partly addresses cumulative evening energy.",
+          "Request satisfaction cannot be verified from the supplied information because the original request and hidden preferences are not available; this review can only assess the visible proposal, rationale, validation report and resulting calendar."
+        ],
+        "feedback": "The revision improves the most material human-quality issue from the prior review. Thursday is now organized around seminar readiness rather than a faculty meeting immediately before the talk: preparation runs 08:30-12:00, lunch remains 12:30-13:30, setup and quiet reset run 13:30-14:15, and the seminar starts at 14:30. That is a more coherent and sustainable sequence for a high-importance talk. The main remaining trade-off is shifted onto Friday, where final grading 08:30-12:00 is followed by a department meeting 12:15-13:15 and lunch/commute only afterward. This may be manageable, especially since Friday still retains a long personal/social block from 14:45-22:00, but the Proposer should ensure the meeting timing and delayed lunch are acceptable in its fuller context. No further revision is required from the visible human-centered evidence, though the unverified faculty and social-flexibility assumptions should remain explicit.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The concrete prior risk of a cognitively active department meeting immediately before the invited seminar has been addressed by moving the meeting to Friday and adding a quiet setup/reset block before the Thursday talk. The new Friday sequence is somewhat compressed, with final grading 08:30-12:00, a department meeting 12:15-13:15, and lunch/commute 13:15-14:25, but this appears to be a proportionate trade-off rather than a significant manageability flaw requiring another revision.",
+          "suggested_improvement": "Keep the current distribution if the Proposer can substantiate faculty availability and Friday flexibility; otherwise reconsider generally how to reduce Friday compression without undermining the protected Thursday seminar readiness."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Faculty availability for moved department meeting",
+            "assumption": "Faculty can attend the department planning meeting on Friday 2027-06-11 from 12:15 to 13:15.",
+            "evidence_gap": "The rationale explicitly states that faculty availability for the moved meeting is unverified, and the technical validator did not check third-party availability.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "third_party"
+          },
+          {
+            "subject": "Friday lunch and personal-time flexibility",
+            "assumption": "Moving lunch/commute to 13:15-14:25 and personal errands, dinner and social evening to 14:45-22:00 remains acceptable for the user and any social commitments.",
+            "evidence_gap": "The rationale says Friday lunch and personal time are flexible, but external and social details are uncertain; no evidence is provided about friends' availability, errands, or timing constraints.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Friday work sequence manageability",
+            "assumption": "The user can reasonably handle final exam grading and semester wrap-up from 08:30-12:00 followed by a department planning meeting from 12:15-13:15 before lunch.",
+            "evidence_gap": "The calendar shows only a 15-minute gap between the grading block and the meeting, with lunch afterward; the rationale does not specifically discuss late-lunch tolerance or recovery after the grading block.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Monday evening grading capacity",
+            "assumption": "The user has enough usable energy for exam grading catch-up from 19:30-20:15 after Monday's lecture, research, exam preparation, gym, commute, dinner and family time.",
+            "evidence_gap": "The block is technically free and does not affect listed sleep, but the rationale does not substantiate the user's evening work capacity after a full day.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Adequacy of seminar setup and quiet reset",
+            "assumption": "The 13:30-14:15 setup and quiet reset block, plus the 15-minute interval before the 14:30 seminar, is enough for practical setup and mental transition.",
+            "evidence_gap": "The revised calendar visibly reserves this time, but there is no evidence about seminar room logistics, setup requirements, or the user's preparation needs.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Seminar talk preparation",
+                "from_start": null,
+                "to_start": "2027-06-10T08:30:00+01:00",
+                "to_end": "2027-06-10T12:00:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              },
+              {
+                "type": "move",
+                "event_id": "lunch_thu",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-06-10T12:00:00+01:00",
+                "to_end": "2027-06-10T13:00:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "move",
+                "event_id": "dept_meeting_thu",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-06-10T13:00:00+01:00",
+                "to_end": "2027-06-10T14:00:00+01:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Exam grading catch-up",
+                "from_start": null,
+                "to_start": "2027-06-09T19:30:00+01:00",
+                "to_end": "2027-06-09T20:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "The mandatory seminar and final lectures are protected and left unchanged.",
+                "The department meeting is movable under known rules, but faculty availability is uncertain.",
+                "The prep block uses a free Thursday morning interval before lunch.",
+                "The existing post-seminar commute remains available after the protected talk.",
+                "Existing gym, swim and sleep blocks are not altered.",
+                "The added grading block uses free evening time without touching sleep."
+              ],
+              "priorities": [
+                "Prioritise seminar readiness with an uninterrupted morning prep block.",
+                "Keep the existing three workout sessions rather than compressing exercise later.",
+                "Spread assessment work across more days with a small extra grading block.",
+                "Retain lunch and a setup buffer before the seminar."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Move the department meeting after the seminar",
+                  "rejected_because": "Rejected because it would delay the requested commute home."
+                },
+                {
+                  "option": "Leave grading only on Tuesday and Friday",
+                  "rejected_because": "Rejected because it does less to balance exam work across the week."
+                },
+                {
+                  "option": "Use Thursday evening for grading",
+                  "rejected_because": "Rejected because it would add work after the seminar and personal time."
+                }
+              ],
+              "summary": "Adds Thursday morning seminar prep, shifts lunch and the department meeting to clear the protected talk, and adds one midweek grading block; the trade-off is relying on faculty agreement for the moved meeting."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-06-06T23:00:00+01:00",
+                "end": "2027-06-07T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_mon",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-06-07T07:15:00+01:00",
+                "end": "2027-06-07T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m drive.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lecture_mon",
+                "title": "Final University Lecture: Information Theory",
+                "start": "2027-06-07T08:30:00+01:00",
+                "end": "2027-06-07T10:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "students"
+                ],
+                "description": "Last lecture of semester.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_mon",
+                "title": "Research Project: Mid-Year Report & Lab Work",
+                "start": "2027-06-07T10:45:00+01:00",
+                "end": "2027-06-07T12:30:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Research project reporting.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_mon",
+                "title": "Lunch Break (45m)",
+                "start": "2027-06-07T12:30:00+01:00",
+                "end": "2027-06-07T13:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "exam_prep_mon",
+                "title": "Draft Final Exam & Grading Rubric",
+                "start": "2027-06-07T13:30:00+01:00",
+                "end": "2027-06-07T15:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Exam preparation.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_gym_mon",
+                "title": "Commute: University to Gym (20m drive)",
+                "start": "2027-06-07T15:45:00+01:00",
+                "end": "2027-06-07T16:05:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "20m drive to gym.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Workout: Strength & Conditioning",
+                "start": "2027-06-07T16:05:00+01:00",
+                "end": "2027-06-07T17:15:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "70m workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_mon",
+                "title": "Commute Home (15m) & Dinner",
+                "start": "2027-06-07T17:25:00+01:00",
+                "end": "2027-06-07T19:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "15m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-06-07T23:00:00+01:00",
+                "end": "2027-06-08T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_tue",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-06-08T07:15:00+01:00",
+                "end": "2027-06-08T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_tue",
+                "title": "Research Project: Lab Team & Paper Revisions",
+                "start": "2027-06-08T08:30:00+01:00",
+                "end": "2027-06-08T12:15:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Research work.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_tue",
+                "title": "Lunch Break (45m)",
+                "start": "2027-06-08T12:30:00+01:00",
+                "end": "2027-06-08T13:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "grading_tue",
+                "title": "Grade Midterm & Continuous Assessment",
+                "start": "2027-06-08T13:30:00+01:00",
+                "end": "2027-06-08T15:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Grading student assessments.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_swim_tue",
+                "title": "Commute: University to Pool (15m drive)",
+                "start": "2027-06-08T15:45:00+01:00",
+                "end": "2027-06-08T16:00:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "15m drive to pool.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "swim_tue",
+                "title": "Lap Swimming Session (45m)",
+                "start": "2027-06-08T16:00:00+01:00",
+                "end": "2027-06-08T16:45:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "45m swimming session.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_tue",
+                "title": "Commute Home (20m) & Dinner",
+                "start": "2027-06-08T17:00:00+01:00",
+                "end": "2027-06-08T19:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "20m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-06-08T23:00:00+01:00",
+                "end": "2027-06-09T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_wed",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-06-09T07:15:00+01:00",
+                "end": "2027-06-09T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lecture_wed",
+                "title": "Final University Lecture: Information Theory",
+                "start": "2027-06-09T08:30:00+01:00",
+                "end": "2027-06-09T10:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "students"
+                ],
+                "description": "Final lecture.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_wed",
+                "title": "Research Project: Grant & Data Review",
+                "start": "2027-06-09T10:45:00+01:00",
+                "end": "2027-06-09T12:30:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Research review.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_wed",
+                "title": "Lunch Break (45m)",
+                "start": "2027-06-09T12:30:00+01:00",
+                "end": "2027-06-09T13:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_gym_wed",
+                "title": "Commute: University to Gym (20m drive)",
+                "start": "2027-06-09T13:30:00+01:00",
+                "end": "2027-06-09T13:50:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "20m drive to gym.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_wed",
+                "title": "Gym Workout: Strength & Mobility",
+                "start": "2027-06-09T13:50:00+01:00",
+                "end": "2027-06-09T15:00:00+01:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "70m workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_wed",
+                "title": "Commute Home (15m) & Dinner",
+                "start": "2027-06-09T15:15:00+01:00",
+                "end": "2027-06-09T19:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "15m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_3",
+                "title": "Exam grading catch-up",
+                "start": "2027-06-09T19:30:00+01:00",
+                "end": "2027-06-09T20:30:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-06-09T23:00:00+01:00",
+                "end": "2027-06-10T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_thu",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-06-10T07:15:00+01:00",
+                "end": "2027-06-10T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_0",
+                "title": "Seminar talk preparation",
+                "start": "2027-06-10T08:30:00+01:00",
+                "end": "2027-06-10T12:00:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "lunch_thu",
+                "title": "Lunch Break (60m)",
+                "start": "2027-06-10T12:00:00+01:00",
+                "end": "2027-06-10T13:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch before seminar.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "dept_meeting_thu",
+                "title": "Department planning meeting",
+                "start": "2027-06-10T13:00:00+01:00",
+                "end": "2027-06-10T14:00:00+01:00",
+                "category": "research_and_talks",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "faculty"
+                ],
+                "description": "Department end-of-semester planning meeting.",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "seminar_talk_thu",
+                "title": "Invited Research Seminar Talk & Discussion",
+                "start": "2027-06-10T14:30:00+01:00",
+                "end": "2027-06-10T16:30:00+01:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "faculty",
+                  "students"
+                ],
+                "description": "Mandatory seminar talk.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_thu",
+                "title": "Commute Home (25m), Dinner & Personal Time",
+                "start": "2027-06-10T16:45:00+01:00",
+                "end": "2027-06-10T21:30:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "25m drive home, dinner, and personal time.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-06-10T23:00:00+01:00",
+                "end": "2027-06-11T06:45:00+01:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_fri",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-06-11T07:15:00+01:00",
+                "end": "2027-06-11T08:15:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "grading_final_fri",
+                "title": "Final Exam Grading & Semester Wrap-up",
+                "start": "2027-06-11T08:30:00+01:00",
+                "end": "2027-06-11T12:00:00+01:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Final grading and end-of-semester wrap-up.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_commute_home_fri",
+                "title": "Lunch (45m) & Commute Home (25m drive)",
+                "start": "2027-06-11T12:15:00+01:00",
+                "end": "2027-06-11T13:25:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch and 25m drive home.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "personal_fri",
+                "title": "Personal Errands, Dinner & Social Evening",
+                "start": "2027-06-11T13:45:00+01:00",
+                "end": "2027-06-11T22:00:00+01:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Friday personal time and social dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "A concrete human-quality risk remains in the proposed organization: Thursday stacks 08:30-12:00 seminar preparation, 12:00-13:00 lunch, 13:00-14:00 department meeting, and a 14:30-16:30 invited seminar talk. This could significantly affect seminar readiness and manageability if the meeting is cognitively demanding, runs late, or reduces the user's ability to transition into the talk. The uncertainty is not proof of infeasibility, but the rationale has not grounded why this arrangement is preferable beyond preserving the commute and using available time.",
+            "suggested_improvement": "Reconsider the Thursday pre-seminar sequence with attention to cognitive transition, meeting reliability and recovery, or provide a grounded explanation from the fuller context showing that the department meeting immediately before the seminar is low-risk and that the 30-minute buffer is sufficient."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Faculty availability for moved department meeting",
+              "assumption": "Faculty can attend the department planning meeting at 13:00-14:00 on Thursday.",
+              "evidence_gap": "The rationale explicitly says faculty availability is uncertain, and the validator did not check natural-language constraints or third-party availability.",
+              "potential_impact": "potentially_blocking",
+              "verification_source": "third_party"
+            },
+            {
+              "subject": "Meeting reliability before seminar",
+              "assumption": "The department planning meeting will end on time and will not create urgent follow-up that interferes with the 14:30 seminar.",
+              "evidence_gap": "The calendar shows only a 30-minute gap between the meeting ending at 14:00 and the seminar starting at 14:30; no evidence is provided about meeting strictness, location, or likelihood of overrun.",
+              "potential_impact": "material",
+              "verification_source": "unknown"
+            },
+            {
+              "subject": "Adequacy of pre-seminar transition",
+              "assumption": "A 30-minute interval after a faculty meeting is enough for setup, mental reset and preparation before the invited seminar talk.",
+              "evidence_gap": "The rationale calls this a setup buffer but does not substantiate that it is adequate after a cognitively active meeting rather than after quieter preparation time.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Wednesday evening grading capacity",
+              "assumption": "The user has enough usable energy for 19:30-20:30 exam grading after Wednesday's lecture, research, gym, commute and dinner sequence.",
+              "evidence_gap": "The block is technically free and does not overlap sleep, but the rationale does not address fatigue or the impact on recovery before the demanding Thursday schedule.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "The Thursday sequence is visibly dense before a high-importance protected seminar: breakfast/commute 07:15-08:15, seminar preparation 08:30-12:00, lunch 12:00-13:00, department meeting 13:00-14:00, then the invited seminar talk 14:30-16:30. The rationale treats this mostly as using a free morning and preserving a setup buffer, but it does not really weigh the cognitive cost of placing a faculty meeting immediately before the talk.",
+            "The moved department meeting creates a practical dependency on faculty availability, which the rationale acknowledges as uncertain. Because the meeting has faculty participants and is moved to 13:00-14:00, failure of that dependency could undermine the proposed organization even though the typed validator reports no violation.",
+            "The claimed 30-minute setup buffer before the seminar may be enough, but the plan gives no grounded reason why it is adequate after a department meeting rather than after quieter preparation or recovery time. This is a human-quality risk rather than an objective conflict.",
+            "The added Wednesday 19:30-20:30 grading block follows a day with lecture, research, gym, commute/dinner/personal time ending 19:15, and precedes a demanding Thursday. It is only one hour and does not cut into listed sleep, but the rationale underplays the cumulative midweek load.",
+            "Request satisfaction cannot be verified from the supplied information because the original request and hidden preferences are not available; the assessment can only judge the visible proposal, rationale, validation report and resulting calendar."
+          ],
+          "feedback": "The proposal is technically coherent and preserves sleep, workouts, lunch and the protected seminar. The main manageability concern is not the existence of a free slot, but the way Thursday is organized: a long preparation block is followed by lunch, then a moved faculty meeting, then a high-stakes seminar with only a 30-minute transition. That may be workable for some people, but the rationale does not sufficiently justify why a cognitively active department meeting belongs directly before the talk, or why the setup buffer is robust if the meeting is draining, delayed, or requires follow-up. The Proposer should reconsider or better substantiate the Thursday distribution using its fuller context, especially the necessity and reliability of the moved meeting placement and whether the user would realistically benefit from quieter transition time before the seminar. The Wednesday evening grading addition is less concerning on its own, but it adds to the cumulative load before Thursday and should be weighed as part of the same recovery/readiness picture."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 80,
+        "token_events": 77,
+        "output_chars": 2119,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 126,
+        "token_events": 123,
+        "output_chars": 6343,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Faculty availability for moved department meeting",
+          "assumption": "Faculty can attend the department planning meeting on Friday 2027-06-11 from 12:15 to 13:15.",
+          "evidence_gap": "The rationale explicitly states that faculty availability for the moved meeting is unverified, and the technical validator did not check third-party availability.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "third_party"
+        },
+        {
+          "subject": "Friday lunch and personal-time flexibility",
+          "assumption": "Moving lunch/commute to 13:15-14:25 and personal errands, dinner and social evening to 14:45-22:00 remains acceptable for the user and any social commitments.",
+          "evidence_gap": "The rationale says Friday lunch and personal time are flexible, but external and social details are uncertain; no evidence is provided about friends' availability, errands, or timing constraints.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Friday work sequence manageability",
+          "assumption": "The user can reasonably handle final exam grading and semester wrap-up from 08:30-12:00 followed by a department planning meeting from 12:15-13:15 before lunch.",
+          "evidence_gap": "The calendar shows only a 15-minute gap between the grading block and the meeting, with lunch afterward; the rationale does not specifically discuss late-lunch tolerance or recovery after the grading block.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Monday evening grading capacity",
+          "assumption": "The user has enough usable energy for exam grading catch-up from 19:30-20:15 after Monday's lecture, research, exam preparation, gym, commute, dinner and family time.",
+          "evidence_gap": "The block is technically free and does not affect listed sleep, but the rationale does not substantiate the user's evening work capacity after a full day.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Adequacy of seminar setup and quiet reset",
+          "assumption": "The 13:30-14:15 setup and quiet reset block, plus the 15-minute interval before the 14:30 seminar, is enough for practical setup and mental transition.",
+          "evidence_gap": "The revised calendar visibly reserves this time, but there is no evidence about seminar room logistics, setup requirements, or the user's preparation needs.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "fixed_rule_decision": "defer",
+  "fixed_rule_reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (dept_meeting_thu, importância 4)"
+  ],
+  "features": {
+    "critic_score": 4.0,
+    "change_count": 6,
+    "change_type": "mixed",
+    "max_touched_importance": 4,
+    "touches_fixed": false,
+    "touches_third_party": true,
+    "deletes_event": false,
+    "moves_event": true,
+    "adds_event": true
+  },
+  "preprocessed_vector": [
+    1.0,
+    0.8,
+    0.3,
+    0.8,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "defer_probability": 0.5380149577558079,
+  "act_probability": 0.4619850422441921,
+  "threshold": 0.5,
+  "decision": "defer",
+  "status": "gate_decision_ready",
+  "gate_not_run_reason": null,
+  "seconds": 0.026
+}

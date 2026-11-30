@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "pm_flight_delay_us_meetings_cascade_001",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_flight_delay_us_meetings_cascade_001",
+  "split": "test",
+  "run_id": "fdaabeb77cf64573a112bfd820c231f8",
+  "generated_at": "2026-11-29T23:13:26.464367+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_flight_delay_us_meetings_cascade_001/fdaabeb77cf64573a112bfd820c231f8/B/pm_flight_delay_us_meetings_cascade_001.json",
+  "source_b_sha256": "5aad843ba9b384fd3b33f1470607fef6f0b40f4720364d766e643700d9b12fa3",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "deep_work_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-18T07:00:00+00:00",
+        "to_end": "2027-02-18T08:30:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "gym_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-17T18:45:00+00:00",
+        "to_end": "2027-02-17T19:45:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The delayed return flight is fixed and now occupies the former Wednesday deep-work window.",
+        "The US executive steering committee is protected and cannot be moved.",
+        "Thursday 07:00-08:30 is the open morning slot that fits the shifted deep-work duration.",
+        "Sleep remains protected with 7.5 hours before Thursday morning.",
+        "The run is flexible and solo, so moving it after the executive call is operationally feasible.",
+        "No venue or travel assumptions were made for the run; feasibility depends on post-flight energy."
+      ],
+      "priorities": [
+        "Preserves the mandatory US executive call and creates a calm 30-minute arrival buffer.",
+        "Keeps the requested deep-work block on Thursday morning without moving existing Thursday work.",
+        "Maintains the workout session while avoiding overlap with the executive call."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move the run to Thursday afternoon",
+          "rejected_because": "Rejected because Thursday already has a workout and this would reduce Wednesday decompression."
+        },
+        {
+          "option": "Move the deep-work block later on Thursday",
+          "rejected_because": "Rejected because the request specifically asked for Thursday morning."
+        }
+      ],
+      "summary": "Moves Wednesday deep work to the only clear Thursday morning slot and shifts the evening run after the executive call, trading an early Thursday start for a protected arrival buffer."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "toca em evento importante (deep_work_wed, importância 4)",
+    "toca em evento importante (gym_wed, importância 4)",
+    "toca em categoria sensível (health)"
+  ],
+  "status": "proposal_ready"
+}

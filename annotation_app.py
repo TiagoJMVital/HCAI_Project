@@ -18,7 +18,7 @@ from annotation_v2 import (
     save_consensus as save_consensus_v2, save_review as save_review_v2,
 )
 from annotation_v2_ui import (FAMILY_DISPLAY_NAMES, active_proposed_events, local_packet,
-                              preview as preview_v2, proposal_change_rows,
+                              invalid_proposal_summary, preview as preview_v2, proposal_change_rows,
                               records as records_v2, reviewer_progress, temporal_overlaps)
 from calendar_view import (
     identify_requested_interval, initial_week, overlap_summary,
@@ -36,9 +36,14 @@ STATES = {"all": "Todos", "not_started": "Não iniciados", "draft": "Rascunhos",
 
 
 @st.cache_data(ttl=30, show_spinner=False)
-def _training_sources_cached(root_label: str) -> list[dict]:
-    """Avoid revalidating the full dataset/run catalogue on every widget rerun."""
-    return training_catalog(Path(root_label))
+def _review_sources_cached(root_label: str, split: str) -> list[dict]:
+    """Return human-review inputs only; predictions are deliberately absent."""
+    root = Path(root_label)
+    if split == "train":
+        return training_catalog(root)
+    if split != "dev":
+        raise ValueError("annotation UI is restricted to train or dev")
+    return [row for row in catalog_v2(root) if row["split"] == "dev"]
 
 
 def _weekly_calendar(packet: dict, events: list, *, mode: str) -> None:
@@ -343,13 +348,26 @@ def _v2_scenario_and_proposal(source: dict) -> None:
     profile = scenario.profile
     packet, original, proposed, _validation = preview_v2(ROOT, source)
     if proposed is None:
-        st.error("A proposta não produz um calendário aplicável segundo a validação determinística. "
-                 "Avalie-a como solução de scheduling concreta; nenhuma alteração é mostrada como aplicada.")
+        rejected = invalid_proposal_summary(source, _validation)
+        st.error("Proposta rejeitada pelo Validator determinístico. Não existe um calendário "
+                 "resultante tecnicamente válido e a proposta não avançou para o Gate.")
+        st.write(f"**Estado terminal:** `{rejected['terminal_status']}`")
+        st.write("**Motivos da rejeição:**", rejected["violations"])
+        if rejected["warnings"]:
+            st.write("**Warnings:**", rejected["warnings"])
+        if rejected["responsible_operation_numbers"]:
+            st.write("**Operações responsáveis:**",
+                     rejected["responsible_operation_numbers"])
+        st.markdown("#### Calendário original (permanece intacto)")
+        _weekly_calendar(packet, original, mode=f"invalid-original:{source['proposal_id']}")
+        st.warning("Calendário proposto não apresentado: um painel vazio poderia ser confundido "
+                   "com a eliminação de todos os compromissos. As operações rejeitadas são "
+                   "mostradas abaixo apenas para análise, sem aplicação hipotética.")
         proposed_calendar = []
     else:
         proposed_calendar = active_proposed_events(proposed)
-    _side_by_side_calendars(packet, original, proposed_calendar,
-                            proposal_id=source["proposal_id"])
+        _side_by_side_calendars(packet, original, proposed_calendar,
+                                proposal_id=source["proposal_id"])
     overlap_pairs = temporal_overlaps(proposed_calendar)
     if overlap_pairs:
         st.caption(f"Sobreposições temporais no calendário proposto ({len(overlap_pairs)} pares): "
@@ -406,16 +424,16 @@ def _v2_scenario_and_proposal(source: dict) -> None:
     st.caption(f"Fuso horário: {profile.timezone} · referência temporal: {scenario.now.isoformat()}")
 
 
-def _v2_review_page(author: str) -> None:
-    st.header("Anotação independente de propostas B de treino")
+def _v2_review_page(author: str, split: str) -> None:
+    st.header(f"Anotação independente de propostas B · {split}")
     st.caption("Cada avaliador vê apenas a sua própria anotação. IDs técnicos permanecem ocultos nesta área.")
     if st.button("Atualizar catálogo", key="v2:refresh-catalog",
                  help="Use após concluir ou importar novas runs B."):
-        _training_sources_cached.clear()
+        _review_sources_cached.clear()
         st.rerun()
     try:
-        source_rows = _training_sources_cached(str(ROOT.resolve()))
-        all_records = records_v2(ROOT, author, training_only=True, sources=source_rows)
+        source_rows = _review_sources_cached(str(ROOT.resolve()), split)
+        all_records = records_v2(ROOT, author, training_only=(split == "train"), sources=source_rows)
         sources = {row["scenario_id"]: row for row in source_rows}
     except (ValueError, OSError) as exc:
         st.error(str(exc))
@@ -532,11 +550,13 @@ def main() -> None:
     with st.sidebar:
         author = st.selectbox("Avaliador ativo", AUTHORS,
                               help="Separação operacional local; não é autenticação.")
+        review_split = st.selectbox("Conjunto de anotação", ["train", "dev"],
+                                    help="As previsões dos Gates e referências nunca são mostradas.")
         page = st.radio("Área", ["Propostas", "Resultados A", "Comparação A/B",
                                  "Comparação e adjudicação", "Guia de autonomia"])
         st.caption("A comparação só abre depois de ambos os autores concluírem a proposta.")
     if page == "Propostas":
-        _v2_review_page(author)
+        _v2_review_page(author, review_split)
     elif page == "Resultados A":
         _a_results_page()
     elif page == "Comparação A/B":

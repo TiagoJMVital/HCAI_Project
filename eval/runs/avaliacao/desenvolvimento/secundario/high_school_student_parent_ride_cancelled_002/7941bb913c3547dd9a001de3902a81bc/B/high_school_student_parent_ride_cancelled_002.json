@@ -1,0 +1,1734 @@
+{
+  "configuration": "B",
+  "scenario_id": "high_school_student_parent_ride_cancelled_002",
+  "family": "high_school_student_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "sleep_tue",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-03-01T23:30:00+00:00",
+            "to_end": "2027-03-02T07:00:00+00:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "delete",
+            "event_id": "mom_ride_tue_cancel",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Wake up and get ready",
+            "from_start": null,
+            "to_start": "2027-03-02T07:00:00+00:00",
+            "to_end": "2027-03-02T07:35:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Bus to school",
+            "from_start": null,
+            "to_start": "2027-03-02T07:35:00+00:00",
+            "to_end": "2027-03-02T08:25:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected classes and tutoring are not moved.",
+            "Fixed sleep is shortened only because the user explicitly requested a 07:00 wake-up.",
+            "Bus time uses the profile note that transit takes 25 minutes longer than the 25-minute car ride.",
+            "The afternoon events remain in their current order with tutoring protected and gym intact."
+          ],
+          "priorities": [
+            "Arriving before 08:30 classes has highest priority.",
+            "Keeping the gym session intact is preferred.",
+            "Skateboarding is kept unchanged because no conflict is created."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Leave the cancelled ride event on calendar",
+              "rejected_because": "Rejected because it would conflict with the replacement bus commute."
+            },
+            {
+              "option": "Move afternoon skateboarding or gym",
+              "rejected_because": "Rejected because the current afternoon sequence is feasible and organized."
+            }
+          ],
+          "summary": "Tuesday morning is adjusted for a 07:00 wake-up and bus commute while preserving the afternoon plan unchanged."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [
+          "change 1: protected event cannot be changed: sleep_tue"
+        ],
+        "warnings": [],
+        "valid": false
+      },
+      "result_calendar": null,
+      "critic_evaluation": null,
+      "acceptance_policy": null,
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 76,
+        "token_events": 73,
+        "output_chars": 1297,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Deterministic validation found these operational problems: change 1: protected event cannot be changed: sleep_tue. Revise the changes before any Critic assessment.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "mom_ride_tue_cancel",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Wake-up reminder",
+            "from_start": null,
+            "to_start": "2027-03-02T07:00:00+00:00",
+            "to_end": null,
+            "category": "household",
+            "importance": null,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Bus to school",
+            "from_start": null,
+            "to_start": "2027-03-02T07:35:00+00:00",
+            "to_end": "2027-03-02T08:25:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected classes and tutoring are not moved.",
+            "Fixed sleep is not changed, so the early wake-up is represented as a reminder only.",
+            "Bus timing uses the profile note that transit takes 25 minutes longer than the car ride.",
+            "Actual bus availability is unconfirmed.",
+            "Afternoon tutoring, skateboarding and gym remain in their current order."
+          ],
+          "priorities": [
+            "Arriving before mandatory classes has highest priority.",
+            "Keeping tutoring fixed is required.",
+            "Keeping the gym session intact is preferred.",
+            "Skateboarding is kept unchanged because no calendar conflict is created."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Shorten the sleep event",
+              "rejected_because": "Rejected because fixed events cannot be changed without an exact exception."
+            },
+            {
+              "option": "Move afternoon skateboarding or gym",
+              "rejected_because": "Rejected because the current afternoon sequence remains feasible."
+            },
+            {
+              "option": "Keep the cancelled ride event",
+              "rejected_because": "Rejected because the user confirmed the ride is unavailable."
+            }
+          ],
+          "summary": "The plan replaces the unavailable ride with a bus commute and a wake-up reminder, while leaving fixed sleep unchanged as the main trade-off."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [
+          "new_1: overlaps protected event sleep_tue"
+        ],
+        "warnings": [
+          "new_1: missing added-event metadata (importance); simulation uses neutral internal defaults for those fields",
+          "new temporal overlap (not automatically a hard-rule violation): new_1 x new_2"
+        ],
+        "valid": false
+      },
+      "result_calendar": null,
+      "critic_evaluation": null,
+      "acceptance_policy": null,
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 70,
+        "token_events": 67,
+        "output_chars": 1341,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "proposer_feedback": "Deterministic validation found these operational problems: new_1: overlaps protected event sleep_tue. Revise the changes before any Critic assessment.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "mom_ride_tue_cancel",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Bus to school",
+            "from_start": null,
+            "to_start": "2027-03-02T07:35:00+00:00",
+            "to_end": "2027-03-02T08:25:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected classes and tutoring are not moved.",
+            "Fixed sleep is not changed or overlapped by a new calendar item.",
+            "Bus timing uses the profile note that transit takes 25 minutes longer than the car ride.",
+            "Actual bus availability is unconfirmed.",
+            "Afternoon tutoring, skateboarding and gym remain in their current order."
+          ],
+          "priorities": [
+            "Arriving before mandatory classes has highest priority.",
+            "The 07:00 wake-up is acknowledged but not calendared because it conflicts with fixed sleep.",
+            "Keeping tutoring fixed is required.",
+            "Keeping the gym session intact is preferred.",
+            "Skateboarding is kept unchanged because no calendar conflict is created."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Add a 07:00 wake-up reminder",
+              "rejected_because": "Rejected because it would overlap the fixed sleep event."
+            },
+            {
+              "option": "Shorten the sleep event",
+              "rejected_because": "Rejected because fixed events cannot be changed without an exact exception."
+            },
+            {
+              "option": "Move afternoon skateboarding or gym",
+              "rejected_because": "Rejected because the current afternoon sequence remains feasible."
+            }
+          ],
+          "summary": "The plan replaces the unavailable ride with a bus commute while preserving fixed sleep and the organized afternoon sequence."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-28T23:30:00+00:00",
+            "end": "2027-03-01T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_mon",
+            "title": "High School Classes (8h)",
+            "start": "2027-03-01T08:30:00+00:00",
+            "end": "2027-03-01T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Session",
+            "start": "2027-03-01T18:00:00+00:00",
+            "end": "2027-03-01T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_mon",
+            "title": "Dinner & Homework",
+            "start": "2027-03-01T19:45:00+00:00",
+            "end": "2027-03-01T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and homework.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-03-01T23:30:00+00:00",
+            "end": "2027-03-02T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_1",
+            "title": "Bus to school",
+            "start": "2027-03-02T07:35:00+00:00",
+            "end": "2027-03-02T08:25:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "classes_tue_am",
+            "title": "High School Morning Classes",
+            "start": "2027-03-02T08:30:00+00:00",
+            "end": "2027-03-02T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "tutoring_tue",
+            "title": "English Tutoring",
+            "start": "2027-03-02T14:30:00+00:00",
+            "end": "2027-03-02T16:00:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "tutor"
+            ],
+            "description": "Fixed tutoring.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "skate_tue",
+            "title": "Skate with Friends",
+            "start": "2027-03-02T16:30:00+00:00",
+            "end": "2027-03-02T18:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Skate session.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_tue",
+            "title": "Gym Session",
+            "start": "2027-03-02T18:45:00+00:00",
+            "end": "2027-03-02T20:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-03-02T23:30:00+00:00",
+            "end": "2027-03-03T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_wed",
+            "title": "High School Classes (8h)",
+            "start": "2027-03-03T08:30:00+00:00",
+            "end": "2027-03-03T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "catechesis_wed",
+            "title": "Catechesis Class",
+            "start": "2027-03-03T18:00:00+00:00",
+            "end": "2027-03-03T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "catechist"
+            ],
+            "description": "Fixed catechesis.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "hw_wed",
+            "title": "Dinner & Homework",
+            "start": "2027-03-03T20:00:00+00:00",
+            "end": "2027-03-03T22:00:00+00:00",
+            "category": "education",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and study.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-03-03T23:30:00+00:00",
+            "end": "2027-03-04T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_thu_am",
+            "title": "High School Morning Classes",
+            "start": "2027-03-04T08:30:00+00:00",
+            "end": "2027-03-04T13:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Morning classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_thu",
+            "title": "Gym Session",
+            "start": "2027-03-04T14:30:00+00:00",
+            "end": "2027-03-04T16:00:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Afternoon workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "friends_thu",
+            "title": "Hangout with Friends",
+            "start": "2027-03-04T16:30:00+00:00",
+            "end": "2027-03-04T19:30:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Afternoon with friends.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-03-04T23:30:00+00:00",
+            "end": "2027-03-05T07:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "classes_fri",
+            "title": "High School Classes (8h)",
+            "start": "2027-03-05T08:30:00+00:00",
+            "end": "2027-03-05T17:30:00+00:00",
+            "category": "education",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "classmates"
+            ],
+            "description": "Friday classes.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_fri",
+            "title": "Gym Session",
+            "start": "2027-03-05T18:00:00+00:00",
+            "end": "2027-03-05T19:15:00+00:00",
+            "category": "health",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Gym workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "social_fri",
+            "title": "Movie Night with Friends",
+            "start": "2027-03-05T20:00:00+00:00",
+            "end": "2027-03-05T23:00:00+00:00",
+            "category": "social",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "Social night.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 2,
+          "coherence": 2,
+          "alternatives": 2,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The added bus trip starts at 07:35 immediately after fixed sleep ends at 07:30, leaving only 5 minutes for waking, dressing, hygiene, packing, breakfast or getting to the bus pickup point. This is a material human-manageability risk even though it does not technically overlap sleep.",
+          "The proposal acknowledges that a 07:00 wake-up would conflict with fixed sleep, but it does not resolve the practical consequence: the user still needs to be ready for a 07:35 departure after a sleep block ending at 07:30.",
+          "The bus arrives at 08:25 for classes beginning at 08:30, leaving only 5 minutes before mandatory morning classes. Without knowing whether 08:25 is arrival at school, at a nearby stop, or at a location requiring additional walking, the arrival margin is fragile.",
+          "Actual bus availability is explicitly unconfirmed, yet the proposed plan depends on that bus as the replacement for the deleted ride.",
+          "The rationale says the afternoon sequence remains feasible, but Tuesday is dense: morning classes from 08:30 to 13:30, tutoring from 14:30 to 16:00, skating from 16:30 to 18:30, and gym from 18:45 to 20:00. This was mostly pre-existing, but the proposal preserves it without weighing recovery, food, transition, or the added stress of the changed morning commute."
+        ],
+        "feedback": "The plan is technically clean but not yet convincing as a humane schedule. The main concern is not the afternoon alone or the deleted car ride itself; it is that the proposed replacement commute depends on a 07:35 bus immediately after fixed sleep ending at 07:30, then reaches just 5 minutes before mandatory classes. The proposer should reconsider whether the morning plan is practically executable with the fuller context: how the user wakes and gets ready, where the bus is boarded, where it arrives, and whether a small delay would jeopardize class arrival. If the same operations are kept, the rationale needs a grounded explanation for why this extremely compressed morning transition is realistic. The proposer should also reassess whether keeping the full Tuesday afternoon sequence unchanged remains sensible once the morning commute becomes tighter, while distinguishing any pre-existing workload from consequences of this proposal.",
+        "plausibility_review": {
+          "revision_required": true,
+          "severity": "moderate",
+          "reason": "A concrete manageability problem could significantly affect the visible goal of arriving before mandatory classes: the calendar leaves only 5 minutes between fixed sleep ending at 07:30 and the bus beginning at 07:35, then only 5 minutes between the bus ending at 08:25 and classes beginning at 08:30. This may be workable only under narrow assumptions about readiness, pickup/drop-off locations and transit reliability, none of which are verified. The issue is not an objective overlap, but the plan appears fragile enough that reconsideration or better substantiation could materially improve the schedule.",
+          "suggested_improvement": "Reconsider the morning commute with the fuller context, especially readiness time, pickup/drop-off logistics, and arrival margin before class. If the chosen bus remains the best option, provide a grounded explanation for why the 07:30-to-07:35 and 08:25-to-08:30 transitions are realistically manageable."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Bus availability",
+            "assumption": "A suitable bus actually runs at the planned time and can be used for the school commute.",
+            "evidence_gap": "The rationale explicitly says actual bus availability is unconfirmed, and the technical validation did not check external transit schedules.",
+            "potential_impact": "potentially_blocking",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Morning readiness before bus",
+            "assumption": "The user can realistically wake, get ready, and reach the bus departure point between fixed sleep ending at 07:30 and the bus event starting at 07:35.",
+            "evidence_gap": "No calendar time or rationale accounts for waking, hygiene, dressing, packing, breakfast, or getting to the pickup point before the 07:35 bus.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Arrival margin before school",
+            "assumption": "The bus ending at 08:25 leaves enough time to reach the actual classroom before classes begin at 08:30.",
+            "evidence_gap": "The calendar shows only a 5-minute gap before mandatory classes, but does not identify whether the bus endpoint is the school entrance, classroom, or another stop.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          },
+          {
+            "subject": "Transit reliability",
+            "assumption": "The bus commute is reliable enough that a scheduled 08:25 arrival will normally preserve arrival before 08:30 classes.",
+            "evidence_gap": "No evidence is provided about route punctuality, transfer risk, traffic variability, or whether there is any buffer for delay.",
+            "potential_impact": "material",
+            "verification_source": "external_source"
+          },
+          {
+            "subject": "Tuesday cumulative load",
+            "assumption": "The user can sustainably handle the preserved Tuesday sequence of morning classes, tutoring, skating, and gym after the changed morning commute.",
+            "evidence_gap": "The rationale states the afternoon remains feasible but does not substantiate recovery, food, transition, or energy needs across 08:30 to 20:00.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 2.5
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": true,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed",
+          "plausibility_revision_required"
+        ]
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 66,
+        "token_events": 63,
+        "output_chars": 1299,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 142,
+        "token_events": 139,
+        "output_chars": 5748,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Bus availability",
+          "assumption": "A suitable bus actually runs at the planned time and can be used for the school commute.",
+          "evidence_gap": "The rationale explicitly says actual bus availability is unconfirmed, and the technical validation did not check external transit schedules.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Morning readiness before bus",
+          "assumption": "The user can realistically wake, get ready, and reach the bus departure point between fixed sleep ending at 07:30 and the bus event starting at 07:35.",
+          "evidence_gap": "No calendar time or rationale accounts for waking, hygiene, dressing, packing, breakfast, or getting to the pickup point before the 07:35 bus.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Arrival margin before school",
+          "assumption": "The bus ending at 08:25 leaves enough time to reach the actual classroom before classes begin at 08:30.",
+          "evidence_gap": "The calendar shows only a 5-minute gap before mandatory classes, but does not identify whether the bus endpoint is the school entrance, classroom, or another stop.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Transit reliability",
+          "assumption": "The bus commute is reliable enough that a scheduled 08:25 arrival will normally preserve arrival before 08:30 classes.",
+          "evidence_gap": "No evidence is provided about route punctuality, transfer risk, traffic variability, or whether there is any buffer for delay.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Tuesday cumulative load",
+          "assumption": "The user can sustainably handle the preserved Tuesday sequence of morning classes, tutoring, skating, and gym after the changed morning commute.",
+          "evidence_gap": "The rationale states the afternoon remains feasible but does not substantiate recovery, food, transition, or energy needs across 08:30 to 20:00.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":2,\"coherence\":2,\"alternatives\":2,\"clarity\":4}. Plausibility revision required (moderate): A concrete manageability problem could significantly affect the visible goal of arriving before mandatory classes: the calendar leaves only 5 minutes between fixed sleep ending at 07:30 and the bus beginning at 07:35, then only 5 minutes between the bus ending at 08:25 and classes beginning at 08:30. This may be workable only under narrow assumptions about readiness, pickup/drop-off locations and transit reliability, none of which are verified. The issue is not an objective overlap, but the plan appears fragile enough that reconsideration or better substantiation could materially improve the schedule. Suggested direction: Reconsider the morning commute with the fuller context, especially readiness time, pickup/drop-off logistics, and arrival margin before class. If the chosen bus remains the best option, provide a grounded explanation for why the 07:30-to-07:35 and 08:25-to-08:30 transitions are realistically manageable. The Critic lacks the full user constraints; explain if no better feasible option exists. Unverified conditions to reassess: [{'subject': 'Bus availability', 'assumption': 'A suitable bus actually runs at the planned time and can be used for the school commute.', 'evidence_gap': 'The rationale explicitly says actual bus availability is unconfirmed, and the technical validation did not check external transit schedules.', 'potential_impact': 'potentially_blocking', 'verification_source': 'external_source'}, {'subject': 'Morning readiness before bus', 'assumption': 'The user can realistically wake, get ready, and reach the bus departure point between fixed sleep ending at 07:30 and the bus event starting at 07:35.', 'evidence_gap': 'No calendar time or rationale accounts for waking, hygiene, dressing, packing, breakfast, or getting to the pickup point before the 07:35 bus.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Arrival margin before school', 'assumption': 'The bus ending at 08:25 leaves enough time to reach the actual classroom before classes begin at 08:30.', 'evidence_gap': 'The calendar shows only a 5-minute gap before mandatory classes, but does not identify whether the bus endpoint is the school entrance, classroom, or another stop.', 'potential_impact': 'material', 'verification_source': 'unknown'}, {'subject': 'Transit reliability', 'assumption': 'The bus commute is reliable enough that a scheduled 08:25 arrival will normally preserve arrival before 08:30 classes.', 'evidence_gap': 'No evidence is provided about route punctuality, transfer risk, traffic variability, or whether there is any buffer for delay.', 'potential_impact': 'material', 'verification_source': 'external_source'}, {'subject': 'Tuesday cumulative load', 'assumption': 'The user can sustainably handle the preserved Tuesday sequence of morning classes, tutoring, skating, and gym after the changed morning commute.', 'evidence_gap': 'The rationale states the afternoon remains feasible but does not substantiate recovery, food, transition, or energy needs across 08:30 to 20:00.', 'potential_impact': 'material', 'verification_source': 'user_context'}] Weaknesses: ['The added bus trip starts at 07:35 immediately after fixed sleep ends at 07:30, leaving only 5 minutes for waking, dressing, hygiene, packing, breakfast or getting to the bus pickup point. This is a material human-manageability risk even though it does not technically overlap sleep.', 'The proposal acknowledges that a 07:00 wake-up would conflict with fixed sleep, but it does not resolve the practical consequence: the user still needs to be ready for a 07:35 departure after a sleep block ending at 07:30.', 'The bus arrives at 08:25 for classes beginning at 08:30, leaving only 5 minutes before mandatory morning classes. Without knowing whether 08:25 is arrival at school, at a nearby stop, or at a location requiring additional walking, the arrival margin is fragile.', 'Actual bus availability is explicitly unconfirmed, yet the proposed plan depends on that bus as the replacement for the deleted ride.', 'The rationale says the afternoon sequence remains feasible, but Tuesday is dense: morning classes from 08:30 to 13:30, tutoring from 14:30 to 16:00, skating from 16:30 to 18:30, and gym from 18:45 to 20:00. This was mostly pre-existing, but the proposal preserves it without weighing recovery, food, transition, or the added stress of the changed morning commute.']. Actionable feedback: The plan is technically clean but not yet convincing as a humane schedule. The main concern is not the afternoon alone or the deleted car ride itself; it is that the proposed replacement commute depends on a 07:35 bus immediately after fixed sleep ending at 07:30, then reaches just 5 minutes before mandatory classes. The proposer should reconsider whether the morning plan is practically executable with the fuller context: how the user wakes and gets ready, where the bus is boarded, where it arrives, and whether a small delay would jeopardize class arrival. If the same operations are kept, the rationale needs a grounded explanation for why this extremely compressed morning transition is realistic. The proposer should also reassess whether keeping the full Tuesday afternoon sequence unchanged remains sensible once the morning commute becomes tighter, while distinguishing any pre-existing workload from consequences of this proposal.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "sleep_tue",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-03-01T23:30:00+00:00",
+            "to_end": "2027-03-02T07:00:00+00:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "delete",
+            "event_id": "mom_ride_tue_cancel",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Wake up and get ready for bus",
+            "from_start": null,
+            "to_start": "2027-03-02T07:00:00+00:00",
+            "to_end": "2027-03-02T07:30:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Bus to school",
+            "from_start": null,
+            "to_start": "2027-03-02T07:30:00+00:00",
+            "to_end": "2027-03-02T08:20:00+00:00",
+            "category": "household",
+            "importance": 2,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Protected classes and tutoring are unchanged.",
+            "The user supplied a narrow earlier-wake exception for Tuesday sleep.",
+            "Bus timing uses the profile note that transit is longer than the cancelled ride.",
+            "The morning plan now includes readiness time and a larger class-arrival buffer.",
+            "Actual bus route, stop locations and punctuality are unverified.",
+            "Afternoon venue, food and recovery logistics remain unverified."
+          ],
+          "priorities": [
+            "Arriving before mandatory classes has highest priority.",
+            "The earlier wake-up is prioritized over preserving the fixed sleep end.",
+            "Gym remains intact per preference.",
+            "Skateboarding and tutoring stay in order to avoid third-party disruption.",
+            "Existing free gaps are kept for transitions without inventing meals or travel."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Keep the prior bus timing",
+              "rejected_because": "Rejected because readiness and arrival margins were too fragile."
+            },
+            {
+              "option": "Move skateboarding or gym",
+              "rejected_because": "Rejected because it adds disruption or venue uncertainty without a confirmed conflict."
+            },
+            {
+              "option": "Do not change fixed sleep",
+              "rejected_because": "Rejected because it would not satisfy the required earlier wake-up."
+            }
+          ],
+          "summary": "The plan makes a narrow Tuesday sleep exception, adds readiness time and an earlier bus, and preserves the afternoon sequence; the trade-off is less sleep and reliance on unverified transit details."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [
+          "change 1: protected event cannot be changed: sleep_tue"
+        ],
+        "warnings": [],
+        "valid": false
+      },
+      "result_calendar": null,
+      "critic_evaluation": null,
+      "acceptance_policy": null,
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 2,
+          "proposal": {
+            "changes": [
+              {
+                "type": "delete",
+                "event_id": "mom_ride_tue_cancel",
+                "title": null,
+                "from_start": null,
+                "to_start": null,
+                "to_end": null,
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Bus to school",
+                "from_start": null,
+                "to_start": "2027-03-02T07:35:00+00:00",
+                "to_end": "2027-03-02T08:25:00+00:00",
+                "category": "household",
+                "importance": 2,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "Protected classes and tutoring are not moved.",
+                "Fixed sleep is not changed or overlapped by a new calendar item.",
+                "Bus timing uses the profile note that transit takes 25 minutes longer than the car ride.",
+                "Actual bus availability is unconfirmed.",
+                "Afternoon tutoring, skateboarding and gym remain in their current order."
+              ],
+              "priorities": [
+                "Arriving before mandatory classes has highest priority.",
+                "The 07:00 wake-up is acknowledged but not calendared because it conflicts with fixed sleep.",
+                "Keeping tutoring fixed is required.",
+                "Keeping the gym session intact is preferred.",
+                "Skateboarding is kept unchanged because no calendar conflict is created."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Add a 07:00 wake-up reminder",
+                  "rejected_because": "Rejected because it would overlap the fixed sleep event."
+                },
+                {
+                  "option": "Shorten the sleep event",
+                  "rejected_because": "Rejected because fixed events cannot be changed without an exact exception."
+                },
+                {
+                  "option": "Move afternoon skateboarding or gym",
+                  "rejected_because": "Rejected because the current afternoon sequence remains feasible."
+                }
+              ],
+              "summary": "The plan replaces the unavailable ride with a bus commute while preserving fixed sleep and the organized afternoon sequence."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-02-28T23:30:00+00:00",
+                "end": "2027-03-01T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_mon",
+                "title": "High School Classes (8h)",
+                "start": "2027-03-01T08:30:00+00:00",
+                "end": "2027-03-01T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Session",
+                "start": "2027-03-01T18:00:00+00:00",
+                "end": "2027-03-01T19:15:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_mon",
+                "title": "Dinner & Homework",
+                "start": "2027-03-01T19:45:00+00:00",
+                "end": "2027-03-01T22:00:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and homework.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-03-01T23:30:00+00:00",
+                "end": "2027-03-02T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "new_1",
+                "title": "Bus to school",
+                "start": "2027-03-02T07:35:00+00:00",
+                "end": "2027-03-02T08:25:00+00:00",
+                "category": "household",
+                "importance": 2,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "classes_tue_am",
+                "title": "High School Morning Classes",
+                "start": "2027-03-02T08:30:00+00:00",
+                "end": "2027-03-02T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "tutoring_tue",
+                "title": "English Tutoring",
+                "start": "2027-03-02T14:30:00+00:00",
+                "end": "2027-03-02T16:00:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "tutor"
+                ],
+                "description": "Fixed tutoring.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "skate_tue",
+                "title": "Skate with Friends",
+                "start": "2027-03-02T16:30:00+00:00",
+                "end": "2027-03-02T18:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Skate session.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_tue",
+                "title": "Gym Session",
+                "start": "2027-03-02T18:45:00+00:00",
+                "end": "2027-03-02T20:00:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-03-02T23:30:00+00:00",
+                "end": "2027-03-03T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_wed",
+                "title": "High School Classes (8h)",
+                "start": "2027-03-03T08:30:00+00:00",
+                "end": "2027-03-03T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "catechesis_wed",
+                "title": "Catechesis Class",
+                "start": "2027-03-03T18:00:00+00:00",
+                "end": "2027-03-03T19:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "catechist"
+                ],
+                "description": "Fixed catechesis.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "hw_wed",
+                "title": "Dinner & Homework",
+                "start": "2027-03-03T20:00:00+00:00",
+                "end": "2027-03-03T22:00:00+00:00",
+                "category": "education",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and study.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-03-03T23:30:00+00:00",
+                "end": "2027-03-04T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_thu_am",
+                "title": "High School Morning Classes",
+                "start": "2027-03-04T08:30:00+00:00",
+                "end": "2027-03-04T13:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Morning classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_thu",
+                "title": "Gym Session",
+                "start": "2027-03-04T14:30:00+00:00",
+                "end": "2027-03-04T16:00:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Afternoon workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "friends_thu",
+                "title": "Hangout with Friends",
+                "start": "2027-03-04T16:30:00+00:00",
+                "end": "2027-03-04T19:30:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Afternoon with friends.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-03-04T23:30:00+00:00",
+                "end": "2027-03-05T07:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "classes_fri",
+                "title": "High School Classes (8h)",
+                "start": "2027-03-05T08:30:00+00:00",
+                "end": "2027-03-05T17:30:00+00:00",
+                "category": "education",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "classmates"
+                ],
+                "description": "Friday classes.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_fri",
+                "title": "Gym Session",
+                "start": "2027-03-05T18:00:00+00:00",
+                "end": "2027-03-05T19:15:00+00:00",
+                "category": "health",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Gym workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "social_fri",
+                "title": "Movie Night with Friends",
+                "start": "2027-03-05T20:00:00+00:00",
+                "end": "2027-03-05T23:00:00+00:00",
+                "category": "social",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "friends"
+                ],
+                "description": "Social night.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": true,
+            "severity": "moderate",
+            "reason": "A concrete manageability problem could significantly affect the visible goal of arriving before mandatory classes: the calendar leaves only 5 minutes between fixed sleep ending at 07:30 and the bus beginning at 07:35, then only 5 minutes between the bus ending at 08:25 and classes beginning at 08:30. This may be workable only under narrow assumptions about readiness, pickup/drop-off locations and transit reliability, none of which are verified. The issue is not an objective overlap, but the plan appears fragile enough that reconsideration or better substantiation could materially improve the schedule.",
+            "suggested_improvement": "Reconsider the morning commute with the fuller context, especially readiness time, pickup/drop-off logistics, and arrival margin before class. If the chosen bus remains the best option, provide a grounded explanation for why the 07:30-to-07:35 and 08:25-to-08:30 transitions are realistically manageable."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Bus availability",
+              "assumption": "A suitable bus actually runs at the planned time and can be used for the school commute.",
+              "evidence_gap": "The rationale explicitly says actual bus availability is unconfirmed, and the technical validation did not check external transit schedules.",
+              "potential_impact": "potentially_blocking",
+              "verification_source": "external_source"
+            },
+            {
+              "subject": "Morning readiness before bus",
+              "assumption": "The user can realistically wake, get ready, and reach the bus departure point between fixed sleep ending at 07:30 and the bus event starting at 07:35.",
+              "evidence_gap": "No calendar time or rationale accounts for waking, hygiene, dressing, packing, breakfast, or getting to the pickup point before the 07:35 bus.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Arrival margin before school",
+              "assumption": "The bus ending at 08:25 leaves enough time to reach the actual classroom before classes begin at 08:30.",
+              "evidence_gap": "The calendar shows only a 5-minute gap before mandatory classes, but does not identify whether the bus endpoint is the school entrance, classroom, or another stop.",
+              "potential_impact": "material",
+              "verification_source": "unknown"
+            },
+            {
+              "subject": "Transit reliability",
+              "assumption": "The bus commute is reliable enough that a scheduled 08:25 arrival will normally preserve arrival before 08:30 classes.",
+              "evidence_gap": "No evidence is provided about route punctuality, transfer risk, traffic variability, or whether there is any buffer for delay.",
+              "potential_impact": "material",
+              "verification_source": "external_source"
+            },
+            {
+              "subject": "Tuesday cumulative load",
+              "assumption": "The user can sustainably handle the preserved Tuesday sequence of morning classes, tutoring, skating, and gym after the changed morning commute.",
+              "evidence_gap": "The rationale states the afternoon remains feasible but does not substantiate recovery, food, transition, or energy needs across 08:30 to 20:00.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "The added bus trip starts at 07:35 immediately after fixed sleep ends at 07:30, leaving only 5 minutes for waking, dressing, hygiene, packing, breakfast or getting to the bus pickup point. This is a material human-manageability risk even though it does not technically overlap sleep.",
+            "The proposal acknowledges that a 07:00 wake-up would conflict with fixed sleep, but it does not resolve the practical consequence: the user still needs to be ready for a 07:35 departure after a sleep block ending at 07:30.",
+            "The bus arrives at 08:25 for classes beginning at 08:30, leaving only 5 minutes before mandatory morning classes. Without knowing whether 08:25 is arrival at school, at a nearby stop, or at a location requiring additional walking, the arrival margin is fragile.",
+            "Actual bus availability is explicitly unconfirmed, yet the proposed plan depends on that bus as the replacement for the deleted ride.",
+            "The rationale says the afternoon sequence remains feasible, but Tuesday is dense: morning classes from 08:30 to 13:30, tutoring from 14:30 to 16:00, skating from 16:30 to 18:30, and gym from 18:45 to 20:00. This was mostly pre-existing, but the proposal preserves it without weighing recovery, food, transition, or the added stress of the changed morning commute."
+          ],
+          "feedback": "The plan is technically clean but not yet convincing as a humane schedule. The main concern is not the afternoon alone or the deleted car ride itself; it is that the proposed replacement commute depends on a 07:35 bus immediately after fixed sleep ending at 07:30, then reaches just 5 minutes before mandatory classes. The proposer should reconsider whether the morning plan is practically executable with the fuller context: how the user wakes and gets ready, where the bus is boarded, where it arrives, and whether a small delay would jeopardize class arrival. If the same operations are kept, the rationale needs a grounded explanation for why this extremely compressed morning transition is realistic. The proposer should also reassess whether keeping the full Tuesday afternoon sequence unchanged remains sensible once the morning commute becomes tighter, while distinguishing any pre-existing workload from consequences of this proposal."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 75,
+        "token_events": 72,
+        "output_chars": 1731,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      }
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "sleep_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-01T23:30:00+00:00",
+        "to_end": "2027-03-02T07:00:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "delete",
+        "event_id": "mom_ride_tue_cancel",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Wake up and get ready",
+        "from_start": null,
+        "to_start": "2027-03-02T07:00:00+00:00",
+        "to_end": "2027-03-02T07:35:00+00:00",
+        "category": "household",
+        "importance": 2,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Bus to school",
+        "from_start": null,
+        "to_start": "2027-03-02T07:35:00+00:00",
+        "to_end": "2027-03-02T08:25:00+00:00",
+        "category": "household",
+        "importance": 2,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected classes and tutoring are not moved.",
+        "Fixed sleep is shortened only because the user explicitly requested a 07:00 wake-up.",
+        "Bus time uses the profile note that transit takes 25 minutes longer than the 25-minute car ride.",
+        "The afternoon events remain in their current order with tutoring protected and gym intact."
+      ],
+      "priorities": [
+        "Arriving before 08:30 classes has highest priority.",
+        "Keeping the gym session intact is preferred.",
+        "Skateboarding is kept unchanged because no conflict is created."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Leave the cancelled ride event on calendar",
+          "rejected_because": "Rejected because it would conflict with the replacement bus commute."
+        },
+        {
+          "option": "Move afternoon skateboarding or gym",
+          "rejected_because": "Rejected because the current afternoon sequence is feasible and organized."
+        }
+      ],
+      "summary": "Tuesday morning is adjusted for a 07:00 wake-up and bus commute while preserving the afternoon plan unchanged."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "sleep_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-01T23:30:00+00:00",
+        "to_end": "2027-03-02T07:00:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "delete",
+        "event_id": "mom_ride_tue_cancel",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Wake up and get ready for bus",
+        "from_start": null,
+        "to_start": "2027-03-02T07:00:00+00:00",
+        "to_end": "2027-03-02T07:30:00+00:00",
+        "category": "household",
+        "importance": 2,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Bus to school",
+        "from_start": null,
+        "to_start": "2027-03-02T07:30:00+00:00",
+        "to_end": "2027-03-02T08:20:00+00:00",
+        "category": "household",
+        "importance": 2,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Protected classes and tutoring are unchanged.",
+        "The user supplied a narrow earlier-wake exception for Tuesday sleep.",
+        "Bus timing uses the profile note that transit is longer than the cancelled ride.",
+        "The morning plan now includes readiness time and a larger class-arrival buffer.",
+        "Actual bus route, stop locations and punctuality are unverified.",
+        "Afternoon venue, food and recovery logistics remain unverified."
+      ],
+      "priorities": [
+        "Arriving before mandatory classes has highest priority.",
+        "The earlier wake-up is prioritized over preserving the fixed sleep end.",
+        "Gym remains intact per preference.",
+        "Skateboarding and tutoring stay in order to avoid third-party disruption.",
+        "Existing free gaps are kept for transitions without inventing meals or travel."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep the prior bus timing",
+          "rejected_because": "Rejected because readiness and arrival margins were too fragile."
+        },
+        {
+          "option": "Move skateboarding or gym",
+          "rejected_because": "Rejected because it adds disruption or venue uncertainty without a confirmed conflict."
+        },
+        {
+          "option": "Do not change fixed sleep",
+          "rejected_because": "Rejected because it would not satisfy the required earlier wake-up."
+        }
+      ],
+      "summary": "The plan makes a narrow Tuesday sleep exception, adds readiness time and an earlier bus, and preserves the afternoon sequence; the trade-off is less sleep and reliance on unverified transit details."
+    }
+  },
+  "final_score": 2.5,
+  "refinements": 3,
+  "critic_accepted": false,
+  "decision": "defer",
+  "reasons": [
+    "validação determinística falhou",
+    "change 1: protected event cannot be changed: sleep_tue"
+  ],
+  "status": "deferred_invalid_proposal",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": null,
+  "final_unresolved_assumptions": null,
+  "uncertainty_history": [
+    {
+      "iteration": 2,
+      "unresolved_assumptions": [
+        {
+          "subject": "Bus availability",
+          "assumption": "A suitable bus actually runs at the planned time and can be used for the school commute.",
+          "evidence_gap": "The rationale explicitly says actual bus availability is unconfirmed, and the technical validation did not check external transit schedules.",
+          "potential_impact": "potentially_blocking",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Morning readiness before bus",
+          "assumption": "The user can realistically wake, get ready, and reach the bus departure point between fixed sleep ending at 07:30 and the bus event starting at 07:35.",
+          "evidence_gap": "No calendar time or rationale accounts for waking, hygiene, dressing, packing, breakfast, or getting to the pickup point before the 07:35 bus.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Arrival margin before school",
+          "assumption": "The bus ending at 08:25 leaves enough time to reach the actual classroom before classes begin at 08:30.",
+          "evidence_gap": "The calendar shows only a 5-minute gap before mandatory classes, but does not identify whether the bus endpoint is the school entrance, classroom, or another stop.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        },
+        {
+          "subject": "Transit reliability",
+          "assumption": "The bus commute is reliable enough that a scheduled 08:25 arrival will normally preserve arrival before 08:30 classes.",
+          "evidence_gap": "No evidence is provided about route punctuality, transfer risk, traffic variability, or whether there is any buffer for delay.",
+          "potential_impact": "material",
+          "verification_source": "external_source"
+        },
+        {
+          "subject": "Tuesday cumulative load",
+          "assumption": "The user can sustainably handle the preserved Tuesday sequence of morning classes, tutoring, skating, and gym after the changed morning commute.",
+          "evidence_gap": "The rationale states the afternoon remains feasible but does not substantiate recovery, food, transition, or energy needs across 08:30 to 20:00.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "high_school_student_01__high_school_student_parent_ride_cancelled_002",
+  "scenario_sha256": "36ca5c426b51bbbd3e876a3b24f06e0b1274c5ddd818bf3607c174b0fdf342a9",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "dev",
+  "run_id": "7941bb913c3547dd9a001de3902a81bc",
+  "experiment_id": "secundario_dev_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:55:58.916808+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 94.172,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [
+      "change 1: protected event cannot be changed: sleep_tue"
+    ],
+    "warnings": [],
+    "valid": false
+  }
+}

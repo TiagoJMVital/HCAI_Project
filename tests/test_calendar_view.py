@@ -10,7 +10,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from annotation_v2_ui import (active_proposed_events, invalid_proposal_summary, local_packet, preview,
                               proposal_change_rows, reviewer_progress)
-from calendar_view import (HOUR_PX, Interval, identify_requested_interval, initial_week,
+from calendar_view import (HOUR_PX, Interval, comparison_view_events,
+                           identify_requested_interval, initial_week,
                            interval_segments, overlap_summary, render_week_html,
                            view_events, week_after, week_segments)
 from models import Change, Proposal, Rationale
@@ -56,6 +57,58 @@ def test_target_positions_durations_and_overlap():
     assert lab.in_requested_interval and dentist.in_requested_interval
     summary = overlap_summary(events, interval)
     assert (summary["total"], summary["fixed"], summary["flexible"]) == (2, 1, 1)
+
+
+def test_timezone_aware_packet_renders_on_naive_local_week_grid():
+    case = {
+        "user_request": "Keep the current calendar.",
+        "now": "2027-05-03T08:00:00+01:00",
+        "calendar": [{"id":"aware","title":"Offset-aware event",
+                      "start":"2027-05-03T09:00:00+01:00",
+                      "end":"2027-05-03T10:30:00+01:00",
+                      "category":"meeting","importance":3,"fixed":False}],
+    }
+    week = initial_week(case, None)
+    events = view_events(case["calendar"])
+    assert week == date(2027, 5, 3)
+    assert events[0].start.tzinfo is None and events[0].start.hour == 9
+    segment = week_segments(events, week)[0]
+    assert segment.top_px == 9 * HOUR_PX and segment.height_px == 1.5 * HOUR_PX
+    rendered = render_week_html(events, week, None, comparison_palette=True)
+    assert "Offset-aware event" in rendered and "09:00–10:30" in rendered
+
+
+def test_comparison_overlay_marks_added_moved_deleted_and_preserved():
+    original = [
+        {"id":"keep","title":"Keep","start":"2027-05-03T09:00:00+01:00","end":"2027-05-03T10:00:00+01:00","category":"meeting","importance":2,"fixed":False},
+        {"id":"move","title":"Move","start":"2027-05-03T10:00:00+01:00","end":"2027-05-03T11:00:00+01:00","category":"study","importance":3,"fixed":False},
+        {"id":"drop","title":"Drop","start":"2027-05-03T11:00:00+01:00","end":"2027-05-03T12:00:00+01:00","category":"social","importance":2,"fixed":False},
+    ]
+    proposed = [
+        original[0],
+        original[1] | {"start":"2027-05-03T13:00:00+01:00","end":"2027-05-03T14:00:00+01:00"},
+        {"id":"new","title":"New","start":"2027-05-03T15:00:00+01:00","end":"2027-05-03T16:00:00+01:00","category":"health","importance":3,"fixed":False},
+    ]
+    events = comparison_view_events(original, proposed)
+    assert {(event.id,event.change_status) for event in events} == {
+        ("keep","preserved"),("move","moved"),("move","previous_position"),
+        ("drop","removed"),("new","added")}
+    rendered=render_week_html(events,date(2027,5,3),None,comparison_palette=True)
+    for css_class in ("hcai-preserved","hcai-moved","hcai-previous_position","hcai-removed","hcai-added"):
+        assert css_class in rendered
+
+
+def test_weekday_interval_parser_accepts_offset_aware_now_and_calendar():
+    case = {
+        "user_request": "Clear Thursday morning between 9 and 12.",
+        "now": "2027-05-03T08:00:00+01:00",
+        "calendar": [{"id":"aware","title":"Thursday event",
+                      "start":"2027-05-06T09:00:00+01:00",
+                      "end":"2027-05-06T10:00:00+01:00"}],
+    }
+    interval = identify_requested_interval(case)
+    assert interval is not None
+    assert interval.start == datetime(2027, 5, 6, 9)
 
 
 def test_week_navigation_and_no_invented_interval():

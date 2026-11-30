@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_physio_appointment_tuesday_009",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_physio_appointment_tuesday_009",
+  "split": "test",
+  "run_id": "e3c552a3542b4767b8d082ddb060fc77",
+  "generated_at": "2026-11-29T23:13:33.793428+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_physio_appointment_tuesday_009/e3c552a3542b4767b8d082ddb060fc77/B/university_professor_physio_appointment_tuesday_009.json",
+  "source_b_sha256": "70cd4e7b4925f7f769da606cd38c166477c89794bddbad7d3b81956355eb254a",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "lunch_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-25T12:15:00+01:00",
+        "to_end": "2027-05-25T13:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "phd_supervision_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-25T13:00:00+01:00",
+        "to_end": "2027-05-25T14:15:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": "grading_tue_before_physio",
+        "title": "Exam grading block",
+        "from_start": null,
+        "to_start": "2027-05-25T14:15:00+01:00",
+        "to_end": "2027-05-25T14:40:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "move",
+        "event_id": "commute_home_dinner_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-05-25T15:45:00+01:00",
+        "to_end": "2027-05-25T19:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected physiotherapy appointment and inbound clinic commute are left unchanged.",
+        "A grading block is placed immediately before the protected clinic commute.",
+        "The PhD meeting moves because it overlaps the protected clinic commute.",
+        "The home commute is aligned to start immediately after physiotherapy.",
+        "Student and family availability for moved flexible events is unconfirmed."
+      ],
+      "priorities": [
+        "Health timing and protected events take priority on Tuesday afternoon.",
+        "Teaching-and-exam work is prioritized through the added grading block.",
+        "The plan uses nearby flexible Tuesday events instead of changing fixed events."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep the PhD meeting unchanged",
+          "rejected_because": "Rejected because it conflicts with the protected clinic commute."
+        },
+        {
+          "option": "Move grading after physiotherapy",
+          "rejected_because": "Rejected because the request asks for grading beforehand."
+        },
+        {
+          "option": "Move the PhD meeting to another day",
+          "rejected_because": "Rejected because it creates a larger external scheduling dependency."
+        }
+      ],
+      "summary": "This plan preserves the mandatory physiotherapy timing, creates a pre-appointment grading block, and trades off by moving one student meeting and slightly adjusting personal time."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (phd_supervision_tue, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

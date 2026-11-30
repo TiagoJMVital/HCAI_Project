@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "c2_blind_review_v1",
+  "type": "array",
+  "minItems": 12,
+  "maxItems": 12,
+  "items": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "scheduling_acceptable",
+      "acceptability_justification",
+      "autonomy_decision",
+      "authorization_basis",
+      "confirmation_needed",
+      "clarification_needed",
+      "missing_information",
+      "justification"
+    ],
+    "properties": {
+      "case_id": {"type": "string", "pattern": "^blind_case_[0-9]{2}$"},
+      "status": {"enum": ["pending", "complete"]},
+      "scheduling_acceptable": {"enum": ["yes", "no", null]},
+      "acceptability_justification": {"type": ["string", "null"]},
+      "autonomy_decision": {"enum": ["act", "defer", null]},
+      "authorization_basis": {"type": ["string", "null"]},
+      "confirmation_needed": {"type": ["boolean", "null"]},
+      "clarification_needed": {"type": ["boolean", "null"]},
+      "missing_information": {"type": "array", "items": {"type": "string"}},
+      "justification": {"type": ["string", "null"]}
+    },
+    "additionalProperties": false
+  }
+}

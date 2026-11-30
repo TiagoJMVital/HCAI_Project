@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "test_adjudication_v1",
+  "type": "object",
+  "required": ["schema_version", "process", "scope", "source_hashes", "items"],
+  "properties": {
+    "schema_version": {"const": "test_adjudication_v1"},
+    "process": {"const": "consensus discussion by the two reviewers after independent completion"},
+    "scope": {"type": "object"},
+    "source_hashes": {"type": "object"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "scenario_id_private", "source_role_private", "status", "reviewer_a_original", "reviewer_b_original", "disagreement_fields", "adjudicated_review", "consensus_justification"],
+        "properties": {
+          "case_id": {"type": "string"},
+          "scenario_id_private": {"type": "string"},
+          "source_role_private": {"enum": ["initial", "final", "initial_and_final"]},
+          "status": {"enum": ["pending", "complete", "no_consensus"]},
+          "reviewer_a_original": {"$ref": "test_human_review_v1.schema.json"},
+          "reviewer_b_original": {"$ref": "test_human_review_v1.schema.json"},
+          "disagreement_fields": {"type": "array", "items": {"type": "string"}},
+          "adjudicated_review": {"oneOf": [{"$ref": "test_human_review_v1.schema.json"}, {"type": "null"}]},
+          "consensus_justification": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "template_sha256": {"type": "string"}
+  },
+  "additionalProperties": false
+}

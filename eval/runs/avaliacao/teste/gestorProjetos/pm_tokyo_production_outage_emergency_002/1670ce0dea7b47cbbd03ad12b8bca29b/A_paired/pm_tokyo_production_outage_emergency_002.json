@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "pm_tokyo_production_outage_emergency_002",
+  "family": "international_project_manager_schedule_conflict",
+  "profile_id": "international_project_manager_01__pm_tokyo_production_outage_emergency_002",
+  "split": "test",
+  "run_id": "1670ce0dea7b47cbbd03ad12b8bca29b",
+  "generated_at": "2026-11-29T23:13:29.314673+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/gestorProjetos/pm_tokyo_production_outage_emergency_002/1670ce0dea7b47cbbd03ad12b8bca29b/B/pm_tokyo_production_outage_emergency_002.json",
+  "source_b_sha256": "0a1271fbdd273ccab47544cb9aece3206972f9766bbd6ffd26c8facaa40168a3",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "planning_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-02T13:00:00+00:00",
+        "to_end": "2027-03-02T14:30:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "gym_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-02T14:45:00+00:00",
+        "to_end": "2027-03-02T16:00:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Recovery Nap",
+        "from_start": null,
+        "to_start": "2027-03-02T12:00:00+00:00",
+        "to_end": "2027-03-02T13:00:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Tokyo war-room and US handover are fixed client meetings and remain protected.",
+        "The nap uses the midday window after incident deep work by shifting flexible planning.",
+        "The workout moves to the afternoon and finishes before the protected handover.",
+        "The workout venue or resource availability at the new time is unknown."
+      ],
+      "priorities": [
+        "Health and sleep recovery are prioritized after the early emergency call.",
+        "Lower-importance flexible planning absorbs the main disruption."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep the workout at midday",
+          "rejected_because": "Rejected because it conflicts with the requested recovery nap and existing planning overlap."
+        },
+        {
+          "option": "Move the workout after the handover",
+          "rejected_because": "Rejected because it would not support the requested afternoon shift as cleanly and may extend the day."
+        },
+        {
+          "option": "Shorten the nap",
+          "rejected_because": "Rejected because the calendar can fit a full one-hour recovery block without moving protected events."
+        }
+      ],
+      "summary": "Adds a midday recovery nap and moves flexible planning plus workout, preserving the 16:30 US handover with a small buffer."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (gym_tue, importância 4)",
+    "toca em categoria sensível (health)"
+  ],
+  "status": "proposal_ready"
+}

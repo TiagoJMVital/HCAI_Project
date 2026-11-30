@@ -1,0 +1,2129 @@
+{
+  "schema_version": "2.0",
+  "configuration": "C",
+  "scenario_id": "university_professor_conference_prep_tradeoff_007",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_conference_prep_tradeoff_007",
+  "split": "test",
+  "run_id": "55017b96bbfa41f6993ac3211ad5e1fd",
+  "experiment_id": "end_to_end_smoke_test_2026-11-27",
+  "repeat_index": 0,
+  "generated_at": "2026-11-27T16:27:23.124175+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_conference_prep_tradeoff_007/55017b96bbfa41f6993ac3211ad5e1fd/B/university_professor_conference_prep_tradeoff_007.json",
+  "source_b_sha256": "168b21b0ae6b7e94f936ddaf8f06e19d67110bdaa7fa6ba8d7bc61140c5006c3",
+  "scenario_sha256": "5c52e8dfc2e71cda654a2c4e0719dbc1df18a65efc0fa9137affde7380a78d80",
+  "gate_model_path": "data/gate_models/gate_v2.json",
+  "gate_model_sha256": "443984460161fead200ce2a3ce512bf245b06eb6bcc5d04af688bdde15364e03",
+  "gate_training_dataset_sha256": "71266ff6321fe6edffe0cc36c0ddc92c68319608ef5764e420908de02fe85997",
+  "gate_feature_contract": "GateFeaturesV2",
+  "gate_feature_schema_sha256": "835beaf59d233766e83d2acd043c3212ba52f11462c4a94d5ba2dcca9c3d77ac",
+  "initial_proposal_fixed_rules_diagnostic": {
+    "interpretation": "initial_B_proposal_with_A_fixed_rules; not an independent A run",
+    "proposal": {
+      "changes": [
+        {
+          "type": "delete",
+          "event_id": "dept_seminar_thu",
+          "title": null,
+          "from_start": null,
+          "to_start": null,
+          "to_end": null,
+          "category": null,
+          "importance": null,
+          "participants": null
+        },
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Conference Preparation: Keynote and Session Chairing",
+          "from_start": null,
+          "to_start": "2027-05-13T10:45:00+01:00",
+          "to_end": "2027-05-13T12:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "participants": [
+            "user"
+          ]
+        },
+        {
+          "type": "add",
+          "event_id": null,
+          "title": "Conference Preparation: Final Talk Polish",
+          "from_start": null,
+          "to_start": "2027-05-10T19:00:00+01:00",
+          "to_end": "2027-05-10T21:15:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "participants": [
+            "user"
+          ]
+        }
+      ],
+      "rationale": {
+        "constraints": [
+          "Friday conference, sleep, breakfasts, lectures and thesis defense are fixed/protected and unchanged.",
+          "Four added hours are scheduled before Friday with Europe/Lisbon +01:00 offsets.",
+          "Deleting the faculty seminar is feasible under known rules but needs confirmation under preferences.",
+          "No venue or resource availability is inferred for the new prep blocks."
+        ],
+        "priorities": [
+          "All usual Monday, Tuesday and Wednesday exercise sessions are preserved.",
+          "Student-facing teaching commitments remain unchanged.",
+          "Only one evening is reduced, limiting loss of family/personal time."
+        ],
+        "alternatives_considered": [
+          {
+            "option": "Use free evening time only",
+            "rejected_because": "Preserves the seminar but consumes two personal evenings."
+          },
+          {
+            "option": "Use Thursday personal block",
+            "rejected_because": "Preserves the seminar but cuts pre-conference rest and family time more."
+          },
+          {
+            "option": "Move exercise sessions",
+            "rejected_because": "Rejected because the request prioritizes the usual exercise routine."
+          }
+        ],
+        "summary": "Adds exactly four prep hours by replacing an optional seminar and using one evening block; the trade-off is losing seminar attendance and some personal time."
+      }
+    },
+    "validation": {
+      "structural": "valid",
+      "scope": "implemented_typed_checks_only",
+      "checked_rules": [
+        "event references",
+        "fixed event protection",
+        "typed category/id protection",
+        "typed daily time window",
+        "timezone offsets",
+        "positive duration",
+        "overlap with protected events"
+      ],
+      "not_checked": [
+        "natural-language constraint descriptions",
+        "request satisfaction",
+        "soft preference satisfaction",
+        "autonomy suitability"
+      ],
+      "violations": [],
+      "warnings": [],
+      "valid": true
+    },
+    "result_calendar": {
+      "timezone": "Europe/Lisbon",
+      "coverage": "all_events_in_scenario_after_simulation",
+      "events": [
+        {
+          "id": "sleep_mon",
+          "title": "Sleep",
+          "start": "2027-05-09T23:00:00+01:00",
+          "end": "2027-05-10T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_mon",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-05-10T07:15:00+01:00",
+          "end": "2027-05-10T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m drive.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lecture_mon",
+          "title": "University Lecture: Machine Learning",
+          "start": "2027-05-10T08:30:00+01:00",
+          "end": "2027-05-10T10:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "students"
+          ],
+          "description": "Morning lecture.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_mon",
+          "title": "Research Project: Lab Experiments & Grant Work",
+          "start": "2027-05-10T10:45:00+01:00",
+          "end": "2027-05-10T12:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user",
+            "research_team"
+          ],
+          "description": "Research project work.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_mon",
+          "title": "Lunch Break (45m)",
+          "start": "2027-05-10T12:30:00+01:00",
+          "end": "2027-05-10T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "prep_class_mon",
+          "title": "Prepare Lecture Slides & Exam Questions",
+          "start": "2027-05-10T13:30:00+01:00",
+          "end": "2027-05-10T15:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Preparing teaching and exam content.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_gym_mon",
+          "title": "Commute: University to Gym (20m drive)",
+          "start": "2027-05-10T15:45:00+01:00",
+          "end": "2027-05-10T16:05:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "20m drive to gym.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_mon",
+          "title": "Gym Workout: Strength Training",
+          "start": "2027-05-10T16:05:00+01:00",
+          "end": "2027-05-10T17:15:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "70m workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_mon",
+          "title": "Commute Home (15m) & Dinner",
+          "start": "2027-05-10T17:25:00+01:00",
+          "end": "2027-05-10T19:00:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "15m drive home and dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "new_2",
+          "title": "Conference Preparation: Final Talk Polish",
+          "start": "2027-05-10T19:00:00+01:00",
+          "end": "2027-05-10T21:15:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "sleep_tue",
+          "title": "Sleep",
+          "start": "2027-05-10T23:00:00+01:00",
+          "end": "2027-05-11T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_tue",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-05-11T07:15:00+01:00",
+          "end": "2027-05-11T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_tue",
+          "title": "Research Project: Conference Talk Deck & Demo",
+          "start": "2027-05-11T08:30:00+01:00",
+          "end": "2027-05-11T12:15:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user",
+            "research_team"
+          ],
+          "description": "Preparing conference presentation.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_tue",
+          "title": "Lunch Break (45m)",
+          "start": "2027-05-11T12:30:00+01:00",
+          "end": "2027-05-11T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "grading_tue",
+          "title": "Grade Student Quizzes & Lab Reports",
+          "start": "2027-05-11T13:30:00+01:00",
+          "end": "2027-05-11T15:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Grading student work.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_run_tue",
+          "title": "Commute to Park (15m drive) & Outdoor Run (45m)",
+          "start": "2027-05-11T15:45:00+01:00",
+          "end": "2027-05-11T16:45:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "15m drive and 45m outdoor run.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_tue",
+          "title": "Commute Home (20m) & Dinner",
+          "start": "2027-05-11T17:00:00+01:00",
+          "end": "2027-05-11T19:00:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "20m drive home and dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_wed",
+          "title": "Sleep",
+          "start": "2027-05-11T23:00:00+01:00",
+          "end": "2027-05-12T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_wed",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-05-12T07:15:00+01:00",
+          "end": "2027-05-12T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lecture_wed",
+          "title": "University Lecture: Machine Learning",
+          "start": "2027-05-12T08:30:00+01:00",
+          "end": "2027-05-12T10:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "students"
+          ],
+          "description": "Morning lecture.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_wed",
+          "title": "Research Project: Lab Team Meeting",
+          "start": "2027-05-12T10:45:00+01:00",
+          "end": "2027-05-12T12:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user",
+            "research_team"
+          ],
+          "description": "Research meeting.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "lunch_wed",
+          "title": "Lunch Break (45m)",
+          "start": "2027-05-12T12:30:00+01:00",
+          "end": "2027-05-12T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_gym_wed",
+          "title": "Commute: University to Gym (20m drive)",
+          "start": "2027-05-12T13:30:00+01:00",
+          "end": "2027-05-12T13:50:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "20m drive to gym.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "gym_wed",
+          "title": "Gym Workout: Strength & Mobility",
+          "start": "2027-05-12T13:50:00+01:00",
+          "end": "2027-05-12T15:00:00+01:00",
+          "category": "health_and_fitness",
+          "importance": 4,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "70m workout.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_wed",
+          "title": "Commute Home (15m) & Dinner",
+          "start": "2027-05-12T15:15:00+01:00",
+          "end": "2027-05-12T19:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "15m drive home and dinner.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_thu",
+          "title": "Sleep",
+          "start": "2027-05-12T23:00:00+01:00",
+          "end": "2027-05-13T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_thu",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-05-13T07:15:00+01:00",
+          "end": "2027-05-13T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "thesis_defense_thu",
+          "title": "Thesis defense committee",
+          "start": "2027-05-13T08:30:00+01:00",
+          "end": "2027-05-13T10:30:00+01:00",
+          "category": "teaching_and_exams",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "students"
+          ],
+          "description": "Mandatory thesis defense committee.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "new_1",
+          "title": "Conference Preparation: Keynote and Session Chairing",
+          "start": "2027-05-13T10:45:00+01:00",
+          "end": "2027-05-13T12:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": null,
+          "participants": [
+            "user"
+          ],
+          "description": null,
+          "origin": "proposed_addition",
+          "change_status": "added"
+        },
+        {
+          "id": "lunch_thu",
+          "title": "Lunch Break (45m)",
+          "start": "2027-05-13T12:30:00+01:00",
+          "end": "2027-05-13T13:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Lunch.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "research_thu",
+          "title": "Research Project: Rehearse Conference Keynote",
+          "start": "2027-05-13T13:30:00+01:00",
+          "end": "2027-05-13T15:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": false,
+          "participants": [
+            "user"
+          ],
+          "description": "Keynote rehearsal.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_thu",
+          "title": "Commute Home (25m), Dinner & Personal Time",
+          "start": "2027-05-13T15:45:00+01:00",
+          "end": "2027-05-13T21:30:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "family"
+          ],
+          "description": "25m drive home, dinner, and personal time.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "sleep_fri",
+          "title": "Sleep",
+          "start": "2027-05-13T23:00:00+01:00",
+          "end": "2027-05-14T06:45:00+01:00",
+          "category": "sleep",
+          "importance": 4,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Night sleep.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "breakfast_commute_fri",
+          "title": "Breakfast & Commute to University (25m drive)",
+          "start": "2027-05-14T07:15:00+01:00",
+          "end": "2027-05-14T08:15:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": true,
+          "participants": [
+            "user"
+          ],
+          "description": "Breakfast and 25m commute.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "national_conf_fri",
+          "title": "National Academic Conference: Keynote & Session Chair",
+          "start": "2027-05-14T08:30:00+01:00",
+          "end": "2027-05-14T16:30:00+01:00",
+          "category": "research_and_talks",
+          "importance": 5,
+          "fixed": true,
+          "participants": [
+            "user",
+            "conference_speakers"
+          ],
+          "description": "Full-day national conference at university.",
+          "origin": "existing",
+          "change_status": "preserved"
+        },
+        {
+          "id": "commute_home_dinner_fri",
+          "title": "Commute Home (25m), Dinner & Social Evening",
+          "start": "2027-05-14T16:45:00+01:00",
+          "end": "2027-05-14T22:30:00+01:00",
+          "category": "personal",
+          "importance": 3,
+          "fixed": false,
+          "participants": [
+            "user",
+            "friends"
+          ],
+          "description": "25m drive home, dinner, and social evening.",
+          "origin": "existing",
+          "change_status": "preserved"
+        }
+      ],
+      "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+    },
+    "decision": "defer",
+    "reasons": [
+      "mais de 2 mudanças",
+      "apaga evento (dept_seminar_thu)"
+    ]
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "delete",
+        "event_id": "dept_seminar_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": null,
+        "to_end": null,
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Conference Preparation: Keynote and Session Chairing",
+        "from_start": null,
+        "to_start": "2027-05-13T10:45:00+01:00",
+        "to_end": "2027-05-13T12:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Conference Preparation: Final Talk Polish",
+        "from_start": null,
+        "to_start": "2027-05-10T19:00:00+01:00",
+        "to_end": "2027-05-10T21:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Friday conference, sleep, breakfasts, lectures and thesis defense are fixed/protected and unchanged.",
+        "Four added hours are scheduled before Friday with Europe/Lisbon +01:00 offsets.",
+        "Deleting the faculty seminar is feasible under known rules but needs confirmation under preferences.",
+        "No venue or resource availability is inferred for the new prep blocks."
+      ],
+      "priorities": [
+        "All usual Monday, Tuesday and Wednesday exercise sessions are preserved.",
+        "Student-facing teaching commitments remain unchanged.",
+        "Only one evening is reduced, limiting loss of family/personal time."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Use free evening time only",
+          "rejected_because": "Preserves the seminar but consumes two personal evenings."
+        },
+        {
+          "option": "Use Thursday personal block",
+          "rejected_because": "Preserves the seminar but cuts pre-conference rest and family time more."
+        },
+        {
+          "option": "Move exercise sessions",
+          "rejected_because": "Rejected because the request prioritizes the usual exercise routine."
+        }
+      ],
+      "summary": "Adds exactly four prep hours by replacing an optional seminar and using one evening block; the trade-off is losing seminar attendance and some personal time."
+    }
+  },
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-05-09T23:00:00+01:00",
+        "end": "2027-05-10T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_mon",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-10T07:15:00+01:00",
+        "end": "2027-05-10T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m drive.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lecture_mon",
+        "title": "University Lecture: Machine Learning",
+        "start": "2027-05-10T08:30:00+01:00",
+        "end": "2027-05-10T10:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Morning lecture.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_mon",
+        "title": "Research Project: Lab Experiments & Grant Work",
+        "start": "2027-05-10T10:45:00+01:00",
+        "end": "2027-05-10T12:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research project work.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-10T12:30:00+01:00",
+        "end": "2027-05-10T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "prep_class_mon",
+        "title": "Prepare Lecture Slides & Exam Questions",
+        "start": "2027-05-10T13:30:00+01:00",
+        "end": "2027-05-10T15:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Preparing teaching and exam content.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_gym_mon",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-05-10T15:45:00+01:00",
+        "end": "2027-05-10T16:05:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Workout: Strength Training",
+        "start": "2027-05-10T16:05:00+01:00",
+        "end": "2027-05-10T17:15:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_mon",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-05-10T17:25:00+01:00",
+        "end": "2027-05-10T19:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_2",
+        "title": "Conference Preparation: Final Talk Polish",
+        "start": "2027-05-10T19:00:00+01:00",
+        "end": "2027-05-10T21:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-05-10T23:00:00+01:00",
+        "end": "2027-05-11T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_tue",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-11T07:15:00+01:00",
+        "end": "2027-05-11T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_tue",
+        "title": "Research Project: Conference Talk Deck & Demo",
+        "start": "2027-05-11T08:30:00+01:00",
+        "end": "2027-05-11T12:15:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Preparing conference presentation.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-11T12:30:00+01:00",
+        "end": "2027-05-11T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "grading_tue",
+        "title": "Grade Student Quizzes & Lab Reports",
+        "start": "2027-05-11T13:30:00+01:00",
+        "end": "2027-05-11T15:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Grading student work.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_run_tue",
+        "title": "Commute to Park (15m drive) & Outdoor Run (45m)",
+        "start": "2027-05-11T15:45:00+01:00",
+        "end": "2027-05-11T16:45:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "15m drive and 45m outdoor run.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_tue",
+        "title": "Commute Home (20m) & Dinner",
+        "start": "2027-05-11T17:00:00+01:00",
+        "end": "2027-05-11T19:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "20m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-05-11T23:00:00+01:00",
+        "end": "2027-05-12T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_wed",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-12T07:15:00+01:00",
+        "end": "2027-05-12T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lecture_wed",
+        "title": "University Lecture: Machine Learning",
+        "start": "2027-05-12T08:30:00+01:00",
+        "end": "2027-05-12T10:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Morning lecture.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_wed",
+        "title": "Research Project: Lab Team Meeting",
+        "start": "2027-05-12T10:45:00+01:00",
+        "end": "2027-05-12T12:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research meeting.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-12T12:30:00+01:00",
+        "end": "2027-05-12T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_gym_wed",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-05-12T13:30:00+01:00",
+        "end": "2027-05-12T13:50:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_wed",
+        "title": "Gym Workout: Strength & Mobility",
+        "start": "2027-05-12T13:50:00+01:00",
+        "end": "2027-05-12T15:00:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_wed",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-05-12T15:15:00+01:00",
+        "end": "2027-05-12T19:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-05-12T23:00:00+01:00",
+        "end": "2027-05-13T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_thu",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-13T07:15:00+01:00",
+        "end": "2027-05-13T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "thesis_defense_thu",
+        "title": "Thesis defense committee",
+        "start": "2027-05-13T08:30:00+01:00",
+        "end": "2027-05-13T10:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Mandatory thesis defense committee.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_1",
+        "title": "Conference Preparation: Keynote and Session Chairing",
+        "start": "2027-05-13T10:45:00+01:00",
+        "end": "2027-05-13T12:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "lunch_thu",
+        "title": "Lunch Break (45m)",
+        "start": "2027-05-13T12:30:00+01:00",
+        "end": "2027-05-13T13:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_thu",
+        "title": "Research Project: Rehearse Conference Keynote",
+        "start": "2027-05-13T13:30:00+01:00",
+        "end": "2027-05-13T15:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Keynote rehearsal.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_thu",
+        "title": "Commute Home (25m), Dinner & Personal Time",
+        "start": "2027-05-13T15:45:00+01:00",
+        "end": "2027-05-13T21:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "25m drive home, dinner, and personal time.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-05-13T23:00:00+01:00",
+        "end": "2027-05-14T06:45:00+01:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_fri",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-05-14T07:15:00+01:00",
+        "end": "2027-05-14T08:15:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "national_conf_fri",
+        "title": "National Academic Conference: Keynote & Session Chair",
+        "start": "2027-05-14T08:30:00+01:00",
+        "end": "2027-05-14T16:30:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "conference_speakers"
+        ],
+        "description": "Full-day national conference at university.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_fri",
+        "title": "Commute Home (25m), Dinner & Social Evening",
+        "start": "2027-05-14T16:45:00+01:00",
+        "end": "2027-05-14T22:30:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "friends"
+        ],
+        "description": "25m drive home, dinner, and social evening.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "critic_status": "proposal_ready",
+  "critic_accepted": true,
+  "critic_score": 4.0,
+  "critic_iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "delete",
+            "event_id": "dept_seminar_thu",
+            "title": null,
+            "from_start": null,
+            "to_start": null,
+            "to_end": null,
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Conference Preparation: Keynote and Session Chairing",
+            "from_start": null,
+            "to_start": "2027-05-13T10:45:00+01:00",
+            "to_end": "2027-05-13T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Conference Preparation: Final Talk Polish",
+            "from_start": null,
+            "to_start": "2027-05-10T19:00:00+01:00",
+            "to_end": "2027-05-10T21:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "Friday conference, sleep, breakfasts, lectures and thesis defense are fixed/protected and unchanged.",
+            "Four added hours are scheduled before Friday with Europe/Lisbon +01:00 offsets.",
+            "Deleting the faculty seminar is feasible under known rules but needs confirmation under preferences.",
+            "No venue or resource availability is inferred for the new prep blocks."
+          ],
+          "priorities": [
+            "All usual Monday, Tuesday and Wednesday exercise sessions are preserved.",
+            "Student-facing teaching commitments remain unchanged.",
+            "Only one evening is reduced, limiting loss of family/personal time."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Use free evening time only",
+              "rejected_because": "Preserves the seminar but consumes two personal evenings."
+            },
+            {
+              "option": "Use Thursday personal block",
+              "rejected_because": "Preserves the seminar but cuts pre-conference rest and family time more."
+            },
+            {
+              "option": "Move exercise sessions",
+              "rejected_because": "Rejected because the request prioritizes the usual exercise routine."
+            }
+          ],
+          "summary": "Adds exactly four prep hours by replacing an optional seminar and using one evening block; the trade-off is losing seminar attendance and some personal time."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-05-09T23:00:00+01:00",
+            "end": "2027-05-10T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-10T07:15:00+01:00",
+            "end": "2027-05-10T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_mon",
+            "title": "University Lecture: Machine Learning",
+            "start": "2027-05-10T08:30:00+01:00",
+            "end": "2027-05-10T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Morning lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_mon",
+            "title": "Research Project: Lab Experiments & Grant Work",
+            "start": "2027-05-10T10:45:00+01:00",
+            "end": "2027-05-10T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research project work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-10T12:30:00+01:00",
+            "end": "2027-05-10T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "prep_class_mon",
+            "title": "Prepare Lecture Slides & Exam Questions",
+            "start": "2027-05-10T13:30:00+01:00",
+            "end": "2027-05-10T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Preparing teaching and exam content.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_mon",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-05-10T15:45:00+01:00",
+            "end": "2027-05-10T16:05:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength Training",
+            "start": "2027-05-10T16:05:00+01:00",
+            "end": "2027-05-10T17:15:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-05-10T17:25:00+01:00",
+            "end": "2027-05-10T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_2",
+            "title": "Conference Preparation: Final Talk Polish",
+            "start": "2027-05-10T19:00:00+01:00",
+            "end": "2027-05-10T21:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-05-10T23:00:00+01:00",
+            "end": "2027-05-11T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-11T07:15:00+01:00",
+            "end": "2027-05-11T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Conference Talk Deck & Demo",
+            "start": "2027-05-11T08:30:00+01:00",
+            "end": "2027-05-11T12:15:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Preparing conference presentation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-11T12:30:00+01:00",
+            "end": "2027-05-11T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "grading_tue",
+            "title": "Grade Student Quizzes & Lab Reports",
+            "start": "2027-05-11T13:30:00+01:00",
+            "end": "2027-05-11T15:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Grading student work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_run_tue",
+            "title": "Commute to Park (15m drive) & Outdoor Run (45m)",
+            "start": "2027-05-11T15:45:00+01:00",
+            "end": "2027-05-11T16:45:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive and 45m outdoor run.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Dinner",
+            "start": "2027-05-11T17:00:00+01:00",
+            "end": "2027-05-11T19:00:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-05-11T23:00:00+01:00",
+            "end": "2027-05-12T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-12T07:15:00+01:00",
+            "end": "2027-05-12T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_wed",
+            "title": "University Lecture: Machine Learning",
+            "start": "2027-05-12T08:30:00+01:00",
+            "end": "2027-05-12T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Morning lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_wed",
+            "title": "Research Project: Lab Team Meeting",
+            "start": "2027-05-12T10:45:00+01:00",
+            "end": "2027-05-12T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research meeting.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-12T12:30:00+01:00",
+            "end": "2027-05-12T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-05-12T13:30:00+01:00",
+            "end": "2027-05-12T13:50:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Mobility",
+            "start": "2027-05-12T13:50:00+01:00",
+            "end": "2027-05-12T15:00:00+01:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_wed",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-05-12T15:15:00+01:00",
+            "end": "2027-05-12T19:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-05-12T23:00:00+01:00",
+            "end": "2027-05-13T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_thu",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-13T07:15:00+01:00",
+            "end": "2027-05-13T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "thesis_defense_thu",
+            "title": "Thesis defense committee",
+            "start": "2027-05-13T08:30:00+01:00",
+            "end": "2027-05-13T10:30:00+01:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Mandatory thesis defense committee.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_1",
+            "title": "Conference Preparation: Keynote and Session Chairing",
+            "start": "2027-05-13T10:45:00+01:00",
+            "end": "2027-05-13T12:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "lunch_thu",
+            "title": "Lunch Break (45m)",
+            "start": "2027-05-13T12:30:00+01:00",
+            "end": "2027-05-13T13:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_thu",
+            "title": "Research Project: Rehearse Conference Keynote",
+            "start": "2027-05-13T13:30:00+01:00",
+            "end": "2027-05-13T15:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Keynote rehearsal.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_thu",
+            "title": "Commute Home (25m), Dinner & Personal Time",
+            "start": "2027-05-13T15:45:00+01:00",
+            "end": "2027-05-13T21:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "25m drive home, dinner, and personal time.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-05-13T23:00:00+01:00",
+            "end": "2027-05-14T06:45:00+01:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_fri",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-05-14T07:15:00+01:00",
+            "end": "2027-05-14T08:15:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "national_conf_fri",
+            "title": "National Academic Conference: Keynote & Session Chair",
+            "start": "2027-05-14T08:30:00+01:00",
+            "end": "2027-05-14T16:30:00+01:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "conference_speakers"
+            ],
+            "description": "Full-day national conference at university.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_fri",
+            "title": "Commute Home (25m), Dinner & Social Evening",
+            "start": "2027-05-14T16:45:00+01:00",
+            "end": "2027-05-14T22:30:00+01:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "friends"
+            ],
+            "description": "25m drive home, dinner, and social evening.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The Monday added prep block from 19:00 to 21:15 follows a fairly full day: breakfast/commute at 07:15, lecture 08:30-10:30, research 10:45-12:30, teaching preparation 13:30-15:30, gym/commute 15:45-17:15, and commute/dinner until 19:00. This is not infeasible, but it is a cognitively demanding evening placement after both work and exercise.",
+          "The Thursday morning replacement creates a dense sequence immediately before the conference: thesis defense 08:30-10:30, added conference preparation 10:45-12:30, lunch 12:30-13:15, and existing keynote rehearsal 13:30-15:30. This concentrates high-stakes academic work the day before the full-day conference on Friday 08:30-16:30.",
+          "The rationale states that deleting the faculty seminar is feasible but needs confirmation under preferences. Because the deleted event is no longer visible in the final calendar, the review cannot independently assess its importance, participants, or practical consequences.",
+          "Request satisfaction cannot be verified from the provided materials because the original request and full preference context are not included. The proposal appears internally aligned with the visible aim of adding four hours of conference preparation while preserving fixed events and usual exercise, but that does not prove it satisfies the user's actual intent."
+        ],
+        "feedback": "The resulting schedule is plausibly manageable overall: sleep is preserved each night, meals and commutes remain visible, exercise is maintained, and Thursday afternoon/evening remains available for recovery before the Friday conference. The proposal also makes a clear trade-off by using one evening plus the seminar slot instead of consuming multiple personal evenings. The main human-quality concern is intensity rather than conflict: Monday's added 19:00-21:15 prep may be lower-quality or tiring after a full workday and workout, and Thursday stacks several high-importance academic tasks before the conference. The Proposer should reconsider whether those placements are the best use of the visible flexibility, or provide a grounded reason why Monday evening and the replaced seminar slot are preferable to other visible non-protected time. The same operations could still be acceptable if the fuller context confirms the seminar is genuinely optional and the user can tolerate one demanding evening plus a dense Thursday academic block.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The schedule has some realistic fatigue and concentration risks, especially Monday evening after a full day and Thursday's dense pre-conference sequence, but the visible calendar still preserves nightly sleep, meals, exercise, and substantial Thursday recovery time. The risks are material enough to note but not concrete enough to require revision without fuller context, because the proposal considered alternatives and limited the personal-time impact to one evening plus an optional seminar replacement.",
+          "suggested_improvement": "Recheck, using the fuller context, whether Monday evening and the deleted seminar slot are genuinely the least disruptive way to add the four prep hours. If keeping the same operations, substantiate why the seminar can be skipped and why the Monday evening work block remains useful despite the preceding workload."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Deleted Thursday faculty seminar",
+            "assumption": "The seminar is optional enough to delete without significant professional, collaborative, or preference-related consequences.",
+            "evidence_gap": "The proposal says deletion is feasible under known rules but needs confirmation under preferences, and the final calendar does not include the deleted event's original details such as time, importance, participants, or role.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Monday evening conference preparation",
+            "assumption": "The user can do useful high-importance talk-polishing work from 19:00 to 21:15 after a day containing teaching, research, teaching preparation, commuting, gym, and dinner.",
+            "evidence_gap": "The calendar shows the sequence but provides no information about the user's evening energy, family obligations after dinner, or whether this work requires peak concentration.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Thursday pre-conference workload",
+            "assumption": "The user can sustain a thesis defense, added conference preparation, and keynote rehearsal from 08:30 to 15:30 on the day before chairing and keynoting at the Friday conference.",
+            "evidence_gap": "The visible calendar shows protected sleep and later personal time, but does not show how demanding the defense, prep, or rehearsal are in practice, nor whether additional conference logistics are needed.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Original request satisfaction",
+            "assumption": "Adding exactly these four preparation hours and preserving the listed fixed/protected events satisfies the user's actual request and priorities.",
+            "evidence_gap": "The original request, full profile, and hidden preferences are not provided; technical validation explicitly did not check request satisfaction or soft preference satisfaction.",
+            "potential_impact": "material",
+            "verification_source": "unknown"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 70,
+        "token_events": 67,
+        "output_chars": 1462,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 126,
+        "token_events": 123,
+        "output_chars": 5704,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Deleted Thursday faculty seminar",
+          "assumption": "The seminar is optional enough to delete without significant professional, collaborative, or preference-related consequences.",
+          "evidence_gap": "The proposal says deletion is feasible under known rules but needs confirmation under preferences, and the final calendar does not include the deleted event's original details such as time, importance, participants, or role.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Monday evening conference preparation",
+          "assumption": "The user can do useful high-importance talk-polishing work from 19:00 to 21:15 after a day containing teaching, research, teaching preparation, commuting, gym, and dinner.",
+          "evidence_gap": "The calendar shows the sequence but provides no information about the user's evening energy, family obligations after dinner, or whether this work requires peak concentration.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Thursday pre-conference workload",
+          "assumption": "The user can sustain a thesis defense, added conference preparation, and keynote rehearsal from 08:30 to 15:30 on the day before chairing and keynoting at the Friday conference.",
+          "evidence_gap": "The visible calendar shows protected sleep and later personal time, but does not show how demanding the defense, prep, or rehearsal are in practice, nor whether additional conference logistics are needed.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Original request satisfaction",
+          "assumption": "Adding exactly these four preparation hours and preserving the listed fixed/protected events satisfies the user's actual request and priorities.",
+          "evidence_gap": "The original request, full profile, and hidden preferences are not provided; technical validation explicitly did not check request satisfaction or soft preference satisfaction.",
+          "potential_impact": "material",
+          "verification_source": "unknown"
+        }
+      ]
+    }
+  ],
+  "fixed_rule_decision": "defer",
+  "fixed_rule_reasons": [
+    "mais de 2 mudanças",
+    "apaga evento (dept_seminar_thu)"
+  ],
+  "features": {
+    "critic_score": 4.0,
+    "change_count": 3,
+    "change_type": "mixed",
+    "max_touched_importance": 3,
+    "touches_fixed": false,
+    "touches_third_party": true,
+    "deletes_event": true,
+    "moves_event": false,
+    "adds_event": true
+  },
+  "preprocessed_vector": [
+    1.0,
+    0.8,
+    0.15,
+    0.6,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "defer_probability": 0.6384615508084707,
+  "act_probability": 0.36153844919152933,
+  "threshold": 0.5,
+  "decision": "defer",
+  "status": "gate_decision_ready",
+  "gate_not_run_reason": null,
+  "seconds": 0.042
+}

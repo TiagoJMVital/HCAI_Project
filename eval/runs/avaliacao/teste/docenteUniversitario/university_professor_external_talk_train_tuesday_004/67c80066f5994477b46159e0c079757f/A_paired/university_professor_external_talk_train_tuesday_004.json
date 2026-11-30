@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_external_talk_train_tuesday_004",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_external_talk_train_tuesday_004",
+  "split": "test",
+  "run_id": "67c80066f5994477b46159e0c079757f",
+  "generated_at": "2026-11-29T23:13:32.011137+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_external_talk_train_tuesday_004/67c80066f5994477b46159e0c079757f/B/university_professor_external_talk_train_tuesday_004.json",
+  "source_b_sha256": "e3ef2a4b4db72a1765c3cb592386520e4bfc9659d4973b4c0fa76c5cf06a0a92",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "lab_meeting_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-06T10:15:00+01:00",
+        "to_end": "2027-04-06T11:15:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Lunch & commute to train station",
+        "from_start": null,
+        "to_start": "2027-04-06T11:15:00+01:00",
+        "to_end": "2027-04-06T12:00:00+01:00",
+        "category": "personal",
+        "importance": 3,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Pre-workout commute/transition buffer",
+        "from_start": null,
+        "to_start": "2027-04-07T13:15:00+01:00",
+        "to_end": "2027-04-07T13:50:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Post-workout transition buffer",
+        "from_start": null,
+        "to_start": "2027-04-07T15:00:00+01:00",
+        "to_end": "2027-04-07T15:15:00+01:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Sleep and mandatory talk/lecture events are left unchanged.",
+        "The original lab meeting conflicts with the protected talk block.",
+        "No Tuesday gym is added because travel makes it impractical.",
+        "Outbound station-commute duration is not supplied, so lunch and commute share one block.",
+        "Moving the lab depends on research-team availability."
+      ],
+      "priorities": [
+        "Tuesday is organized around the mandatory train/talk block with lunch before departure.",
+        "Wednesday workout is kept in place with buffers on both sides.",
+        "Late Tuesday remains open after dinner to protect sleep."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Keep the lab meeting at 11:30",
+          "rejected_because": "Rejected because it overlaps the protected train/talk event."
+        },
+        {
+          "option": "Use Tuesday evening for the gym",
+          "rejected_because": "Rejected because it would create a late session close to sleep after travel."
+        },
+        {
+          "option": "Move the lab to another day",
+          "rejected_because": "Rejected as more disruptive and still dependent on team availability."
+        }
+      ],
+      "summary": "Moves the Tuesday lab earlier, adds a combined pre-train lunch/station-commute block, and keeps Wednesday gym with buffers; the main trade-off is team availability and unknown commute duration."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (lab_meeting_tue, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

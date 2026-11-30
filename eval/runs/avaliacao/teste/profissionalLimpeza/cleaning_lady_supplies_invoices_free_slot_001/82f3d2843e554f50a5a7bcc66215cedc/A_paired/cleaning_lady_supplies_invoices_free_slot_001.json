@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_supplies_invoices_free_slot_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_supplies_invoices_free_slot_001",
+  "split": "test",
+  "run_id": "82f3d2843e554f50a5a7bcc66215cedc",
+  "generated_at": "2026-11-29T23:13:24.057419+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_supplies_invoices_free_slot_001/82f3d2843e554f50a5a7bcc66215cedc/B/cleaning_lady_supplies_invoices_free_slot_001.json",
+  "source_b_sha256": "ca7d2c2f6f3b2aef0d0c9306d5977af6f73adca1657c86b9d412eef1021629c8",
+  "proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Organize cleaning supplies and prepare invoices",
+        "from_start": null,
+        "to_start": "2027-04-13T16:00:00+01:00",
+        "to_end": "2027-04-13T16:45:00+01:00",
+        "category": "admin",
+        "importance": 3,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "Client cleaning appointments are protected and left unchanged.",
+        "School and family routine events are protected and left unchanged.",
+        "The selected slot is a free calendar interval this week.",
+        "No external availability for supplies or invoice materials is confirmed."
+      ],
+      "priorities": [
+        "Weekday timing before 21:00 matches the admin timing preference.",
+        "Keeping evenings untouched preserves at least one fully free evening.",
+        "A daytime gap avoids disrupting meals, sleep, client work, or school routines."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Monday 19:30-20:15",
+          "rejected_because": "Usable but consumes evening time and is less aligned with keeping evenings free."
+        },
+        {
+          "option": "Thursday 16:00-16:45",
+          "rejected_because": "Usable but closer to school pickup and homework routines."
+        },
+        {
+          "option": "Friday 16:00-16:45",
+          "rejected_because": "Usable but leaves the task later in the week."
+        }
+      ],
+      "summary": "Adds one 45-minute admin slot in a free weekday gap, trading a short late-afternoon break for no changes to protected work or school routines."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "act",
+  "reasons": [],
+  "status": "proposal_ready"
+}

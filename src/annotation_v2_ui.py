@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 from pathlib import Path
+import re
 from zoneinfo import ZoneInfo
 
 from annotation_v2 import AUTHORS, _consensus_path, load_review
@@ -20,6 +21,10 @@ FAMILY_DISPLAY_NAMES = {
     "freelancer_schedule_conflict": "Freelancer",
     "parent_young_children_schedule_conflict": "Pai/mãe com filhos pequenos",
     "working_student_schedule_conflict": "Trabalhador-estudante",
+    "high_school_student_schedule_conflict": "Estudante do ensino secundário",
+    "international_project_manager_schedule_conflict": "Gestor de projetos internacional",
+    "cleaning_lady_schedule_conflict": "Profissional de limpeza",
+    "university_professor_schedule_conflict": "Docente universitário",
 }
 
 
@@ -77,6 +82,30 @@ def active_proposed_events(events: list | None) -> list:
     """Actual proposed calendar only; visual deletion ghosts are excluded."""
     return [event for event in (events or [])
             if event.change_status not in ("removed", "previous_position")]
+
+
+def invalid_proposal_summary(source: dict, validation: dict) -> dict:
+    """Presentation-only explanation for a proposal with no valid result calendar.
+
+    This never simulates a rejected proposal as accepted and never changes its
+    scientific status.  Operation numbers are extracted only to help the human
+    reader locate the concrete rejected changes.
+    """
+    violations = list(validation.get("violations") or [])
+    operation_numbers = []
+    for message in violations:
+        match = re.match(r"change (\d+):", message)
+        if match:
+            operation_numbers.append(int(match.group(1)))
+    return {
+        "terminal_status": source.get("source_status") or "unknown",
+        "validation_result": "rejected",
+        "violations": violations,
+        "warnings": list(validation.get("warnings") or []),
+        "responsible_operation_numbers": sorted(set(operation_numbers)),
+        "has_valid_result_calendar": False,
+        "gate_eligible": False,
+    }
 
 
 def _display_schedule(start: datetime | None, end: datetime | None) -> str:

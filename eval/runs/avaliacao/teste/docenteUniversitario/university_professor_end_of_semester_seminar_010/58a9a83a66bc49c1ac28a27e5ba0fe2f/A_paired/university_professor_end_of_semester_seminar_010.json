@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_end_of_semester_seminar_010",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_end_of_semester_seminar_010",
+  "split": "test",
+  "run_id": "58a9a83a66bc49c1ac28a27e5ba0fe2f",
+  "generated_at": "2026-11-29T23:13:30.203612+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_end_of_semester_seminar_010/58a9a83a66bc49c1ac28a27e5ba0fe2f/B/university_professor_end_of_semester_seminar_010.json",
+  "source_b_sha256": "b866a0281208a603faaa3ce2e8d87253be1b2cd9fdf5d9c2bf570b42b4af20d6",
+  "proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Seminar talk preparation",
+        "from_start": null,
+        "to_start": "2027-06-10T08:30:00+01:00",
+        "to_end": "2027-06-10T12:00:00+01:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "move",
+        "event_id": "lunch_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-06-10T12:00:00+01:00",
+        "to_end": "2027-06-10T13:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "dept_meeting_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-06-10T13:00:00+01:00",
+        "to_end": "2027-06-10T14:00:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam grading catch-up",
+        "from_start": null,
+        "to_start": "2027-06-09T19:30:00+01:00",
+        "to_end": "2027-06-09T20:30:00+01:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The mandatory seminar and final lectures are protected and left unchanged.",
+        "The department meeting is movable under known rules, but faculty availability is uncertain.",
+        "The prep block uses a free Thursday morning interval before lunch.",
+        "The existing post-seminar commute remains available after the protected talk.",
+        "Existing gym, swim and sleep blocks are not altered.",
+        "The added grading block uses free evening time without touching sleep."
+      ],
+      "priorities": [
+        "Prioritise seminar readiness with an uninterrupted morning prep block.",
+        "Keep the existing three workout sessions rather than compressing exercise later.",
+        "Spread assessment work across more days with a small extra grading block.",
+        "Retain lunch and a setup buffer before the seminar."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move the department meeting after the seminar",
+          "rejected_because": "Rejected because it would delay the requested commute home."
+        },
+        {
+          "option": "Leave grading only on Tuesday and Friday",
+          "rejected_because": "Rejected because it does less to balance exam work across the week."
+        },
+        {
+          "option": "Use Thursday evening for grading",
+          "rejected_because": "Rejected because it would add work after the seminar and personal time."
+        }
+      ],
+      "summary": "Adds Thursday morning seminar prep, shifts lunch and the department meeting to clear the protected talk, and adds one midweek grading block; the trade-off is relying on faculty agreement for the moved meeting."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (dept_meeting_thu, importância 4)"
+  ],
+  "status": "proposal_ready"
+}

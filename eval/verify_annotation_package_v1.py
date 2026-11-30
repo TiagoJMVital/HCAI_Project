@@ -28,7 +28,20 @@ def main():
     errors=[name for name,path in checks.items() if m.get(name)!=file_sha256(path)]
     order=a.base/"reviewer_a/order.json"
     if m.get("reviewer_order_sha256",{}).get("reviewer_a")!=file_sha256(order):errors.append("reviewer_order_sha256.reviewer_a")
+    runtime=m.get("interface_runtime",{})
+    runtime_checks={"test_annotation_app_sha256":ROOT/"test_annotation_app.py",
+                    "shared_annotation_app_sha256":ROOT/"annotation_app.py",
+                    "annotation_v2_ui_sha256":ROOT/"src/annotation_v2_ui.py",
+                    "calendar_view_sha256":ROOT/"src/calendar_view.py"}
+    for name,path in runtime_checks.items():
+        if runtime.get(name)!=file_sha256(path):errors.append(f"interface_runtime.{name}")
+    amendment=ROOT/runtime.get("post_freeze_amendment","")
+    if (not amendment.is_file() or runtime.get("post_freeze_amendment_sha256")
+            != file_sha256(amendment)):errors.append("interface_runtime.post_freeze_amendment_sha256")
+    alignment=ROOT/runtime.get("annotation_ui_alignment","")
+    if (not alignment.is_file() or runtime.get("annotation_ui_alignment_sha256")
+            != file_sha256(alignment)):errors.append("interface_runtime.annotation_ui_alignment_sha256")
     load_and_verify(ROOT)
     if errors:raise ValueError(f"annotation package hash mismatch: {errors}")
-    print(json.dumps({"package_manifest_sha256":file_sha256(a.base/"package_manifest.json"),"verified_files":len(checks)+1,"errors":[]},indent=2))
+    print(json.dumps({"package_manifest_sha256":file_sha256(a.base/"package_manifest.json"),"verified_files":len(checks)+len(runtime_checks)+3,"errors":[]},indent=2))
 if __name__=="__main__":main()

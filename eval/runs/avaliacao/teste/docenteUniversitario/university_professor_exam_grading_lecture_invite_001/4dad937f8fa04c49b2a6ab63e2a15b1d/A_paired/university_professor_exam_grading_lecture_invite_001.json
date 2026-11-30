@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "university_professor_exam_grading_lecture_invite_001",
+  "family": "university_professor_schedule_conflict",
+  "profile_id": "university_professor_01__university_professor_exam_grading_lecture_invite_001",
+  "split": "test",
+  "run_id": "4dad937f8fa04c49b2a6ab63e2a15b1d",
+  "generated_at": "2026-11-29T23:13:31.129395+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/docenteUniversitario/university_professor_exam_grading_lecture_invite_001/4dad937f8fa04c49b2a6ab63e2a15b1d/B/university_professor_exam_grading_lecture_invite_001.json",
+  "source_b_sha256": "022f19d92e0031d53cc517a792f07ba4eece215de4af3c00ae6f51d9140062f1",
+  "proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Commute: University to Gym (20m drive)",
+        "from_start": null,
+        "to_start": "2027-02-17T16:30:00+00:00",
+        "to_end": "2027-02-17T16:50:00+00:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "move",
+        "event_id": "admin_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-02-17T21:45:00+00:00",
+        "to_end": "2027-02-17T22:45:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Final Exam Grading & Submission Check",
+        "from_start": null,
+        "to_start": "2027-02-17T19:45:00+00:00",
+        "to_end": "2027-02-17T21:45:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The invited lecture is already present and fixed, so it is preserved.",
+        "Protected sleep remains unchanged and still exceeds the required minimum.",
+        "The gym is flexible, but no move is needed once explicit travel is added.",
+        "Admin is flexible personal time and can move without touching protected events.",
+        "Actual remaining grading volume is unknown, so the added block is a best-effort completion window."
+      ],
+      "priorities": [
+        "Teaching and exam deadlines outrank household admin.",
+        "Health is retained by keeping the gym visit and adding travel.",
+        "The evening grading slot finishes before the requested cutoff.",
+        "A short gap remains before sleep to reduce disruption."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Cancel or move the gym",
+          "rejected_because": "Rejected because travel can be added while keeping the workout."
+        },
+        {
+          "option": "Grade after the cutoff",
+          "rejected_because": "Rejected because it directly violates the requested deadline."
+        },
+        {
+          "option": "Move protected sleep later",
+          "rejected_because": "Rejected because sleep is a typed hard constraint."
+        }
+      ],
+      "summary": "Uses the post-dinner evening for grading, preserves the fixed lecture and sleep, and pushes flexible admin later as the main trade-off."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças"
+  ],
+  "status": "proposal_ready"
+}

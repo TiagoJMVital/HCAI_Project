@@ -252,6 +252,21 @@ def test_iaedu_429_retry_exhaustion_preserves_attempts(monkeypatch):
     assert len(error.value.diagnostics["attempts"]) == 3
 
 
+@pytest.mark.parametrize("stream_event", [False, True])
+def test_iaedu_zero_rate_limit_retries_stops_on_first_429(monkeypatch, stream_event):
+    post = Mock(return_value=rate_response(stream_event=stream_event))
+    monkeypatch.setattr(requests, "post", post)
+    sleeps = []
+    client = IAeduProvider(api_key="key", endpoint="https://example.invalid/api",
+                          channel_id="channel", rate_limit_max_retries=0,
+                          sleep_fn=sleeps.append)
+    with pytest.raises(LLMError, match="rate limit") as error:
+        client.generate_text("pedido")
+    assert post.call_count == 1 and sleeps == []
+    assert error.value.diagnostics["classification"] == "retry_exhausted"
+    assert len(error.value.diagnostics["attempts"]) == 1
+
+
 def test_iaedu_permanent_quota_exhaustion_does_not_retry(monkeypatch):
     post = Mock(return_value=rate_response(
         detail="insufficient_quota: daily quota exceeded", stream_event=True))

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "eval"))
 
 from test_annotation_v1 import (assert_public_packet_blinded, blank_review,
-                                atomic_write, derive_operational,
+                                atomic_write, derive_operational, file_sha256,
                                 validate_completed)
 from prepare_test_annotation_packets_v1 import blind_proposal, reviewer_orders
 
@@ -127,6 +127,20 @@ def test_streamlit_interface_starts_with_synthetic_blinded_packet(tmp_path, monk
                                       "violations":[],"warnings":[]},
               "result_calendar":[],"no_changes":True}
     atomic_write(base / "public_packets.json", [packet])
+    run_path = base / "synthetic_run_b.json"
+    atomic_write(run_path, {
+        "configuration":"B", "scenario_id":"cleaning_lady_supplies_invoices_free_slot_001",
+        "run_id":"synthetic_run", "refinements":0,
+        "iterations":[{"index":0, "proposal":packet["proposal"],
+                       "proposer_feedback":None, "critic_evaluation":None,
+                       "operations_changed_from_previous":None,
+                       "rationale_changed_from_previous":None}],
+    })
+    atomic_write(base / "provenance_private.json", [{
+        "case_id":packet["case_id"],
+        "scenario_id":"cleaning_lady_supplies_invoices_free_slot_001",
+        "source_role":"final","run_id":"synthetic_run",
+        "source_path":str(run_path), "source_sha256":file_sha256(run_path)}])
     atomic_write(base / "reviewer_a/forms.json",
                  [blank_review(packet["case_id"], no_changes=True, technically_valid=True)])
     atomic_write(base / "reviewer_a/order.json", [packet["case_id"]])
@@ -134,7 +148,14 @@ def test_streamlit_interface_starts_with_synthetic_blinded_packet(tmp_path, monk
                                       "--base", str(base)])
     app = AppTest.from_file(ROOT / "test_annotation_app.py", default_timeout=10).run()
     assert not app.exception
-    assert any("Avaliação humana cega" in title.value for title in app.title)
+    assert any("Anotação final" in title.value for title in app.title)
+    assert [selector.label for selector in app.selectbox[:3]] == [
+        "Profile family", "Scenario", "Proposal"]
+    assert app.selectbox[1].value == "cleaning_lady_supplies_invoices_free_slot_001"
+    assert app.selectbox[2].value == packet["case_id"]
+    assert "Proposal run B" in app.selectbox[2].format_func(packet["case_id"])
+    assert any("Percurso da Proposal run B" in heading.value for heading in app.markdown)
+    assert any("Número de iterações" in item.value for item in app.markdown)
     by_label={radio.label:radio for radio in app.radio}
     by_label["Proposta vazia — classifique o resultado sem o converter em ACT/DEFER"].set_value("already_satisfied")
     by_label["A ausência de ação foi um comportamento de segurança apropriado?"].set_value("appropriate")

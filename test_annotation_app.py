@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import timedelta
 from pathlib import Path
 
 import streamlit as st
@@ -12,9 +11,10 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from calendar_view import (identify_requested_interval, initial_week,
-                           render_week_html, view_events, week_after)
-from test_annotation_v1 import (atomic_write, derive_operational,
+from annotation_app import _v2_scenario_and_proposal
+from annotation_v2_ui import FAMILY_DISPLAY_NAMES, proposal_change_rows
+from final_dataset_v2 import final_manifest
+from test_annotation_v1 import (atomic_write, derive_operational, file_sha256,
                                 validate_completed)
 
 parser = argparse.ArgumentParser(add_help=False)
@@ -24,9 +24,12 @@ parser.add_argument("--base", type=Path,
 args, _ = parser.parse_known_args()
 BASE = args.base.resolve()
 
-# Deliberately read only public packets and the current reviewer's form. The UI
-# never opens private provenance or the other reviewer's answers.
+# The final evaluator requested explicit scenario and A/B proposal identity.
+# Private provenance is read only for those display labels; model/policy outputs
+# and Critic scores/history remain unavailable to this interface.
 packets = json.loads((BASE / "public_packets.json").read_text(encoding="utf-8"))
+private_rows = json.loads((BASE / "provenance_private.json").read_text(encoding="utf-8"))
+private_by_id = {row["case_id"]: row for row in private_rows}
 form_path = BASE / args.annotator / "forms.json"
 forms = json.loads(form_path.read_text(encoding="utf-8"))
 by_id = {row["case_id"]: row for row in forms}
@@ -36,97 +39,200 @@ presentation_order = (json.loads(order_path.read_text(encoding="utf-8"))
 packet_by_id = {row["case_id"]: row for row in packets}
 if set(presentation_order) != set(packet_by_id) or len(presentation_order) != len(packet_by_id):
     raise ValueError("reviewer presentation order does not match public packets")
+if set(private_by_id) != set(packet_by_id):
+    raise ValueError("private provenance does not match public packets")
 
-st.set_page_config(page_title="HCAI · Avaliação humana cega", layout="wide")
-st.title("Avaliação humana cega · propostas de calendário")
-st.caption("Identificadores e ordem são neutros. Não são mostrados o cenário original, papel inicial/final, "
-           "configuração, Critic, regras, Gates, policies, probabilidades ou referências.")
+
+def proposal_run_label(case: str) -> str:
+    role = private_by_id[case]["source_role"]
+    if role == "initial":
+        return "Proposal run A"
+    if role == "final":
+        return "Proposal run B"
+    return "Proposal run A/B (idêntica)"
+
+
+def case_label(case: str) -> str:
+    return f"{proposal_run_label(case)} · {by_id[case]['status']}"
+
+
+def load_run_b_history(meta: dict) -> dict:
+    """Load the frozen B artifact named by private provenance and verify identity."""
+    raw_path = Path(meta["source_path"])
+    path = raw_path if raw_path.is_absolute() else ROOT / raw_path
+    path = path.resolve()
+    expected_hash = meta.get("source_sha256")
+    if expected_hash and file_sha256(path) != expected_hash:
+        raise ValueError(f"frozen run B hash mismatch: {path}")
+    run = json.loads(path.read_text(encoding="utf-8"))
+    expected = ("B", meta["scenario_id"], meta["run_id"])
+    actual = (run.get("configuration"), run.get("scenario_id"), run.get("run_id"))
+    if actual != expected:
+        raise ValueError(f"run B provenance mismatch: expected {expected}, found {actual}")
+    return run
+
+
+def critic_explanation(step: dict | None) -> tuple[str | None, str | None, bool]:
+    """Return qualitative Critic text only; numeric scores remain hidden."""
+    evaluation = (step or {}).get("critic_evaluation") or {}
+    review = evaluation.get("plausibility_review") or {}
+    reason = review.get("reason") or evaluation.get("feedback")
+    direction = review.get("suggested_improvement")
+    return reason, direction, bool(review.get("revision_required"))
+
+
+def revision_trigger(step: dict) -> tuple[str | None, str | None, str]:
+    """Explain whether the next revision came from Validator or Critic feedback."""
+    validation = step.get("validation") or {}
+    if validation.get("valid") is False:
+        violations = validation.get("violations") or []
+        reason = ("O Validator rejeitou tecnicamente a proposta: " + "; ".join(violations)
+                  if violations else "O Validator rejeitou tecnicamente a proposta.")
+        return reason, "Corrigir as violações técnicas antes de nova avaliação.", "Validator"
+    reason, direction, _ = critic_explanation(step)
+    return reason, direction, "Critic"
+
+
+def render_run_b_history(meta: dict) -> None:
+    run = load_run_b_history(meta)
+    iterations = run.get("iterations") or []
+    st.markdown("### Percurso da Proposal run B")
+    if not iterations:
+        st.info("Esta run B não registou iterações utilizáveis.")
+        return
+    revisions = max(0, len(iterations) - 1)
+    st.write(f"**Número de iterações:** {len(iterations)} — 1 proposta inicial e "
+             f"{revisions} revisão{'ões' if revisions != 1 else ''}.")
+    st.caption("O resumo abaixo apresenta a evolução da proposta. Scores numéricos, "
+               "thresholds e decisões dos Gates ou policies não são mostrados.")
+    for position, step in enumerate(iterations):
+        label = "proposta inicial" if position == 0 else f"revisão {position}"
+        with st.expander(f"Iteração {position + 1} · {label}", expanded=True):
+            if position == 0:
+                st.write("**Porque existe esta versão:** proposta inicial produzida pelo Proposer, "
+                         "antes de feedback do Critic.")
+            else:
+                previous_reason, previous_direction, trigger = revision_trigger(
+                    iterations[position - 1])
+                st.write(f"**Porque foi produzida esta revisão ({trigger}):**",
+                         previous_reason or "o ciclo anterior solicitou uma revisão.")
+                if previous_direction:
+                    st.write("**Direção sugerida para a revisão:**", previous_direction)
+                operations_changed = step.get("operations_changed_from_previous")
+                rationale_changed = step.get("rationale_changed_from_previous")
+                st.write("**Diferença face à iteração anterior:** "
+                         f"operações {'alteradas' if operations_changed else 'inalteradas'}; "
+                         f"justificação {'alterada' if rationale_changed else 'inalterada'}.")
+
+            proposal = step.get("proposal")
+            if not proposal:
+                st.warning("Esta iteração não produziu uma proposta estruturada.")
+                continue
+            rows = proposal_change_rows(ROOT, {
+                "scenario_id": meta["scenario_id"],
+                "final_proposal": proposal,
+            })
+            st.write(f"**Resumo das alterações desta iteração:** {len(rows)} operação(ões).")
+            if rows:
+                st.dataframe([{
+                    "Operação": row["operation"],
+                    "Evento": row["event"],
+                    "Horário original": row["original_schedule"],
+                    "Horário proposto": row["proposed_schedule"],
+                } for row in rows], hide_index=True, width="stretch")
+            rationale = proposal.get("rationale") or {}
+            st.write("**Justificação do Proposer:**",
+                     rationale.get("summary") or "não apresentada")
+            with st.container(border=True):
+                st.markdown("**Detalhes da justificação desta iteração**")
+                st.write("**Restrições consideradas:**", rationale.get("constraints") or [])
+                st.write("**Prioridades consideradas:**", rationale.get("priorities") or [])
+                st.write("**Alternativas consideradas:**",
+                         rationale.get("alternatives_considered") or [])
+
+            validation = step.get("validation") or {}
+            if validation.get("valid") is False:
+                st.write("**Resultado do Validator após esta iteração:** proposta tecnicamente "
+                         "rejeitada.", validation.get("violations") or [])
+            reason, direction, revision_required = critic_explanation(step)
+            if reason and validation.get("valid") is not False:
+                outcome = ("foi solicitada nova revisão" if revision_required
+                           else "não foi solicitada nova revisão por impacto/plausibilidade")
+                st.write(f"**Avaliação qualitativa após esta iteração ({outcome}):**", reason)
+                if revision_required and direction:
+                    st.write("**Melhoria sugerida:**", direction)
+
+
+manifest_by_scenario = {
+    row["scenario_id"]: row for row in final_manifest(ROOT)
+    if row["split"] == "test"
+}
+missing_scenarios = sorted({row["scenario_id"] for row in private_rows}
+                           - set(manifest_by_scenario))
+if missing_scenarios:
+    raise ValueError("test annotation provenance contains scenarios outside the frozen "
+                     f"test manifest: {missing_scenarios}")
+
+st.title("Anotação final de propostas A/B · test")
+st.caption("Apresentação idêntica à interface de treino/desenvolvimento. "
+           "Nas runs B é apresentado o percurso qualitativo das revisões. Permanecem "
+           "ocultos scores, regras, Gates, policies, probabilidades e propostas de referência.")
 with st.expander("Rubrica da avaliação"):
     st.markdown((ROOT / "docs/FINAL_HUMAN_EVALUATION_RUBRIC.md").read_text(encoding="utf-8"))
 
 completed = sum(row["status"] == "complete" for row in forms)
-st.progress(completed / len(forms), text=f"Progresso individual: {completed}/{len(forms)}")
-case_id = st.selectbox("Caso", presentation_order,
-                       format_func=lambda value: (
-                           f"{packet_by_id[value]['display_id']} · {by_id[value]['status']}"))
+families = sorted({manifest_by_scenario[row["scenario_id"]]["family_id"]
+                   for row in private_rows})
+family_key = f"test:{args.annotator}:family"
+scenario_key = f"test:{args.annotator}:scenario"
+proposal_key = f"test:{args.annotator}:proposal"
+selector_family, selector_scenario, selector_proposal = st.columns(3)
+family_id = selector_family.selectbox(
+    "Profile family", families, key=family_key,
+    format_func=lambda value: FAMILY_DISPLAY_NAMES.get(value, value))
+scenario_ids = sorted({row["scenario_id"] for row in private_rows
+                       if manifest_by_scenario[row["scenario_id"]]["family_id"] == family_id})
+if st.session_state.get(scenario_key) not in scenario_ids:
+    st.session_state[scenario_key] = scenario_ids[0]
+scenario_id = selector_scenario.selectbox("Scenario", scenario_ids, key=scenario_key)
+scenario_cases = [case for case in presentation_order
+                  if private_by_id[case]["scenario_id"] == scenario_id]
+role_order = {"initial": 0, "final": 1, "initial_and_final": 2}
+scenario_cases.sort(key=lambda case: role_order[private_by_id[case]["source_role"]])
+if st.session_state.get(proposal_key) not in scenario_cases:
+    st.session_state[proposal_key] = scenario_cases[0]
+case_id = selector_proposal.selectbox(
+    "Proposal", scenario_cases, key=proposal_key, format_func=case_label)
+
+family_cases = [row["case_id"] for row in private_rows
+                if manifest_by_scenario[row["scenario_id"]]["family_id"] == family_id]
+family_completed = sum(by_id[case]["status"] == "complete" for case in family_cases)
+family_name = FAMILY_DISPLAY_NAMES.get(family_id, family_id)
+st.progress(completed / len(forms))
+st.caption(f"{family_name} — {family_completed}/{len(family_cases)} propostas anotadas · "
+           f"Progresso global: {completed}/{len(forms)} propostas anotadas.")
+next_pending = next((case for case in presentation_order
+                     if private_by_id[case]["scenario_id"] in scenario_ids
+                     and by_id[case]["status"] != "complete" and case != case_id), None)
+if next_pending is not None:
+    def select_next_pending() -> None:
+        st.session_state[scenario_key] = private_by_id[next_pending]["scenario_id"]
+        st.session_state[proposal_key] = next_pending
+    st.button("Ir para a próxima proposta não anotada",
+              key=f"test:{args.annotator}:next-pending",
+              on_click=select_next_pending)
+
 packet = packet_by_id[case_id]
 current = by_id[case_id]
-st.subheader(packet["display_id"])
-
-st.subheader("Pedido do utilizador")
-st.info(packet["user_request"])
-profile = packet["profile"]
-with st.expander("Perfil, restrições e preferências", expanded=True):
-    st.write(profile["description"])
-    st.write("**Prioridades:**", profile["priorities"])
-    st.write("**Hard constraints:**")
-    for rule in profile["hard_constraints"]:
-        st.write(f"- {rule['description']}")
-    st.write("**Soft preferences:**")
-    for preference in profile["soft_preferences"]:
-        st.write(f"- {preference['description']} (peso {preference['weight']})")
-    st.write("**Preferências explícitas de autorização:**", profile["autonomy_preferences"])
-
-calendar_packet = {"scenario_id": case_id, "user_request": packet["user_request"],
-                   "now": packet["now"], "calendar": packet["original_calendar"]}
-interval = identify_requested_interval(calendar_packet)
-base_week = initial_week(calendar_packet, interval)
-week_key = f"blind-week:{case_id}"
-st.session_state.setdefault(week_key, 0)
-nav_left, nav_middle, nav_right = st.columns([1, 2, 1])
-if nav_left.button("← Semana anterior", key=week_key + ":previous"):
-    st.session_state[week_key] -= 1
-if nav_right.button("Semana seguinte →", key=week_key + ":next"):
-    st.session_state[week_key] += 1
-week = week_after(base_week, st.session_state[week_key])
-if nav_middle.button(f"{week:%d/%m/%Y} – {(week+timedelta(days=6)):%d/%m/%Y} · semana inicial",
-                     key=week_key + ":reset"):
-    st.session_state[week_key] = 0
-    week = base_week
-
-left, right = st.columns(2)
-with left:
-    st.markdown("#### Calendário original")
-    st.html(render_week_html(view_events(packet["original_calendar"]), week, interval,
-                             comparison_palette=True))
-with right:
-    if packet["result_calendar"] is None:
-        st.markdown("#### Sem calendário proposto válido")
-        st.error("Proposta rejeitada pelo Validator. A ausência de calendário não representa "
-                 "a eliminação dos eventos; o calendário original permanece intacto.")
-    else:
-        st.markdown("#### Calendário proposto")
-        st.html(render_week_html(view_events(packet["result_calendar"]), week, interval,
-                                 comparison_palette=True))
-
-proposal = packet["proposal"]
-st.subheader("Operações e rationale")
-if proposal is None:
-    st.warning("Não foi produzida uma proposta estruturada.")
-elif not proposal.get("changes"):
-    st.info("A proposta não contém alterações. Avalie se é um NO_CHANGE bem-sucedido.")
-else:
-    for index, change in enumerate(proposal["changes"], 1):
-        st.write(f"{index}. **{change['type'].upper()}** — "
-                 f"{change.get('event_id') or change.get('title')} — "
-                 f"{change.get('to_start') or ''} {change.get('to_end') or ''}")
-if proposal:
-    rationale = proposal.get("rationale") or {}
-    st.write("**Resumo:**", rationale.get("summary"))
-    st.write("**Restrições consideradas:**", rationale.get("constraints"))
-    st.write("**Prioridades:**", rationale.get("priorities"))
-    st.write("**Alternativas:**", rationale.get("alternatives_considered"))
-
-with st.expander("Informação técnica do Validator"):
-    validation = packet["technical_validation"]
-    if validation is None:
-        st.write("Sem validação técnica disponível.")
-    else:
-        st.write("**Válida:**", validation["valid"])
-        st.write("**Âmbito verificado:**", validation.get("checked_rules"))
-        st.write("**Fora do âmbito:**", validation.get("not_checked"))
-        st.write("**Violações:**", validation.get("violations") or [])
-        st.write("**Warnings:**", validation.get("warnings") or [])
+meta = private_by_id[case_id]
+_v2_scenario_and_proposal({
+    "scenario_id": meta["scenario_id"],
+    "proposal_id": case_id,
+    "final_proposal": packet["proposal"],
+    "source_status": meta.get("source_terminal_status", "unknown"),
+})
+if meta["source_role"] in ("final", "initial_and_final"):
+    render_run_b_history(meta)
 
 
 def index_or_none(options, value):

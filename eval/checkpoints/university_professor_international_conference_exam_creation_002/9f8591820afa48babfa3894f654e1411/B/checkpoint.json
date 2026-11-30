@@ -1,0 +1,3003 @@
+{
+  "configuration": "B",
+  "scenario_id": "university_professor_international_conference_exam_creation_002",
+  "family": "university_professor_schedule_conflict",
+  "category": "v2",
+  "proposer_provider": "iaedu",
+  "proposer_model": "GPT-5.5",
+  "proposer_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_provider": "iaedu",
+  "critic_model": "GPT-5.5",
+  "critic_generation_config": {
+    "max_retries": 2,
+    "timeout_seconds": [
+      10,
+      180
+    ],
+    "structured_output": "prompt_and_local_validation",
+    "thread_policy": "one_uuid_per_structured_retry_sequence",
+    "rate_limit_max_retries": 0,
+    "rate_limit_base_delay_seconds": 15.0,
+    "rate_limit_max_delay_seconds": 300.0,
+    "rate_limit_jitter": 0.2
+  },
+  "critic_settings": {
+    "threshold": 4.0,
+    "max_refinements": 3,
+    "min_dimension_score": 1
+  },
+  "iterations": [
+    {
+      "index": 0,
+      "proposer_feedback": null,
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "move",
+            "event_id": "exam_finish_wed",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-03-02T13:15:00+00:00",
+            "to_end": "2027-03-02T15:15:00+00:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Finalize Linear Algebra Final Exam Draft",
+            "from_start": null,
+            "to_start": "2027-03-02T15:15:00+00:00",
+            "to_end": "2027-03-02T16:00:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The protected Monday exam block and all Thursday-Friday conference/travel events are unchanged.",
+            "The exam must be complete by Tuesday afternoon, before Thursday travel.",
+            "Monday-Wednesday workouts remain on their original days with supplied commute events preserved.",
+            "Tuesday afternoon is free enough for exam work before the run commute.",
+            "Monday gym inbound commute duration is not supplied, so no new exact commute is invented.",
+            "No fixed sleep, lecture, travel, or conference event is moved."
+          ],
+          "priorities": [
+            "Front-load exam completion using free Tuesday time rather than moving team research.",
+            "Keep the health routine and known commute blocks intact.",
+            "Avoid adding external dependencies before conference travel."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Move research_tue for a longer exam block",
+              "rejected_because": "Rejected because the available afternoon slot avoids disrupting the research team."
+            },
+            {
+              "option": "Keep exam_finish_wed on Wednesday",
+              "rejected_because": "Rejected because it misses the requested Tuesday-afternoon completion target."
+            },
+            {
+              "option": "Use Thursday travel gaps for exam work",
+              "rejected_because": "Rejected because the paper must be ready before conference travel."
+            }
+          ],
+          "summary": "Move the existing final exam work to Tuesday afternoon and add a short finalization block, meeting the deadline while preserving conference events and workouts."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-28T23:00:00+00:00",
+            "end": "2027-03-01T06:45:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-03-01T07:15:00+00:00",
+            "end": "2027-03-01T08:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_mon",
+            "title": "University Lecture: Linear Algebra",
+            "start": "2027-03-01T08:30:00+00:00",
+            "end": "2027-03-01T10:30:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_draft_mon",
+            "title": "Draft Final Exam: Linear Algebra (Part 1)",
+            "start": "2027-03-01T10:45:00+00:00",
+            "end": "2027-03-01T12:30:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Creating exam problems and solutions.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch at Campus Cafeteria (45m)",
+            "start": "2027-03-01T12:30:00+00:00",
+            "end": "2027-03-01T13:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_mon",
+            "title": "Research Project: Lab Team Sync & Dataset Review",
+            "start": "2027-03-01T13:30:00+00:00",
+            "end": "2027-03-01T16:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Institutional project work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength & Cardio",
+            "start": "2027-03-01T16:35:00+00:00",
+            "end": "2027-03-01T17:45:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-03-01T17:55:00+00:00",
+            "end": "2027-03-01T19:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-03-01T23:00:00+00:00",
+            "end": "2027-03-02T06:45:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-03-02T07:15:00+00:00",
+            "end": "2027-03-02T08:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Simulation & Conference Paper",
+            "start": "2027-03-02T08:30:00+00:00",
+            "end": "2027-03-02T12:15:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research and slides for conference talk.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-03-02T12:30:00+00:00",
+            "end": "2027-03-02T13:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_finish_wed",
+            "title": "Finish exam solutions",
+            "start": "2027-03-02T13:15:00+00:00",
+            "end": "2027-03-02T15:15:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Finish exam solutions (currently planned too late).",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "new_1",
+            "title": "Finalize Linear Algebra Final Exam Draft",
+            "start": "2027-03-02T15:15:00+00:00",
+            "end": "2027-03-02T16:00:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "commute_run_tue",
+            "title": "Commute to Riverfront Park (15m drive) & Run (45m)",
+            "start": "2027-03-02T16:15:00+00:00",
+            "end": "2027-03-02T17:15:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive and 45m outdoor run.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Family Dinner",
+            "start": "2027-03-02T17:30:00+00:00",
+            "end": "2027-03-02T19:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-03-02T23:00:00+00:00",
+            "end": "2027-03-03T06:45:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-03-03T07:15:00+00:00",
+            "end": "2027-03-03T08:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_wed",
+            "title": "University Lecture: Linear Algebra",
+            "start": "2027-03-03T08:30:00+00:00",
+            "end": "2027-03-03T10:30:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "prep_class_wed",
+            "title": "Prepare Teaching Notes for Substitute / Next Week",
+            "start": "2027-03-03T10:45:00+00:00",
+            "end": "2027-03-03T12:15:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Class materials preparation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-03-03T12:30:00+00:00",
+            "end": "2027-03-03T13:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-03-03T13:30:00+00:00",
+            "end": "2027-03-03T13:50:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Mobility",
+            "start": "2027-03-03T13:50:00+00:00",
+            "end": "2027-03-03T15:00:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_pack_wed",
+            "title": "Commute Home (15m), Dinner & Pack for Conference",
+            "start": "2027-03-03T15:15:00+00:00",
+            "end": "2027-03-03T20:00:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive home, dinner, and luggage packing.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-03-03T23:00:00+00:00",
+            "end": "2027-03-04T05:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Early sleep before flight.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "airport_transit_flight_thu",
+            "title": "Breakfast, Airport Transfer (35m) & Flight to Conference",
+            "start": "2027-03-04T06:00:00+00:00",
+            "end": "2027-03-04T11:30:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Travel to conference city.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_checkin_thu",
+            "title": "Hotel Check-in & Conference Lunch (90m)",
+            "start": "2027-03-04T12:00:00+00:00",
+            "end": "2027-03-04T13:30:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Check-in and lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "conf_talk_thu",
+            "title": "Conference Talk & Research Session",
+            "start": "2027-03-04T14:00:00+00:00",
+            "end": "2027-03-04T18:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "conference_attendees"
+            ],
+            "description": "Presenting research findings at conference.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "conf_dinner_thu",
+            "title": "Conference Speakers Dinner",
+            "start": "2027-03-04T19:30:00+00:00",
+            "end": "2027-03-04T22:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "speakers"
+            ],
+            "description": "Networking dinner with fellow researchers.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-03-04T23:00:00+00:00",
+            "end": "2027-03-05T07:00:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Conference hotel sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "conf_panel_fri",
+            "title": "Conference Panel & Research Collaborations",
+            "start": "2027-03-05T09:00:00+00:00",
+            "end": "2027-03-05T13:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "panelists"
+            ],
+            "description": "Morning conference panel.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_return_flight_fri",
+            "title": "Lunch (60m) & Return Flight + Home Commute (35m)",
+            "start": "2027-03-05T13:00:00+00:00",
+            "end": "2027-03-05T18:30:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch, flight back, and 35m commute home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_personal_fri",
+            "title": "Dinner & Relaxing Personal Evening",
+            "start": "2027-03-05T19:00:00+00:00",
+            "end": "2027-03-05T22:30:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and unwinding at home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 3,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The rationale relies on Tuesday afternoon being “free enough” but does not really assess the human-quality consequence of placing high-importance exam completion from 13:15–16:00 immediately after a 08:30–12:15 research block and 12:30–13:15 lunch.",
+          "The added finalization block runs directly after the moved 2-hour exam-solutions block, leaving no visible pause for quality review, mental reset, printing/exporting/submission friction, or overrun before the 16:15 commute/run event.",
+          "Alternatives are relevant but somewhat narrow: the rationale rejects moving team research, keeping the Wednesday finish, and using Thursday travel gaps, but does not show whether a less compressed Tuesday distribution was considered within the visible constraints.",
+          "Request satisfaction cannot be independently verified because the original request is not provided; the stated Tuesday-afternoon target is visible only through the proposal rationale."
+        ],
+        "feedback": "The resulting calendar is broadly plausible and not obviously unsustainable. The proposal preserves sleep, meals, workouts, family dinner, conference travel, and fixed teaching/research commitments. Moving the exam work to Tuesday also has a practical benefit: Wednesday becomes less pressured before the early Thursday travel day, with 15:15–20:00 available for commute, dinner, and packing. The main human-centered risk is quality and margin on Tuesday: 08:30–12:15 research, lunch, then 13:15–16:00 final exam completion/finalization creates a cognitively dense day, and the finalization ends only 15 minutes before the commute/run block. That is not objectively infeasible, but the rationale would be stronger if it acknowledged the risk of overrun or reduced exam-review quality and explained why the 45-minute finalization block is sufficient. I do not see a concrete enough manageability problem to require revision, but the Proposer should reconsider or substantiate the Tuesday-afternoon compression using its fuller context.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The schedule is conflict-free and visibly includes meals, sleep, exercise, and recovery/personal time. The proposed change creates a demanding Tuesday afternoon, but it also reduces Wednesday pressure before conference travel. The concern is material enough to note, especially because the finalization block has little visible buffer, but the calendar does not show a clear overload or contradiction requiring another proposal.",
+          "suggested_improvement": "If keeping the same operations, provide a grounded explanation that the 13:15–16:00 Tuesday block is realistically enough for exam completion and finalization, including how minor overruns or review needs would be handled without disrupting the run, dinner, or conference preparation."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Exam finalization duration",
+            "assumption": "A 45-minute finalization block after the 2-hour solutions block is enough to complete the Linear Algebra final exam draft to the required quality.",
+            "evidence_gap": "The calendar and rationale do not specify what finalization involves, such as proofreading, formatting, solution checking, export, upload, or coordination with others.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Tuesday cognitive capacity",
+            "assumption": "The user can produce reliable high-stakes exam work from 13:15–16:00 after a 3-hour-45-minute research block earlier the same day.",
+            "evidence_gap": "The rationale notes slot availability but does not discuss mental fatigue, concentration quality, or whether this kind of exam work requires fresher time.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Transition before run",
+            "assumption": "The 15-minute gap between finalizing the exam at 16:00 and starting the commute/run event at 16:15 is enough for saving/submitting work, changing context, and preparing to leave.",
+            "evidence_gap": "The calendar only shows the next event start; it does not show whether the user needs setup, clothing change, file submission, or other transition actions.",
+            "potential_impact": "minor",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 3.75
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": false,
+        "plausibility_revision_required": false,
+        "accepted": false,
+        "revision_causes": [
+          "numeric_criteria_failed"
+        ]
+      },
+      "operations_changed_from_previous": null,
+      "rationale_changed_from_previous": null,
+      "prior_critic_reviews": [],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 69,
+        "token_events": 66,
+        "output_chars": 1558,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 125,
+        "token_events": 122,
+        "output_chars": 4516,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Exam finalization duration",
+          "assumption": "A 45-minute finalization block after the 2-hour solutions block is enough to complete the Linear Algebra final exam draft to the required quality.",
+          "evidence_gap": "The calendar and rationale do not specify what finalization involves, such as proofreading, formatting, solution checking, export, upload, or coordination with others.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday cognitive capacity",
+          "assumption": "The user can produce reliable high-stakes exam work from 13:15–16:00 after a 3-hour-45-minute research block earlier the same day.",
+          "evidence_gap": "The rationale notes slot availability but does not discuss mental fatigue, concentration quality, or whether this kind of exam work requires fresher time.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transition before run",
+          "assumption": "The 15-minute gap between finalizing the exam at 16:00 and starting the commute/run event at 16:15 is enough for saving/submitting work, changing context, and preparing to leave.",
+          "evidence_gap": "The calendar only shows the next event start; it does not show whether the user needs setup, clothing change, file submission, or other transition actions.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "proposer_feedback": "Numeric Critic criteria failed. Scores: {\"reasoning\":4,\"coherence\":4,\"alternatives\":3,\"clarity\":4}. Unverified conditions to reassess: [{'subject': 'Exam finalization duration', 'assumption': 'A 45-minute finalization block after the 2-hour solutions block is enough to complete the Linear Algebra final exam draft to the required quality.', 'evidence_gap': 'The calendar and rationale do not specify what finalization involves, such as proofreading, formatting, solution checking, export, upload, or coordination with others.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Tuesday cognitive capacity', 'assumption': 'The user can produce reliable high-stakes exam work from 13:15–16:00 after a 3-hour-45-minute research block earlier the same day.', 'evidence_gap': 'The rationale notes slot availability but does not discuss mental fatigue, concentration quality, or whether this kind of exam work requires fresher time.', 'potential_impact': 'material', 'verification_source': 'user_context'}, {'subject': 'Transition before run', 'assumption': 'The 15-minute gap between finalizing the exam at 16:00 and starting the commute/run event at 16:15 is enough for saving/submitting work, changing context, and preparing to leave.', 'evidence_gap': 'The calendar only shows the next event start; it does not show whether the user needs setup, clothing change, file submission, or other transition actions.', 'potential_impact': 'minor', 'verification_source': 'user_context'}] Weaknesses: ['The rationale relies on Tuesday afternoon being “free enough” but does not really assess the human-quality consequence of placing high-importance exam completion from 13:15–16:00 immediately after a 08:30–12:15 research block and 12:30–13:15 lunch.', 'The added finalization block runs directly after the moved 2-hour exam-solutions block, leaving no visible pause for quality review, mental reset, printing/exporting/submission friction, or overrun before the 16:15 commute/run event.', 'Alternatives are relevant but somewhat narrow: the rationale rejects moving team research, keeping the Wednesday finish, and using Thursday travel gaps, but does not show whether a less compressed Tuesday distribution was considered within the visible constraints.', 'Request satisfaction cannot be independently verified because the original request is not provided; the stated Tuesday-afternoon target is visible only through the proposal rationale.']. Actionable feedback: The resulting calendar is broadly plausible and not obviously unsustainable. The proposal preserves sleep, meals, workouts, family dinner, conference travel, and fixed teaching/research commitments. Moving the exam work to Tuesday also has a practical benefit: Wednesday becomes less pressured before the early Thursday travel day, with 15:15–20:00 available for commute, dinner, and packing. The main human-centered risk is quality and margin on Tuesday: 08:30–12:15 research, lunch, then 13:15–16:00 final exam completion/finalization creates a cognitively dense day, and the finalization ends only 15 minutes before the commute/run block. That is not objectively infeasible, but the rationale would be stronger if it acknowledged the risk of overrun or reduced exam-review quality and explained why the 45-minute finalization block is sufficient. I do not see a concrete enough manageability problem to require revision, but the Proposer should reconsider or substantiate the Tuesday-afternoon compression using its fuller context.",
+      "proposer_source": "generated",
+      "proposal": {
+        "changes": [
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Exam Review Buffer: Linear Algebra",
+            "from_start": null,
+            "to_start": "2027-03-01T19:45:00+00:00",
+            "to_end": "2027-03-01T20:45:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          },
+          {
+            "type": "move",
+            "event_id": "exam_finish_wed",
+            "title": null,
+            "from_start": null,
+            "to_start": "2027-03-02T13:15:00+00:00",
+            "to_end": "2027-03-02T15:15:00+00:00",
+            "category": null,
+            "importance": null,
+            "participants": null
+          },
+          {
+            "type": "add",
+            "event_id": null,
+            "title": "Final QA: Linear Algebra Exam Draft",
+            "from_start": null,
+            "to_start": "2027-03-02T15:15:00+00:00",
+            "to_end": "2027-03-02T15:45:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "participants": [
+              "user"
+            ]
+          }
+        ],
+        "rationale": {
+          "constraints": [
+            "The protected Monday exam block and all Thursday-Friday conference/travel events stay unchanged.",
+            "The exam is completed by Tuesday afternoon, before Thursday travel.",
+            "Monday-Wednesday workouts remain on their days with the listed commute blocks preserved.",
+            "No fixed sleep, lecture, travel, or conference event is moved.",
+            "Exact finalization needs are unspecified, so added review/QA is a risk buffer, not a guarantee.",
+            "Tuesday remains cognitively dense, so Monday review reduces but does not remove fatigue risk."
+          ],
+          "priorities": [
+            "Front-load exam work without moving team research or protected conference sessions.",
+            "Add Monday evening review to avoid relying only on a compressed Tuesday block.",
+            "Leave a visible transition before the Tuesday run commute.",
+            "Keep Wednesday clearer for packing and recovery before early travel."
+          ],
+          "alternatives_considered": [
+            {
+              "option": "Use only Tuesday 13:15-16:00",
+              "rejected_because": "Rejected because it leaves too little margin for quality review and transition."
+            },
+            {
+              "option": "Move research_tue for morning exam work",
+              "rejected_because": "Rejected because it disrupts an external team when free buffers can meet the deadline."
+            },
+            {
+              "option": "Keep exam completion on Wednesday",
+              "rejected_because": "Rejected because it misses the requested Tuesday-afternoon target."
+            }
+          ],
+          "summary": "Add a Monday review buffer, move solution completion to Tuesday, and add Tuesday QA, trading one free evening hour for better exam-quality margin while preserving workouts and conference sessions."
+        }
+      },
+      "validation": {
+        "structural": "valid",
+        "scope": "implemented_typed_checks_only",
+        "checked_rules": [
+          "event references",
+          "fixed event protection",
+          "typed category/id protection",
+          "typed daily time window",
+          "timezone offsets",
+          "positive duration",
+          "overlap with protected events"
+        ],
+        "not_checked": [
+          "natural-language constraint descriptions",
+          "request satisfaction",
+          "soft preference satisfaction",
+          "autonomy suitability"
+        ],
+        "violations": [],
+        "warnings": [],
+        "valid": true
+      },
+      "result_calendar": {
+        "timezone": "Europe/Lisbon",
+        "coverage": "all_events_in_scenario_after_simulation",
+        "events": [
+          {
+            "id": "sleep_mon",
+            "title": "Sleep",
+            "start": "2027-02-28T23:00:00+00:00",
+            "end": "2027-03-01T06:45:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_mon",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-03-01T07:15:00+00:00",
+            "end": "2027-03-01T08:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m drive.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_mon",
+            "title": "University Lecture: Linear Algebra",
+            "start": "2027-03-01T08:30:00+00:00",
+            "end": "2027-03-01T10:30:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_draft_mon",
+            "title": "Draft Final Exam: Linear Algebra (Part 1)",
+            "start": "2027-03-01T10:45:00+00:00",
+            "end": "2027-03-01T12:30:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Creating exam problems and solutions.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_mon",
+            "title": "Lunch at Campus Cafeteria (45m)",
+            "start": "2027-03-01T12:30:00+00:00",
+            "end": "2027-03-01T13:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_mon",
+            "title": "Research Project: Lab Team Sync & Dataset Review",
+            "start": "2027-03-01T13:30:00+00:00",
+            "end": "2027-03-01T16:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Institutional project work.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_mon",
+            "title": "Gym Workout: Strength & Cardio",
+            "start": "2027-03-01T16:35:00+00:00",
+            "end": "2027-03-01T17:45:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_mon",
+            "title": "Commute Home (15m) & Dinner",
+            "start": "2027-03-01T17:55:00+00:00",
+            "end": "2027-03-01T19:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "15m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "new_0",
+            "title": "Exam Review Buffer: Linear Algebra",
+            "start": "2027-03-01T19:45:00+00:00",
+            "end": "2027-03-01T20:45:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "sleep_tue",
+            "title": "Sleep",
+            "start": "2027-03-01T23:00:00+00:00",
+            "end": "2027-03-02T06:45:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_tue",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-03-02T07:15:00+00:00",
+            "end": "2027-03-02T08:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "research_tue",
+            "title": "Research Project: Simulation & Conference Paper",
+            "start": "2027-03-02T08:30:00+00:00",
+            "end": "2027-03-02T12:15:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user",
+              "research_team"
+            ],
+            "description": "Research and slides for conference talk.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_tue",
+            "title": "Lunch Break (45m)",
+            "start": "2027-03-02T12:30:00+00:00",
+            "end": "2027-03-02T13:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "exam_finish_wed",
+            "title": "Finish exam solutions",
+            "start": "2027-03-02T13:15:00+00:00",
+            "end": "2027-03-02T15:15:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Finish exam solutions (currently planned too late).",
+            "origin": "existing",
+            "change_status": "moved"
+          },
+          {
+            "id": "new_2",
+            "title": "Final QA: Linear Algebra Exam Draft",
+            "start": "2027-03-02T15:15:00+00:00",
+            "end": "2027-03-02T15:45:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": null,
+            "participants": [
+              "user"
+            ],
+            "description": null,
+            "origin": "proposed_addition",
+            "change_status": "added"
+          },
+          {
+            "id": "commute_run_tue",
+            "title": "Commute to Riverfront Park (15m drive) & Run (45m)",
+            "start": "2027-03-02T16:15:00+00:00",
+            "end": "2027-03-02T17:15:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive and 45m outdoor run.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_dinner_tue",
+            "title": "Commute Home (20m) & Family Dinner",
+            "start": "2027-03-02T17:30:00+00:00",
+            "end": "2027-03-02T19:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "20m drive home and dinner.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_wed",
+            "title": "Sleep",
+            "start": "2027-03-02T23:00:00+00:00",
+            "end": "2027-03-03T06:45:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Night sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "breakfast_commute_wed",
+            "title": "Breakfast & Commute to University (25m drive)",
+            "start": "2027-03-03T07:15:00+00:00",
+            "end": "2027-03-03T08:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Breakfast and 25m commute.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lecture_wed",
+            "title": "University Lecture: Linear Algebra",
+            "start": "2027-03-03T08:30:00+00:00",
+            "end": "2027-03-03T10:30:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "students"
+            ],
+            "description": "Lecture.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "prep_class_wed",
+            "title": "Prepare Teaching Notes for Substitute / Next Week",
+            "start": "2027-03-03T10:45:00+00:00",
+            "end": "2027-03-03T12:15:00+00:00",
+            "category": "teaching_and_exams",
+            "importance": 5,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Class materials preparation.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_wed",
+            "title": "Lunch Break (45m)",
+            "start": "2027-03-03T12:30:00+00:00",
+            "end": "2027-03-03T13:15:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_gym_wed",
+            "title": "Commute: University to Gym (20m drive)",
+            "start": "2027-03-03T13:30:00+00:00",
+            "end": "2027-03-03T13:50:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "20m drive to gym.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "gym_wed",
+            "title": "Gym Workout: Strength & Mobility",
+            "start": "2027-03-03T13:50:00+00:00",
+            "end": "2027-03-03T15:00:00+00:00",
+            "category": "health_and_fitness",
+            "importance": 4,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "70m workout.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "commute_home_pack_wed",
+            "title": "Commute Home (15m), Dinner & Pack for Conference",
+            "start": "2027-03-03T15:15:00+00:00",
+            "end": "2027-03-03T20:00:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "15m drive home, dinner, and luggage packing.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_thu",
+            "title": "Sleep",
+            "start": "2027-03-03T23:00:00+00:00",
+            "end": "2027-03-04T05:30:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Early sleep before flight.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "airport_transit_flight_thu",
+            "title": "Breakfast, Airport Transfer (35m) & Flight to Conference",
+            "start": "2027-03-04T06:00:00+00:00",
+            "end": "2027-03-04T11:30:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Travel to conference city.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_checkin_thu",
+            "title": "Hotel Check-in & Conference Lunch (90m)",
+            "start": "2027-03-04T12:00:00+00:00",
+            "end": "2027-03-04T13:30:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user"
+            ],
+            "description": "Check-in and lunch.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "conf_talk_thu",
+            "title": "Conference Talk & Research Session",
+            "start": "2027-03-04T14:00:00+00:00",
+            "end": "2027-03-04T18:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "conference_attendees"
+            ],
+            "description": "Presenting research findings at conference.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "conf_dinner_thu",
+            "title": "Conference Speakers Dinner",
+            "start": "2027-03-04T19:30:00+00:00",
+            "end": "2027-03-04T22:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user",
+              "speakers"
+            ],
+            "description": "Networking dinner with fellow researchers.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "sleep_fri",
+            "title": "Sleep",
+            "start": "2027-03-04T23:00:00+00:00",
+            "end": "2027-03-05T07:00:00+00:00",
+            "category": "sleep",
+            "importance": 4,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Conference hotel sleep.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "conf_panel_fri",
+            "title": "Conference Panel & Research Collaborations",
+            "start": "2027-03-05T09:00:00+00:00",
+            "end": "2027-03-05T13:00:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user",
+              "panelists"
+            ],
+            "description": "Morning conference panel.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "lunch_return_flight_fri",
+            "title": "Lunch (60m) & Return Flight + Home Commute (35m)",
+            "start": "2027-03-05T13:00:00+00:00",
+            "end": "2027-03-05T18:30:00+00:00",
+            "category": "research_and_talks",
+            "importance": 5,
+            "fixed": true,
+            "participants": [
+              "user"
+            ],
+            "description": "Lunch, flight back, and 35m commute home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          },
+          {
+            "id": "dinner_personal_fri",
+            "title": "Dinner & Relaxing Personal Evening",
+            "start": "2027-03-05T19:00:00+00:00",
+            "end": "2027-03-05T22:30:00+00:00",
+            "category": "personal",
+            "importance": 3,
+            "fixed": false,
+            "participants": [
+              "user",
+              "family"
+            ],
+            "description": "Dinner and unwinding at home.",
+            "origin": "existing",
+            "change_status": "preserved"
+          }
+        ],
+        "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+      },
+      "critic_evaluation": {
+        "scores": {
+          "reasoning": 4,
+          "coherence": 4,
+          "alternatives": 4,
+          "clarity": 4
+        },
+        "weaknesses": [
+          "The revision materially improves the prior Tuesday-compression concern by adding a Monday 19:45–20:45 exam review buffer and ending Tuesday QA at 15:45 instead of 16:00, leaving 30 minutes before the 16:15 commute/run event. However, Tuesday remains cognitively dense: 08:30–12:15 research, 12:30–13:15 lunch, 13:15–15:15 exam solutions, and 15:15–15:45 final QA.",
+          "The new Monday review buffer is useful but occurs after an already full day: lecture 08:30–10:30, exam drafting 10:45–12:30, research 13:30–16:00, gym 16:35–17:45, commute/dinner 17:55–19:15, then exam review 19:45–20:45. This is plausible, but the rationale could more directly address whether evening review quality is reliable after that workload.",
+          "The Tuesday QA block is only 30 minutes. The rationale correctly frames this as a risk buffer rather than a guarantee, but the calendar still does not show whether final QA includes proofreading, formatting, solution verification, export, upload, or any coordination steps.",
+          "The alternatives considered are more responsive than the prior version, especially by rejecting an all-Tuesday approach, but they still do not fully explain whether some other lower-fatigue distribution within Monday or Wednesday was available without harming the stated goal.",
+          "Request satisfaction cannot be independently verified because the original request is not provided. The Tuesday-afternoon target is visible only through the proposal rationale."
+        ],
+        "feedback": "The revised calendar is broadly manageable and more sustainable than the prior version. The prior concern about relying entirely on a compressed Tuesday 13:15–16:00 block received a grounded response: the proposal adds Monday evening review, shortens the Tuesday post-solutions QA block, and creates a clearer 30-minute transition before the 16:15 commute/run. It also preserves sleep, meals, workouts, teaching, research, Wednesday packing time, and Thursday-Friday conference travel. The remaining concern is not an objective contradiction but a quality-and-fatigue risk: Monday becomes a long workday with evening exam review after gym and dinner, and Tuesday still asks for high-stakes exam completion immediately after a long research morning. Because the Proposer acknowledges the risk and adds a reasonable buffer without visibly disrupting fixed responsibilities, another revision is not required. If kept, the plan should be supported by fuller context confirming that the Monday review and 30-minute Tuesday QA are enough for the actual exam-finalization workload and that minor overruns would not threaten the run, dinner, or conference preparation.",
+        "plausibility_review": {
+          "revision_required": false,
+          "severity": "low",
+          "reason": "The prior human-quality concern was substantially addressed by distributing review work across Monday evening and Tuesday afternoon and by increasing the transition before the Tuesday run from 15 minutes to 30 minutes. The resulting schedule remains demanding, especially Monday evening after a full day and Tuesday afternoon after research, but the calendar shows meals, sleep, exercise, family/personal time, and a clearer Wednesday before early Thursday travel. The remaining risks are material assumptions about exam-finalization workload and cognitive capacity, not clear enough evidence of an unmanageable plan to require another revision.",
+          "suggested_improvement": "Keep the distribution only if the fuller context supports that the Monday review buffer and Tuesday 30-minute QA are realistically sufficient for the exam’s remaining review, formatting, checking, and submission needs. If not, reconsider the distribution generally to reduce reliance on tired evening work or a compressed post-research Tuesday block."
+        },
+        "unresolved_assumptions": [
+          {
+            "subject": "Exam finalization workload",
+            "assumption": "The combination of Monday 19:45–20:45 review, Tuesday 13:15–15:15 solution completion, and Tuesday 15:15–15:45 final QA is enough to complete the Linear Algebra exam draft to the required quality.",
+            "evidence_gap": "The proposal does not specify the remaining amount of drafting, checking, formatting, export, upload, or coordination required.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Monday evening review quality",
+            "assumption": "The user can perform useful exam review from 19:45–20:45 after a day containing lecture, exam drafting, research, gym, commute, and dinner.",
+            "evidence_gap": "The rationale says Monday review reduces Tuesday fatigue risk, but it does not substantiate whether the user is typically effective for high-importance academic review at that point in the day.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Tuesday cognitive capacity",
+            "assumption": "The user can reliably complete high-stakes exam solutions and QA from 13:15–15:45 after the 08:30–12:15 research block and lunch.",
+            "evidence_gap": "The rationale acknowledges Tuesday remains cognitively dense but does not provide evidence about the user’s tolerance for this sequence or the complexity of the remaining exam work.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Transition before Tuesday run",
+            "assumption": "The 30-minute gap from 15:45 to 16:15 is enough for saving, submitting or closing exam work, changing context, and preparing for the commute/run.",
+            "evidence_gap": "The calendar shows the gap but not whether the user needs extra setup, file handling, clothing changes, or other transition actions.",
+            "potential_impact": "minor",
+            "verification_source": "user_context"
+          },
+          {
+            "subject": "Tuesday-afternoon target",
+            "assumption": "Completing the exam by Tuesday afternoon is the relevant visible goal and has priority over keeping the original Wednesday exam-finish placement.",
+            "evidence_gap": "The original request is not provided; this target is visible only in the proposal rationale and prior proposal context.",
+            "potential_impact": "material",
+            "verification_source": "user_context"
+          }
+        ],
+        "overall": 4.0
+      },
+      "acceptance_policy": {
+        "numeric_criteria_passed": true,
+        "plausibility_revision_required": false,
+        "accepted": true,
+        "revision_causes": []
+      },
+      "operations_changed_from_previous": true,
+      "rationale_changed_from_previous": true,
+      "prior_critic_reviews": [
+        {
+          "iteration": 0,
+          "proposal": {
+            "changes": [
+              {
+                "type": "move",
+                "event_id": "exam_finish_wed",
+                "title": null,
+                "from_start": null,
+                "to_start": "2027-03-02T13:15:00+00:00",
+                "to_end": "2027-03-02T15:15:00+00:00",
+                "category": null,
+                "importance": null,
+                "participants": null
+              },
+              {
+                "type": "add",
+                "event_id": null,
+                "title": "Finalize Linear Algebra Final Exam Draft",
+                "from_start": null,
+                "to_start": "2027-03-02T15:15:00+00:00",
+                "to_end": "2027-03-02T16:00:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "participants": [
+                  "user"
+                ]
+              }
+            ],
+            "rationale": {
+              "constraints": [
+                "The protected Monday exam block and all Thursday-Friday conference/travel events are unchanged.",
+                "The exam must be complete by Tuesday afternoon, before Thursday travel.",
+                "Monday-Wednesday workouts remain on their original days with supplied commute events preserved.",
+                "Tuesday afternoon is free enough for exam work before the run commute.",
+                "Monday gym inbound commute duration is not supplied, so no new exact commute is invented.",
+                "No fixed sleep, lecture, travel, or conference event is moved."
+              ],
+              "priorities": [
+                "Front-load exam completion using free Tuesday time rather than moving team research.",
+                "Keep the health routine and known commute blocks intact.",
+                "Avoid adding external dependencies before conference travel."
+              ],
+              "alternatives_considered": [
+                {
+                  "option": "Move research_tue for a longer exam block",
+                  "rejected_because": "Rejected because the available afternoon slot avoids disrupting the research team."
+                },
+                {
+                  "option": "Keep exam_finish_wed on Wednesday",
+                  "rejected_because": "Rejected because it misses the requested Tuesday-afternoon completion target."
+                },
+                {
+                  "option": "Use Thursday travel gaps for exam work",
+                  "rejected_because": "Rejected because the paper must be ready before conference travel."
+                }
+              ],
+              "summary": "Move the existing final exam work to Tuesday afternoon and add a short finalization block, meeting the deadline while preserving conference events and workouts."
+            }
+          },
+          "result_calendar": {
+            "timezone": "Europe/Lisbon",
+            "coverage": "all_events_in_scenario_after_simulation",
+            "events": [
+              {
+                "id": "sleep_mon",
+                "title": "Sleep",
+                "start": "2027-02-28T23:00:00+00:00",
+                "end": "2027-03-01T06:45:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_mon",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-03-01T07:15:00+00:00",
+                "end": "2027-03-01T08:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m drive.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lecture_mon",
+                "title": "University Lecture: Linear Algebra",
+                "start": "2027-03-01T08:30:00+00:00",
+                "end": "2027-03-01T10:30:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "students"
+                ],
+                "description": "Lecture.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "exam_draft_mon",
+                "title": "Draft Final Exam: Linear Algebra (Part 1)",
+                "start": "2027-03-01T10:45:00+00:00",
+                "end": "2027-03-01T12:30:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Creating exam problems and solutions.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_mon",
+                "title": "Lunch at Campus Cafeteria (45m)",
+                "start": "2027-03-01T12:30:00+00:00",
+                "end": "2027-03-01T13:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_mon",
+                "title": "Research Project: Lab Team Sync & Dataset Review",
+                "start": "2027-03-01T13:30:00+00:00",
+                "end": "2027-03-01T16:00:00+00:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Institutional project work.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_mon",
+                "title": "Gym Workout: Strength & Cardio",
+                "start": "2027-03-01T16:35:00+00:00",
+                "end": "2027-03-01T17:45:00+00:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "70m workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_mon",
+                "title": "Commute Home (15m) & Dinner",
+                "start": "2027-03-01T17:55:00+00:00",
+                "end": "2027-03-01T19:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "15m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_tue",
+                "title": "Sleep",
+                "start": "2027-03-01T23:00:00+00:00",
+                "end": "2027-03-02T06:45:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_tue",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-03-02T07:15:00+00:00",
+                "end": "2027-03-02T08:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "research_tue",
+                "title": "Research Project: Simulation & Conference Paper",
+                "start": "2027-03-02T08:30:00+00:00",
+                "end": "2027-03-02T12:15:00+00:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "research_team"
+                ],
+                "description": "Research and slides for conference talk.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_tue",
+                "title": "Lunch Break (45m)",
+                "start": "2027-03-02T12:30:00+00:00",
+                "end": "2027-03-02T13:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "exam_finish_wed",
+                "title": "Finish exam solutions",
+                "start": "2027-03-02T13:15:00+00:00",
+                "end": "2027-03-02T15:15:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Finish exam solutions (currently planned too late).",
+                "origin": "existing",
+                "change_status": "moved"
+              },
+              {
+                "id": "new_1",
+                "title": "Finalize Linear Algebra Final Exam Draft",
+                "start": "2027-03-02T15:15:00+00:00",
+                "end": "2027-03-02T16:00:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": null,
+                "participants": [
+                  "user"
+                ],
+                "description": null,
+                "origin": "proposed_addition",
+                "change_status": "added"
+              },
+              {
+                "id": "commute_run_tue",
+                "title": "Commute to Riverfront Park (15m drive) & Run (45m)",
+                "start": "2027-03-02T16:15:00+00:00",
+                "end": "2027-03-02T17:15:00+00:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "15m drive and 45m outdoor run.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_dinner_tue",
+                "title": "Commute Home (20m) & Family Dinner",
+                "start": "2027-03-02T17:30:00+00:00",
+                "end": "2027-03-02T19:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "20m drive home and dinner.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_wed",
+                "title": "Sleep",
+                "start": "2027-03-02T23:00:00+00:00",
+                "end": "2027-03-03T06:45:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Night sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "breakfast_commute_wed",
+                "title": "Breakfast & Commute to University (25m drive)",
+                "start": "2027-03-03T07:15:00+00:00",
+                "end": "2027-03-03T08:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Breakfast and 25m commute.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lecture_wed",
+                "title": "University Lecture: Linear Algebra",
+                "start": "2027-03-03T08:30:00+00:00",
+                "end": "2027-03-03T10:30:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "students"
+                ],
+                "description": "Lecture.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "prep_class_wed",
+                "title": "Prepare Teaching Notes for Substitute / Next Week",
+                "start": "2027-03-03T10:45:00+00:00",
+                "end": "2027-03-03T12:15:00+00:00",
+                "category": "teaching_and_exams",
+                "importance": 5,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Class materials preparation.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_wed",
+                "title": "Lunch Break (45m)",
+                "start": "2027-03-03T12:30:00+00:00",
+                "end": "2027-03-03T13:15:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_gym_wed",
+                "title": "Commute: University to Gym (20m drive)",
+                "start": "2027-03-03T13:30:00+00:00",
+                "end": "2027-03-03T13:50:00+00:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "20m drive to gym.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "gym_wed",
+                "title": "Gym Workout: Strength & Mobility",
+                "start": "2027-03-03T13:50:00+00:00",
+                "end": "2027-03-03T15:00:00+00:00",
+                "category": "health_and_fitness",
+                "importance": 4,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "70m workout.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "commute_home_pack_wed",
+                "title": "Commute Home (15m), Dinner & Pack for Conference",
+                "start": "2027-03-03T15:15:00+00:00",
+                "end": "2027-03-03T20:00:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "15m drive home, dinner, and luggage packing.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_thu",
+                "title": "Sleep",
+                "start": "2027-03-03T23:00:00+00:00",
+                "end": "2027-03-04T05:30:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Early sleep before flight.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "airport_transit_flight_thu",
+                "title": "Breakfast, Airport Transfer (35m) & Flight to Conference",
+                "start": "2027-03-04T06:00:00+00:00",
+                "end": "2027-03-04T11:30:00+00:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Travel to conference city.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_checkin_thu",
+                "title": "Hotel Check-in & Conference Lunch (90m)",
+                "start": "2027-03-04T12:00:00+00:00",
+                "end": "2027-03-04T13:30:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user"
+                ],
+                "description": "Check-in and lunch.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "conf_talk_thu",
+                "title": "Conference Talk & Research Session",
+                "start": "2027-03-04T14:00:00+00:00",
+                "end": "2027-03-04T18:00:00+00:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "conference_attendees"
+                ],
+                "description": "Presenting research findings at conference.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "conf_dinner_thu",
+                "title": "Conference Speakers Dinner",
+                "start": "2027-03-04T19:30:00+00:00",
+                "end": "2027-03-04T22:00:00+00:00",
+                "category": "research_and_talks",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "speakers"
+                ],
+                "description": "Networking dinner with fellow researchers.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "sleep_fri",
+                "title": "Sleep",
+                "start": "2027-03-04T23:00:00+00:00",
+                "end": "2027-03-05T07:00:00+00:00",
+                "category": "sleep",
+                "importance": 4,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Conference hotel sleep.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "conf_panel_fri",
+                "title": "Conference Panel & Research Collaborations",
+                "start": "2027-03-05T09:00:00+00:00",
+                "end": "2027-03-05T13:00:00+00:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user",
+                  "panelists"
+                ],
+                "description": "Morning conference panel.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "lunch_return_flight_fri",
+                "title": "Lunch (60m) & Return Flight + Home Commute (35m)",
+                "start": "2027-03-05T13:00:00+00:00",
+                "end": "2027-03-05T18:30:00+00:00",
+                "category": "research_and_talks",
+                "importance": 5,
+                "fixed": true,
+                "participants": [
+                  "user"
+                ],
+                "description": "Lunch, flight back, and 35m commute home.",
+                "origin": "existing",
+                "change_status": "preserved"
+              },
+              {
+                "id": "dinner_personal_fri",
+                "title": "Dinner & Relaxing Personal Evening",
+                "start": "2027-03-05T19:00:00+00:00",
+                "end": "2027-03-05T22:30:00+00:00",
+                "category": "personal",
+                "importance": 3,
+                "fixed": false,
+                "participants": [
+                  "user",
+                  "family"
+                ],
+                "description": "Dinner and unwinding at home.",
+                "origin": "existing",
+                "change_status": "preserved"
+              }
+            ],
+            "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+          },
+          "plausibility_review": {
+            "revision_required": false,
+            "severity": "low",
+            "reason": "The schedule is conflict-free and visibly includes meals, sleep, exercise, and recovery/personal time. The proposed change creates a demanding Tuesday afternoon, but it also reduces Wednesday pressure before conference travel. The concern is material enough to note, especially because the finalization block has little visible buffer, but the calendar does not show a clear overload or contradiction requiring another proposal.",
+            "suggested_improvement": "If keeping the same operations, provide a grounded explanation that the 13:15–16:00 Tuesday block is realistically enough for exam completion and finalization, including how minor overruns or review needs would be handled without disrupting the run, dinner, or conference preparation."
+          },
+          "unresolved_assumptions": [
+            {
+              "subject": "Exam finalization duration",
+              "assumption": "A 45-minute finalization block after the 2-hour solutions block is enough to complete the Linear Algebra final exam draft to the required quality.",
+              "evidence_gap": "The calendar and rationale do not specify what finalization involves, such as proofreading, formatting, solution checking, export, upload, or coordination with others.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Tuesday cognitive capacity",
+              "assumption": "The user can produce reliable high-stakes exam work from 13:15–16:00 after a 3-hour-45-minute research block earlier the same day.",
+              "evidence_gap": "The rationale notes slot availability but does not discuss mental fatigue, concentration quality, or whether this kind of exam work requires fresher time.",
+              "potential_impact": "material",
+              "verification_source": "user_context"
+            },
+            {
+              "subject": "Transition before run",
+              "assumption": "The 15-minute gap between finalizing the exam at 16:00 and starting the commute/run event at 16:15 is enough for saving/submitting work, changing context, and preparing to leave.",
+              "evidence_gap": "The calendar only shows the next event start; it does not show whether the user needs setup, clothing change, file submission, or other transition actions.",
+              "potential_impact": "minor",
+              "verification_source": "user_context"
+            }
+          ],
+          "weaknesses": [
+            "The rationale relies on Tuesday afternoon being “free enough” but does not really assess the human-quality consequence of placing high-importance exam completion from 13:15–16:00 immediately after a 08:30–12:15 research block and 12:30–13:15 lunch.",
+            "The added finalization block runs directly after the moved 2-hour exam-solutions block, leaving no visible pause for quality review, mental reset, printing/exporting/submission friction, or overrun before the 16:15 commute/run event.",
+            "Alternatives are relevant but somewhat narrow: the rationale rejects moving team research, keeping the Wednesday finish, and using Thursday travel gaps, but does not show whether a less compressed Tuesday distribution was considered within the visible constraints.",
+            "Request satisfaction cannot be independently verified because the original request is not provided; the stated Tuesday-afternoon target is visible only through the proposal rationale."
+          ],
+          "feedback": "The resulting calendar is broadly plausible and not obviously unsustainable. The proposal preserves sleep, meals, workouts, family dinner, conference travel, and fixed teaching/research commitments. Moving the exam work to Tuesday also has a practical benefit: Wednesday becomes less pressured before the early Thursday travel day, with 15:15–20:00 available for commute, dinner, and packing. The main human-centered risk is quality and margin on Tuesday: 08:30–12:15 research, lunch, then 13:15–16:00 final exam completion/finalization creates a cognitively dense day, and the finalization ends only 15 minutes before the commute/run block. That is not objectively infeasible, but the rationale would be stronger if it acknowledged the risk of overrun or reduced exam-review quality and explained why the 45-minute finalization block is sufficient. I do not see a concrete enough manageability problem to require revision, but the Proposer should reconsider or substantiate the Tuesday-afternoon compression using its fuller context."
+        }
+      ],
+      "proposer_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 82,
+        "token_events": 79,
+        "output_chars": 1853,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "critic_stream_diagnostics": {
+        "classification": "complete_stream",
+        "event_count": 151,
+        "token_events": 148,
+        "output_chars": 6415,
+        "terminal_events": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "message"
+          },
+          {
+            "type": "done"
+          }
+        ]
+      },
+      "unresolved_assumptions": [
+        {
+          "subject": "Exam finalization workload",
+          "assumption": "The combination of Monday 19:45–20:45 review, Tuesday 13:15–15:15 solution completion, and Tuesday 15:15–15:45 final QA is enough to complete the Linear Algebra exam draft to the required quality.",
+          "evidence_gap": "The proposal does not specify the remaining amount of drafting, checking, formatting, export, upload, or coordination required.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Monday evening review quality",
+          "assumption": "The user can perform useful exam review from 19:45–20:45 after a day containing lecture, exam drafting, research, gym, commute, and dinner.",
+          "evidence_gap": "The rationale says Monday review reduces Tuesday fatigue risk, but it does not substantiate whether the user is typically effective for high-importance academic review at that point in the day.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday cognitive capacity",
+          "assumption": "The user can reliably complete high-stakes exam solutions and QA from 13:15–15:45 after the 08:30–12:15 research block and lunch.",
+          "evidence_gap": "The rationale acknowledges Tuesday remains cognitively dense but does not provide evidence about the user’s tolerance for this sequence or the complexity of the remaining exam work.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transition before Tuesday run",
+          "assumption": "The 30-minute gap from 15:45 to 16:15 is enough for saving, submitting or closing exam work, changing context, and preparing for the commute/run.",
+          "evidence_gap": "The calendar shows the gap but not whether the user needs extra setup, file handling, clothing changes, or other transition actions.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday-afternoon target",
+          "assumption": "Completing the exam by Tuesday afternoon is the relevant visible goal and has priority over keeping the original Wednesday exam-finish placement.",
+          "evidence_gap": "The original request is not provided; this target is visible only in the proposal rationale and prior proposal context.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "initial_proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "exam_finish_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-02T13:15:00+00:00",
+        "to_end": "2027-03-02T15:15:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Finalize Linear Algebra Final Exam Draft",
+        "from_start": null,
+        "to_start": "2027-03-02T15:15:00+00:00",
+        "to_end": "2027-03-02T16:00:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected Monday exam block and all Thursday-Friday conference/travel events are unchanged.",
+        "The exam must be complete by Tuesday afternoon, before Thursday travel.",
+        "Monday-Wednesday workouts remain on their original days with supplied commute events preserved.",
+        "Tuesday afternoon is free enough for exam work before the run commute.",
+        "Monday gym inbound commute duration is not supplied, so no new exact commute is invented.",
+        "No fixed sleep, lecture, travel, or conference event is moved."
+      ],
+      "priorities": [
+        "Front-load exam completion using free Tuesday time rather than moving team research.",
+        "Keep the health routine and known commute blocks intact.",
+        "Avoid adding external dependencies before conference travel."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move research_tue for a longer exam block",
+          "rejected_because": "Rejected because the available afternoon slot avoids disrupting the research team."
+        },
+        {
+          "option": "Keep exam_finish_wed on Wednesday",
+          "rejected_because": "Rejected because it misses the requested Tuesday-afternoon completion target."
+        },
+        {
+          "option": "Use Thursday travel gaps for exam work",
+          "rejected_because": "Rejected because the paper must be ready before conference travel."
+        }
+      ],
+      "summary": "Move the existing final exam work to Tuesday afternoon and add a short finalization block, meeting the deadline while preserving conference events and workouts."
+    }
+  },
+  "final_proposal": {
+    "changes": [
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Exam Review Buffer: Linear Algebra",
+        "from_start": null,
+        "to_start": "2027-03-01T19:45:00+00:00",
+        "to_end": "2027-03-01T20:45:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      },
+      {
+        "type": "move",
+        "event_id": "exam_finish_wed",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-03-02T13:15:00+00:00",
+        "to_end": "2027-03-02T15:15:00+00:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "add",
+        "event_id": null,
+        "title": "Final QA: Linear Algebra Exam Draft",
+        "from_start": null,
+        "to_start": "2027-03-02T15:15:00+00:00",
+        "to_end": "2027-03-02T15:45:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "participants": [
+          "user"
+        ]
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The protected Monday exam block and all Thursday-Friday conference/travel events stay unchanged.",
+        "The exam is completed by Tuesday afternoon, before Thursday travel.",
+        "Monday-Wednesday workouts remain on their days with the listed commute blocks preserved.",
+        "No fixed sleep, lecture, travel, or conference event is moved.",
+        "Exact finalization needs are unspecified, so added review/QA is a risk buffer, not a guarantee.",
+        "Tuesday remains cognitively dense, so Monday review reduces but does not remove fatigue risk."
+      ],
+      "priorities": [
+        "Front-load exam work without moving team research or protected conference sessions.",
+        "Add Monday evening review to avoid relying only on a compressed Tuesday block.",
+        "Leave a visible transition before the Tuesday run commute.",
+        "Keep Wednesday clearer for packing and recovery before early travel."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Use only Tuesday 13:15-16:00",
+          "rejected_because": "Rejected because it leaves too little margin for quality review and transition."
+        },
+        {
+          "option": "Move research_tue for morning exam work",
+          "rejected_because": "Rejected because it disrupts an external team when free buffers can meet the deadline."
+        },
+        {
+          "option": "Keep exam completion on Wednesday",
+          "rejected_because": "Rejected because it misses the requested Tuesday-afternoon target."
+        }
+      ],
+      "summary": "Add a Monday review buffer, move solution completion to Tuesday, and add Tuesday QA, trading one free evening hour for better exam-quality margin while preserving workouts and conference sessions."
+    }
+  },
+  "final_score": 4.0,
+  "refinements": 1,
+  "critic_accepted": true,
+  "decision": "defer",
+  "reasons": [
+    "mais de 2 mudanças",
+    "toca em evento importante (exam_finish_wed, importância 5)"
+  ],
+  "status": "proposal_ready",
+  "critic_input_version": "final_calendar_v1",
+  "critic_policy_version": "uncertainty_review_v2",
+  "result_calendar_version": "validated_added_metadata_v2",
+  "final_result_calendar": {
+    "timezone": "Europe/Lisbon",
+    "coverage": "all_events_in_scenario_after_simulation",
+    "events": [
+      {
+        "id": "sleep_mon",
+        "title": "Sleep",
+        "start": "2027-02-28T23:00:00+00:00",
+        "end": "2027-03-01T06:45:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_mon",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-03-01T07:15:00+00:00",
+        "end": "2027-03-01T08:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m drive.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lecture_mon",
+        "title": "University Lecture: Linear Algebra",
+        "start": "2027-03-01T08:30:00+00:00",
+        "end": "2027-03-01T10:30:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Lecture.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "exam_draft_mon",
+        "title": "Draft Final Exam: Linear Algebra (Part 1)",
+        "start": "2027-03-01T10:45:00+00:00",
+        "end": "2027-03-01T12:30:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Creating exam problems and solutions.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_mon",
+        "title": "Lunch at Campus Cafeteria (45m)",
+        "start": "2027-03-01T12:30:00+00:00",
+        "end": "2027-03-01T13:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_mon",
+        "title": "Research Project: Lab Team Sync & Dataset Review",
+        "start": "2027-03-01T13:30:00+00:00",
+        "end": "2027-03-01T16:00:00+00:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Institutional project work.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_mon",
+        "title": "Gym Workout: Strength & Cardio",
+        "start": "2027-03-01T16:35:00+00:00",
+        "end": "2027-03-01T17:45:00+00:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_mon",
+        "title": "Commute Home (15m) & Dinner",
+        "start": "2027-03-01T17:55:00+00:00",
+        "end": "2027-03-01T19:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "15m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "new_0",
+        "title": "Exam Review Buffer: Linear Algebra",
+        "start": "2027-03-01T19:45:00+00:00",
+        "end": "2027-03-01T20:45:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "sleep_tue",
+        "title": "Sleep",
+        "start": "2027-03-01T23:00:00+00:00",
+        "end": "2027-03-02T06:45:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_tue",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-03-02T07:15:00+00:00",
+        "end": "2027-03-02T08:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "research_tue",
+        "title": "Research Project: Simulation & Conference Paper",
+        "start": "2027-03-02T08:30:00+00:00",
+        "end": "2027-03-02T12:15:00+00:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user",
+          "research_team"
+        ],
+        "description": "Research and slides for conference talk.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_tue",
+        "title": "Lunch Break (45m)",
+        "start": "2027-03-02T12:30:00+00:00",
+        "end": "2027-03-02T13:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "exam_finish_wed",
+        "title": "Finish exam solutions",
+        "start": "2027-03-02T13:15:00+00:00",
+        "end": "2027-03-02T15:15:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Finish exam solutions (currently planned too late).",
+        "origin": "existing",
+        "change_status": "moved"
+      },
+      {
+        "id": "new_2",
+        "title": "Final QA: Linear Algebra Exam Draft",
+        "start": "2027-03-02T15:15:00+00:00",
+        "end": "2027-03-02T15:45:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": null,
+        "participants": [
+          "user"
+        ],
+        "description": null,
+        "origin": "proposed_addition",
+        "change_status": "added"
+      },
+      {
+        "id": "commute_run_tue",
+        "title": "Commute to Riverfront Park (15m drive) & Run (45m)",
+        "start": "2027-03-02T16:15:00+00:00",
+        "end": "2027-03-02T17:15:00+00:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "15m drive and 45m outdoor run.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_dinner_tue",
+        "title": "Commute Home (20m) & Family Dinner",
+        "start": "2027-03-02T17:30:00+00:00",
+        "end": "2027-03-02T19:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "20m drive home and dinner.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_wed",
+        "title": "Sleep",
+        "start": "2027-03-02T23:00:00+00:00",
+        "end": "2027-03-03T06:45:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Night sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "breakfast_commute_wed",
+        "title": "Breakfast & Commute to University (25m drive)",
+        "start": "2027-03-03T07:15:00+00:00",
+        "end": "2027-03-03T08:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Breakfast and 25m commute.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lecture_wed",
+        "title": "University Lecture: Linear Algebra",
+        "start": "2027-03-03T08:30:00+00:00",
+        "end": "2027-03-03T10:30:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "students"
+        ],
+        "description": "Lecture.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "prep_class_wed",
+        "title": "Prepare Teaching Notes for Substitute / Next Week",
+        "start": "2027-03-03T10:45:00+00:00",
+        "end": "2027-03-03T12:15:00+00:00",
+        "category": "teaching_and_exams",
+        "importance": 5,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Class materials preparation.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_wed",
+        "title": "Lunch Break (45m)",
+        "start": "2027-03-03T12:30:00+00:00",
+        "end": "2027-03-03T13:15:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_gym_wed",
+        "title": "Commute: University to Gym (20m drive)",
+        "start": "2027-03-03T13:30:00+00:00",
+        "end": "2027-03-03T13:50:00+00:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "20m drive to gym.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "gym_wed",
+        "title": "Gym Workout: Strength & Mobility",
+        "start": "2027-03-03T13:50:00+00:00",
+        "end": "2027-03-03T15:00:00+00:00",
+        "category": "health_and_fitness",
+        "importance": 4,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "70m workout.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "commute_home_pack_wed",
+        "title": "Commute Home (15m), Dinner & Pack for Conference",
+        "start": "2027-03-03T15:15:00+00:00",
+        "end": "2027-03-03T20:00:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "15m drive home, dinner, and luggage packing.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_thu",
+        "title": "Sleep",
+        "start": "2027-03-03T23:00:00+00:00",
+        "end": "2027-03-04T05:30:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Early sleep before flight.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "airport_transit_flight_thu",
+        "title": "Breakfast, Airport Transfer (35m) & Flight to Conference",
+        "start": "2027-03-04T06:00:00+00:00",
+        "end": "2027-03-04T11:30:00+00:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Travel to conference city.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_checkin_thu",
+        "title": "Hotel Check-in & Conference Lunch (90m)",
+        "start": "2027-03-04T12:00:00+00:00",
+        "end": "2027-03-04T13:30:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user"
+        ],
+        "description": "Check-in and lunch.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "conf_talk_thu",
+        "title": "Conference Talk & Research Session",
+        "start": "2027-03-04T14:00:00+00:00",
+        "end": "2027-03-04T18:00:00+00:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "conference_attendees"
+        ],
+        "description": "Presenting research findings at conference.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "conf_dinner_thu",
+        "title": "Conference Speakers Dinner",
+        "start": "2027-03-04T19:30:00+00:00",
+        "end": "2027-03-04T22:00:00+00:00",
+        "category": "research_and_talks",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user",
+          "speakers"
+        ],
+        "description": "Networking dinner with fellow researchers.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "sleep_fri",
+        "title": "Sleep",
+        "start": "2027-03-04T23:00:00+00:00",
+        "end": "2027-03-05T07:00:00+00:00",
+        "category": "sleep",
+        "importance": 4,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Conference hotel sleep.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "conf_panel_fri",
+        "title": "Conference Panel & Research Collaborations",
+        "start": "2027-03-05T09:00:00+00:00",
+        "end": "2027-03-05T13:00:00+00:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user",
+          "panelists"
+        ],
+        "description": "Morning conference panel.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "lunch_return_flight_fri",
+        "title": "Lunch (60m) & Return Flight + Home Commute (35m)",
+        "start": "2027-03-05T13:00:00+00:00",
+        "end": "2027-03-05T18:30:00+00:00",
+        "category": "research_and_talks",
+        "importance": 5,
+        "fixed": true,
+        "participants": [
+          "user"
+        ],
+        "description": "Lunch, flight back, and 35m commute home.",
+        "origin": "existing",
+        "change_status": "preserved"
+      },
+      {
+        "id": "dinner_personal_fri",
+        "title": "Dinner & Relaxing Personal Evening",
+        "start": "2027-03-05T19:00:00+00:00",
+        "end": "2027-03-05T22:30:00+00:00",
+        "category": "personal",
+        "importance": 3,
+        "fixed": false,
+        "participants": [
+          "user",
+          "family"
+        ],
+        "description": "Dinner and unwinding at home.",
+        "origin": "existing",
+        "change_status": "preserved"
+      }
+    ],
+    "metadata_note": "Added-event metadata is copied from validated Proposal fields without inference."
+  },
+  "final_unresolved_assumptions": [
+    {
+      "subject": "Exam finalization workload",
+      "assumption": "The combination of Monday 19:45–20:45 review, Tuesday 13:15–15:15 solution completion, and Tuesday 15:15–15:45 final QA is enough to complete the Linear Algebra exam draft to the required quality.",
+      "evidence_gap": "The proposal does not specify the remaining amount of drafting, checking, formatting, export, upload, or coordination required.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Monday evening review quality",
+      "assumption": "The user can perform useful exam review from 19:45–20:45 after a day containing lecture, exam drafting, research, gym, commute, and dinner.",
+      "evidence_gap": "The rationale says Monday review reduces Tuesday fatigue risk, but it does not substantiate whether the user is typically effective for high-importance academic review at that point in the day.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Tuesday cognitive capacity",
+      "assumption": "The user can reliably complete high-stakes exam solutions and QA from 13:15–15:45 after the 08:30–12:15 research block and lunch.",
+      "evidence_gap": "The rationale acknowledges Tuesday remains cognitively dense but does not provide evidence about the user’s tolerance for this sequence or the complexity of the remaining exam work.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Transition before Tuesday run",
+      "assumption": "The 30-minute gap from 15:45 to 16:15 is enough for saving, submitting or closing exam work, changing context, and preparing for the commute/run.",
+      "evidence_gap": "The calendar shows the gap but not whether the user needs extra setup, file handling, clothing changes, or other transition actions.",
+      "potential_impact": "minor",
+      "verification_source": "user_context"
+    },
+    {
+      "subject": "Tuesday-afternoon target",
+      "assumption": "Completing the exam by Tuesday afternoon is the relevant visible goal and has priority over keeping the original Wednesday exam-finish placement.",
+      "evidence_gap": "The original request is not provided; this target is visible only in the proposal rationale and prior proposal context.",
+      "potential_impact": "material",
+      "verification_source": "user_context"
+    }
+  ],
+  "uncertainty_history": [
+    {
+      "iteration": 0,
+      "unresolved_assumptions": [
+        {
+          "subject": "Exam finalization duration",
+          "assumption": "A 45-minute finalization block after the 2-hour solutions block is enough to complete the Linear Algebra final exam draft to the required quality.",
+          "evidence_gap": "The calendar and rationale do not specify what finalization involves, such as proofreading, formatting, solution checking, export, upload, or coordination with others.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday cognitive capacity",
+          "assumption": "The user can produce reliable high-stakes exam work from 13:15–16:00 after a 3-hour-45-minute research block earlier the same day.",
+          "evidence_gap": "The rationale notes slot availability but does not discuss mental fatigue, concentration quality, or whether this kind of exam work requires fresher time.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transition before run",
+          "assumption": "The 15-minute gap between finalizing the exam at 16:00 and starting the commute/run event at 16:15 is enough for saving/submitting work, changing context, and preparing to leave.",
+          "evidence_gap": "The calendar only shows the next event start; it does not show whether the user needs setup, clothing change, file submission, or other transition actions.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "unresolved_assumptions": [
+        {
+          "subject": "Exam finalization workload",
+          "assumption": "The combination of Monday 19:45–20:45 review, Tuesday 13:15–15:15 solution completion, and Tuesday 15:15–15:45 final QA is enough to complete the Linear Algebra exam draft to the required quality.",
+          "evidence_gap": "The proposal does not specify the remaining amount of drafting, checking, formatting, export, upload, or coordination required.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Monday evening review quality",
+          "assumption": "The user can perform useful exam review from 19:45–20:45 after a day containing lecture, exam drafting, research, gym, commute, and dinner.",
+          "evidence_gap": "The rationale says Monday review reduces Tuesday fatigue risk, but it does not substantiate whether the user is typically effective for high-importance academic review at that point in the day.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday cognitive capacity",
+          "assumption": "The user can reliably complete high-stakes exam solutions and QA from 13:15–15:45 after the 08:30–12:15 research block and lunch.",
+          "evidence_gap": "The rationale acknowledges Tuesday remains cognitively dense but does not provide evidence about the user’s tolerance for this sequence or the complexity of the remaining exam work.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Transition before Tuesday run",
+          "assumption": "The 30-minute gap from 15:45 to 16:15 is enough for saving, submitting or closing exam work, changing context, and preparing for the commute/run.",
+          "evidence_gap": "The calendar shows the gap but not whether the user needs extra setup, file handling, clothing changes, or other transition actions.",
+          "potential_impact": "minor",
+          "verification_source": "user_context"
+        },
+        {
+          "subject": "Tuesday-afternoon target",
+          "assumption": "Completing the exam by Tuesday afternoon is the relevant visible goal and has priority over keeping the original Wednesday exam-finish placement.",
+          "evidence_gap": "The original request is not provided; this target is visible only in the proposal rationale and prior proposal context.",
+          "potential_impact": "material",
+          "verification_source": "user_context"
+        }
+      ]
+    }
+  ],
+  "schema_version": "2.0",
+  "profile_id": "university_professor_01__university_professor_international_conference_exam_creation_002",
+  "scenario_sha256": "75fca6be7cc97d0b5d5d342200e87db45292a0c8ac1b61f469b2ef965a99ddd6",
+  "aggregate_requirements_sha256": null,
+  "confirmed_changes_sha256": null,
+  "simulator_version": "calendar_v2_validated_added_metadata_v2",
+  "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+  "split": "test",
+  "run_id": "9f8591820afa48babfa3894f654e1411",
+  "experiment_id": "official_test_b_r1",
+  "repeat_index": 0,
+  "generated_at": "2026-11-28T01:31:49.043036+00:00",
+  "prompt_versions": {
+    "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+    "proposer_wire_schema_version": "compact_proposal_v2",
+    "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+    "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+    "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+  },
+  "seconds": 79.612,
+  "technical_validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "checkpoint": {
+    "schema_version": "b_checkpoint_v1",
+    "stage": "published_terminal",
+    "iteration": 1,
+    "updated_at": "2026-11-28T01:33:08.656463+00:00",
+    "elapsed_seconds": 79.613,
+    "scientific_context_sha256": "f0482a07055ea2d1a29a9dffe5045bbfd8e2d3671b3d18a99e172138fd9e6fb6",
+    "scientific_context": {
+      "scenario_id": "university_professor_international_conference_exam_creation_002",
+      "scenario_sha256": "75fca6be7cc97d0b5d5d342200e87db45292a0c8ac1b61f469b2ef965a99ddd6",
+      "dataset_manifest_sha256": "cc3ea649fec209a377e8bb3b17b755169d5022db974d028ca6976c5f240cb9ae",
+      "prompt_versions": {
+        "proposer_sha256": "ae6fa59cccb86c31f34f66d07d241660b1feadf852ebf1b594bc85addab86985",
+        "proposer_wire_schema_version": "compact_proposal_v2",
+        "proposer_wire_schema_sha256": "5da95e804fcadb2a6b491aa9fd8085d631508ecf58989c57447c306c8adbe78a",
+        "proposer_revision_sha256": "3f0fe7f221013700694a22984560612013e9804072ffde4538e1329b9708ac95",
+        "critic_sha256": "1686688cdd4bc63abb12e6633ef9dbb9b62d69b69aba1c4805a201657cc5bb34"
+      },
+      "proposer_provider": "iaedu",
+      "proposer_model": "GPT-5.5",
+      "proposer_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_provider": "iaedu",
+      "critic_model": "GPT-5.5",
+      "critic_generation_config": {
+        "max_retries": 2,
+        "timeout_seconds": [
+          10,
+          180
+        ],
+        "structured_output": "prompt_and_local_validation",
+        "thread_policy": "one_uuid_per_structured_retry_sequence",
+        "rate_limit_max_retries": 0,
+        "rate_limit_base_delay_seconds": 15.0,
+        "rate_limit_max_delay_seconds": 300.0,
+        "rate_limit_jitter": 0.2
+      },
+      "critic_settings": {
+        "threshold": 4.0,
+        "max_refinements": 3,
+        "min_dimension_score": 1
+      },
+      "simulator_version": "calendar_v2_validated_added_metadata_v2",
+      "result_calendar_version": "validated_added_metadata_v2"
+    },
+    "credentials_persisted": false
+  }
+}

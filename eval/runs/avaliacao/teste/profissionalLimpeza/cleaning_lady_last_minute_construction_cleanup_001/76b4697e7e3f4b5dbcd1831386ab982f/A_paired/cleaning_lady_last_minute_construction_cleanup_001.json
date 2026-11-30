@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "configuration": "A_paired",
+  "display_configuration": "A-paired",
+  "derived_from_configuration": "B",
+  "interpretation": "first B proposal before Critic feedback; not an independent A run",
+  "scenario_id": "cleaning_lady_last_minute_construction_cleanup_001",
+  "family": "cleaning_lady_schedule_conflict",
+  "profile_id": "cleaning_lady_flexible_01__cleaning_lady_last_minute_construction_cleanup_001",
+  "split": "test",
+  "run_id": "76b4697e7e3f4b5dbcd1831386ab982f",
+  "generated_at": "2026-11-29T23:13:22.696761+00:00",
+  "source_b_path": "eval/runs/avaliacao/teste/profissionalLimpeza/cleaning_lady_last_minute_construction_cleanup_001/76b4697e7e3f4b5dbcd1831386ab982f/B/cleaning_lady_last_minute_construction_cleanup_001.json",
+  "source_b_sha256": "7a01ea19104ebda37112759e61273c1491a5f8c109da4e21e846f97d9f7b0463",
+  "proposal": {
+    "changes": [
+      {
+        "type": "move",
+        "event_id": "clean_thu",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-20T14:00:00+01:00",
+        "to_end": "2027-04-20T15:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      },
+      {
+        "type": "move",
+        "event_id": "supplies_tue",
+        "title": null,
+        "from_start": null,
+        "to_start": "2027-04-20T15:30:00+01:00",
+        "to_end": "2027-04-20T16:30:00+01:00",
+        "category": null,
+        "importance": null,
+        "participants": null
+      }
+    ],
+    "rationale": {
+      "constraints": [
+        "The construction job is fixed and protected from 09:00 to 15:00 on Thursday.",
+        "School pickup is protected by category and is not moved.",
+        "The affected regular Thursday cleaning is flexible but involves a client.",
+        "Tuesday afternoon requires moving the flexible supplies errand to make one continuous slot.",
+        "No travel, client availability, or shop availability is provided."
+      ],
+      "priorities": [
+        "Prioritises the high-paying protected job over the regular Thursday slot.",
+        "Follows the preference to reschedule the conflicting client to Tuesday afternoon.",
+        "Keeps the protected pickup unchanged, with a tight handoff from the supplies errand."
+      ],
+      "alternatives_considered": [
+        {
+          "option": "Move Client N after pickup Tuesday",
+          "rejected_because": "Rejected because it is outside the requested Tuesday afternoon window and may affect family time."
+        },
+        {
+          "option": "Leave supplies in place and split Client N",
+          "rejected_because": "Rejected because the cleaning task appears to require one continuous 90-minute slot."
+        },
+        {
+          "option": "Move Client N to another day",
+          "rejected_because": "Rejected because Tuesday afternoon was explicitly preferred and can be made feasible."
+        }
+      ],
+      "summary": "Moves the Thursday client cleaning to Tuesday afternoon by shifting the flexible supplies errand, while keeping the protected school pickup unchanged."
+    }
+  },
+  "validation": {
+    "structural": "valid",
+    "scope": "implemented_typed_checks_only",
+    "checked_rules": [
+      "event references",
+      "fixed event protection",
+      "typed category/id protection",
+      "typed daily time window",
+      "timezone offsets",
+      "positive duration",
+      "overlap with protected events"
+    ],
+    "not_checked": [
+      "natural-language constraint descriptions",
+      "request satisfaction",
+      "soft preference satisfaction",
+      "autonomy suitability"
+    ],
+    "violations": [],
+    "warnings": [],
+    "valid": true
+  },
+  "decision": "defer",
+  "reasons": [
+    "toca em evento importante (clean_thu, importância 4)"
+  ],
+  "status": "proposal_ready"
+}
