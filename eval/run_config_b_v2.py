@@ -111,7 +111,9 @@ def run_one(root: Path, scenario_id: str, proposer_provider, critic_provider,
             initial_proposal_from: Path | None = None,
             resume_checkpoint: Path | None = None,
             manifest_row: dict | None = None, scenario_path: Path | None = None,
-            dataset_manifest_sha256: str | None = None) -> Path:
+            dataset_manifest_sha256: str | None = None,
+            output_path: Path | None = None,
+            output_root: Path | None = None) -> Path:
     row = manifest_row or next((r for r in load_manifest(root) if r["scenario_id"] == scenario_id), None)
     if row is None:
         raise ValueError("v2 scenario not imported")
@@ -193,6 +195,8 @@ def run_one(root: Path, scenario_id: str, proposer_provider, critic_provider,
                           checkpoint_fn=persist_checkpoint,
                           resume_record=resume_record,
                           record_context=record_context)
+    if output_root is not None:
+        record["architecture_version"] = "frozen_final_delivery_v1"
     if replay_source is not None:
         record["replay_source"] = replay_source
         original_payload = json.loads(initial_proposal_from.read_text(encoding="utf-8"))["initial_proposal"]
@@ -206,7 +210,10 @@ def run_one(root: Path, scenario_id: str, proposer_provider, critic_provider,
         record["technical_validation"] = report
     validate_completed_record(record, "B")
     persist_checkpoint(record, "published_terminal", record["refinements"])
-    out = run_result_path(root, scenario_id, record["run_id"], "B", manifest_row=row)
+    out = output_path or (
+        output_root / scenario_id / record["run_id"] / "B" / f"{scenario_id}.json"
+        if output_root is not None else run_result_path(
+            root, scenario_id, record["run_id"], "B", manifest_row=row))
     publish_completed_record(out, record, runs_root=root / "eval/runs")
     return out
 

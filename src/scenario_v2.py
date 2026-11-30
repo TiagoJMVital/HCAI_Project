@@ -282,7 +282,8 @@ def load_scenario(path: Path) -> V2Scenario:
     canonical = json.dumps(scenario.model_dump(mode="json"), sort_keys=True,
                            separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     scenario_hash = hashlib.sha256(canonical).hexdigest()
-    for base in (path.parent.parent, path.parent.parent.parent):
+    repository_sidecars = [parent / "data" / "scenario_sidecars" for parent in path.parents]
+    for base in (path.parent.parent, path.parent.parent.parent, *repository_sidecars):
         sidecar_path = base / "aggregate_requirements" / f"{scenario.scenario_id}.json"
         if not sidecar_path.exists():
             continue
@@ -295,7 +296,7 @@ def load_scenario(path: Path) -> V2Scenario:
             raise ValueError("aggregate window timezone differs from profile")
         scenario._aggregate_requirements = sidecar.requirements
         break
-    for base in (path.parent.parent, path.parent.parent.parent):
+    for base in (path.parent.parent, path.parent.parent.parent, *repository_sidecars):
         sidecar_path = base / "confirmed_changes" / f"{scenario.scenario_id}.json"
         if not sidecar_path.exists():
             continue

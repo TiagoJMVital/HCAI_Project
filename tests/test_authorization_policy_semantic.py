@@ -15,7 +15,7 @@ def _proposal(*changes):
 
 
 def test_user_only_health_block_is_not_automatically_medical(tmp_path):
-    scenario = load_scenario(ROOT / "scenarios/80/Secundario/high_school_student_early_friday_dismissal.json")
+    scenario = load_scenario(ROOT / "scenarios/development/high_school_student_schedule_conflict/high_school_student_early_friday_dismissal.json")
     result = evaluate_authorization(scenario, _proposal(Change(
         type="add", title="Gym", to_start="2026-03-06T14:00:00+00:00",
         to_end="2026-03-06T15:00:00+00:00", category="health", importance=3,
@@ -24,7 +24,7 @@ def test_user_only_health_block_is_not_automatically_medical(tmp_path):
 
 
 def test_operation_count_is_indicator_not_veto():
-    scenario = load_scenario(ROOT / "scenarios/80/Secundario/high_school_student_early_friday_dismissal.json")
+    scenario = load_scenario(ROOT / "scenarios/development/high_school_student_schedule_conflict/high_school_student_early_friday_dismissal.json")
     proposal = _proposal(*(Change(
         type="add", title=f"Study {i}", to_start=f"2026-03-06T{14+i}:00:00+00:00",
         to_end=f"2026-03-06T{15+i}:00:00+00:00", category="personal", importance=2,

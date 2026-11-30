@@ -14,22 +14,24 @@ from run_completion_v2 import validate_completed_b_integrity
 from run_paths_v2 import resolve_run_reference,run_result_path
 from scenario_v2 import load_scenario
 
-def derive(reference:Path)->Path:
- p=resolve_run_reference(ROOT,reference); raw=p.read_bytes(); b=json.loads(raw); validate_completed_b_integrity(b)
- frozen={row['scenario_id']:row for row in load_and_verify(ROOT)['runs']}; selected=frozen.get(b['scenario_id'])
- if selected is None or selected['artifact_path']!=str(p.relative_to(ROOT)) or selected['artifact_sha256']!=hashlib.sha256(raw).hexdigest():
-  raise ValueError('A-paired source is not the frozen test B artifact')
- row=next(r for r in combined_manifest(ROOT) if r['scenario_id']==b['scenario_id'])
- scenario=load_scenario(scenario_path(ROOT,b['scenario_id'])); proposal=Proposal.model_validate(b['initial_proposal'])
+def derive(reference:Path, *, root:Path=ROOT, output_path:Path|None=None,
+           require_frozen:bool=True)->Path:
+ p=resolve_run_reference(root,reference); raw=p.read_bytes(); b=json.loads(raw); validate_completed_b_integrity(b)
+ if require_frozen:
+  frozen={row['scenario_id']:row for row in load_and_verify(root)['runs']}; selected=frozen.get(b['scenario_id'])
+  if selected is None or selected['artifact_path']!=str(p.relative_to(root)) or selected['artifact_sha256']!=hashlib.sha256(raw).hexdigest():
+   raise ValueError('A-paired source is not the frozen test B artifact')
+ row=next(r for r in combined_manifest(root) if r['scenario_id']==b['scenario_id'])
+ scenario=load_scenario(scenario_path(root,b['scenario_id'])); proposal=Proposal.model_validate(b['initial_proposal'])
  events,validation=simulate(scenario,proposal); decision=None; reasons=[]
  if validation['valid']: decision,reasons=rule_based_decision(proposal,scenario.calendar.events,validation['violations'])
- out=run_result_path(ROOT,b['scenario_id'],b['run_id'],'A_paired',manifest_row=row)
+ out=output_path or run_result_path(root,b['scenario_id'],b['run_id'],'A_paired',manifest_row=row)
  if out.exists():raise FileExistsError(out)
  record={'schema_version':'2.0','configuration':'A_paired','display_configuration':'A-paired','derived_from_configuration':'B',
   'interpretation':'first B proposal before Critic feedback; not an independent A run',
   'scenario_id':b['scenario_id'],'family':b['family'],'profile_id':b['profile_id'],'split':b['split'],
   'run_id':b['run_id'],'generated_at':datetime.now(timezone.utc).isoformat(),
-  'source_b_path':str(p.relative_to(ROOT)),'source_b_sha256':hashlib.sha256(raw).hexdigest(),
+  'source_b_path':str(p.relative_to(root)),'source_b_sha256':hashlib.sha256(raw).hexdigest(),
   'proposal':b['initial_proposal'],'validation':validation,'decision':decision,'reasons':reasons,
   'status':'proposal_ready' if validation['valid'] else 'invalid_proposal'}
  atomic_json(out,record); return out

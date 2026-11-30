@@ -264,7 +264,7 @@ Recomendação: não usar `assumptions_missing` como feature preditiva no freeze
 
 ## 16. Revisão dos cenários de desenvolvimento
 
-A comparação foi feita diretamente contra `/home/pedrotso/projetos/HCAI-Project/cenarios_secundario_refinados.zip`.
+A comparação foi feita diretamente contra o arquivo histórico local `cenarios_secundario_refinados.zip` na raiz de trabalho usada durante o desenvolvimento.
 
 ### `group_project_catechesis`
 

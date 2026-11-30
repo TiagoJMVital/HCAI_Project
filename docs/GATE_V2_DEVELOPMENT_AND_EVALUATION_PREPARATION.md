@@ -24,7 +24,7 @@ Checkpoints são atómicos, sem credenciais e vinculados à configuração cient
 ## 4. Comandos de avaliação
 
 ```bash
-cd /home/pedrotso/projetos/HCAI-Project/HCAI_Project
+cd HCAI_Project
 source .venv/bin/activate
 export IAEDU_RATE_LIMIT_MAX_RETRIES=0
 python eval/run_split_b_v2.py --split test --status

@@ -125,6 +125,17 @@ def _final_manifest_cached(root_label: str, validate_scenarios: bool,
         if not relative.parts or relative.parts[0] != "scenarios" or ".." in relative.parts:
             raise ValueError(f"unsafe scenario path: {source['scenario_id']}")
         scenario_path = dataset / Path(*relative.parts[1:])
+        if not scenario_path.is_file():
+            family_folder = source["family_id"]
+            if source["split"] == "train":
+                candidates = list((dataset / "train" / family_folder).glob("*.json"))
+            elif source["split"] == "test":
+                candidates = list((dataset / "evaluation" / family_folder).glob("*.json"))
+            else:
+                candidates = list((dataset / "development" / family_folder).glob("*.json"))
+            scenario_path = next((candidate for candidate in candidates
+                                  if json.loads(candidate.read_text(encoding="utf-8")).get("scenario_id")
+                                  == source["scenario_id"]), scenario_path)
         if not scenario_path.is_file() or hashlib.sha256(scenario_path.read_bytes()).hexdigest() != status["scenario_sha256"]:
             raise ValueError(f"scenario file/hash mismatch: {source['scenario_id']}")
         row = dict(source) | {"state": status["state"], "state_reason": status["reason"],

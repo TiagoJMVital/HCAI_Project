@@ -177,7 +177,7 @@ def test_preview_is_in_memory_and_invalid_changes_are_blocked():
     ghost = next(e for e in proposed if e.id == "gym_mon" and e.change_status == "previous_position")
     assert moved.start.hour == 20 and ghost.start.hour == 18
     html = render_week_html(proposed, initial_week(case, None), None)
-    assert "Posição anterior" in html and "Movido" in html
+    assert "Previous position" in html and "Moved" in html
     assert hashlib.sha256(path.read_bytes()).hexdigest() == original_hash
     invalid = copy.deepcopy(source)
     invalid["final_proposal"]["changes"] = [Change(type="move", event_id="work_mon",
@@ -203,7 +203,7 @@ def test_rendering_escapes_text_and_shows_fixed_state():
                            "category": "class", "importance": 5, "fixed": True}])
     html = render_week_html(events, date(2026, 11, 9), None)
     assert "<script>" not in html and "&lt;script&gt;" in html
-    assert "Fixo" in html and "09:00–10:00" in html and "duração 60 min" in html
+    assert "Fixed" in html and "09:00–10:00" in html and "duration 60 min" in html
 
 
 def test_added_and_removed_events_have_explicit_status():
@@ -217,7 +217,7 @@ def test_added_and_removed_events_have_explicit_status():
     assert next(x for x in proposed if x.id == "new_study").change_status == "added"
     assert next(x for x in proposed if x.id == "gym_mon").change_status == "removed"
     html = render_week_html(proposed, initial_week(case, None), None)
-    assert "Adicionado" in html and "Removido (referência)" in html
+    assert "Added" in html and "Removed (reference)" in html
     actual = active_proposed_events(proposed)
     assert {event.id for event in actual} == ({event.id for event in proposed} - {"gym_mon"})
 
@@ -249,7 +249,7 @@ def test_short_events_keep_actual_timeline_height_and_accessible_details():
     assert segment.height_px == 10
     html = render_week_html(events, date(2026, 11, 9), None, comparison_palette=True)
     assert "Ten minute event with a full title" in html
-    assert "duração 10 min" in html and "hcai-comparison" in html
+    assert "duration 10 min" in html and "hcai-comparison" in html
 
 
 def test_reviewer_progress_is_independent_and_family_scoped():

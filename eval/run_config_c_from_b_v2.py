@@ -48,7 +48,8 @@ def _initial_fixed_rules_diagnostic(scenario, raw_proposal: dict) -> dict:
     }
 
 
-def derive_c(root: Path, source_reference: Path, *, model_path: Path) -> Path:
+def derive_c(root: Path, source_reference: Path, *, model_path: Path,
+             output_path: Path | None = None) -> Path:
     started = time.monotonic()
     source_path = resolve_run_reference(root, source_reference)
     source_raw = source_path.read_bytes()
@@ -71,8 +72,8 @@ def derive_c(root: Path, source_reference: Path, *, model_path: Path) -> Path:
     if _sha256(dataset_path) != model.get("dataset_sha256"):
         raise ValueError("gate model is stale against its recorded training dataset")
 
-    output = run_result_path(root, source["scenario_id"], source["run_id"], "C",
-                             manifest_row=row)
+    output = output_path or run_result_path(
+        root, source["scenario_id"], source["run_id"], "C", manifest_row=row)
     if output.exists():
         raise FileExistsError(f"configuration C result already exists: {output}")
     record = {

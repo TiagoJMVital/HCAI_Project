@@ -13,20 +13,20 @@ from typing import Iterable
 
 HOUR_PX = 60
 DAY_PX = 24 * HOUR_PX
-DAYS_PT = ("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
+DAYS_PT = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 WEEKDAYS_EN = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
 CATEGORY_STYLE = {
-    "class": ("academic", "Académico / aula"),
-    "academic": ("academic", "Académico"),
-    "academic_deadline": ("academic", "Prazo académico"),
-    "gym": ("gym", "Ginásio / atividade flexível"),
-    "health": ("health", "Saúde"),
-    "study": ("study", "Estudo"),
-    "supervisor_meeting": ("meeting", "Reunião"),
-    "meeting": ("meeting", "Reunião"),
+    "class": ("academic", "Academic / class"),
+    "academic": ("academic", "Academic"),
+    "academic_deadline": ("academic", "Academic deadline"),
+    "gym": ("gym", "Gym / flexible activity"),
+    "health": ("health", "Health"),
+    "study": ("study", "Study"),
+    "supervisor_meeting": ("meeting", "Meeting"),
+    "meeting": ("meeting", "Meeting"),
     "social": ("social", "Social"),
-    "travel": ("travel", "Viagem"),
+    "travel": ("travel", "Travel"),
 }
 
 
@@ -38,7 +38,7 @@ class Interval:
 
     def __post_init__(self):
         if self.end <= self.start:
-            raise ValueError("intervalo sem duração positiva")
+            raise ValueError("interval must have positive duration")
 
 
 @dataclass(frozen=True)
@@ -336,29 +336,29 @@ def render_week_html(events: list[ViewEvent], week_start: date,
         if day in highlight_by_day:
             item = highlight_by_day[day]
             parts.append(f"<div class='hcai-target' style='top:{item['top_px']:.1f}px;height:{item['height_px']:.1f}px' "
-                         "aria-label='Intervalo solicitado pelo utilizador'></div>")
+                         "aria-label='User-requested interval'></div>")
         for segment in by_day[day]:
             event = segment.event
-            group = CATEGORY_STYLE.get(event.category, ("other", "Outro"))[0]
+            group = CATEGORY_STYLE.get(event.category, ("other", "Other"))[0]
             status = event.change_status
-            label = ("Fixo" if event.fixed else "Flexível")
+            label = ("Fixed" if event.fixed else "Flexible")
             if status == "added":
-                label += " · Adicionado"
+                label += " · Added"
             elif status == "moved":
-                label += " · Movido"
+                label += " · Moved"
             elif status == "preserved":
-                label += " · Preservado"
+                label += " · Preserved"
             elif status == "removed":
-                label += " · Removido (referência)"
+                label += " · Removed (reference)"
             elif status == "previous_position":
-                label += " · Posição anterior (referência)"
+                label += " · Previous position (reference)"
             if segment.milestone:
-                label += " · Marco pontual"
+                label += " · Point milestone"
             title = html.escape(event.title)
             full_times = f"{event.start:%d/%m %H:%M}–{event.end:%d/%m %H:%M}"
             duration_minutes = int((event.end - event.start).total_seconds() // 60)
-            detail = html.escape(f"{event.title}; {full_times}; duração {duration_minutes} min; categoria {event.category}; "
-                                 f"importância {event.importance}/5; {label}", quote=True)
+            detail = html.escape(f"{event.title}; {full_times}; duration {duration_minutes} min; category {event.category}; "
+                                 f"importance {event.importance}/5; {label}", quote=True)
             left = segment.lane / segment.lane_count * 100
             width = 100 / segment.lane_count
             classes = f"hcai-event hcai-{group} hcai-{status}"
